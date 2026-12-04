@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+  <div style="padding:20px">
+    <p>Selecionar a janela de busca de Alertas de TI para cada incidente associado ao Problem.</p>
+    <label for="aoop_before_hours"><strong>De: horas antes da abertura do INC</strong></label>
+    <select id="aoop_before_hours" class="form-control">
+      <option value="2">2 horas</option><option value="3">3 horas</option><option value="4">4 horas</option>
+      <option value="5">5 horas</option><option value="6">6 horas</option><option value="7">7 horas</option><option value="8">8 horas</option>
+    </select>
+    <p style="margin-top:12px"><strong>Até: 1 hora depois da abertura do INC (fixo).</strong></p>
+    <p>A análise é executada em segundo plano. Ao terminar, o HTML ficará nos anexos e uma nota será registrada no Problem.</p>
+    <p id="aoop_request_status" role="status" aria-live="polite"></p>
+    <div style="text-align:right;margin-top:16px">
+      <button class="btn btn-default" onclick="aoopCancelAnalysis();return false;">Cancelar</button>
+      <button id="aoop_start_analysis" class="btn btn-primary" onclick="aoopSubmitAnalysis();return false;">Iniciar análise</button>
+    </div>
+  </div>
+</j:jelly>

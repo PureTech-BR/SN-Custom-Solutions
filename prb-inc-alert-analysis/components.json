@@ -1,0 +1,48 @@
+{
+  "solution": "PRB INC and Alert Relationship Analysis",
+  "version": "1.3",
+  "scope": "global",
+  "package_format": "unload",
+  "components": [
+    {
+      "table": "sys_script_include",
+      "sys_id": "e80ad77dc3f6d154b4003d8c4a2c7397",
+      "name": "AOOP_PRBAnalysisConfig"
+    },
+    {
+      "table": "sys_script_include",
+      "sys_id": "917188d95cae90493f7c06457c9b3ad7",
+      "name": "AOOP_PRBAnalysis"
+    },
+    {
+      "table": "sys_script_include",
+      "sys_id": "b15742970f951fc7c4e912c535127031",
+      "name": "AOOP_PRBAnalysisAjax"
+    },
+    {
+      "table": "sysevent_register",
+      "sys_id": "4094480889871fb57a2daca6824c3b7c",
+      "name": "aoop.prb.inc_alert.analysis"
+    },
+    {
+      "table": "sysevent_script_action",
+      "sys_id": "fe8da097074326c06c46280b23830f0a",
+      "name": "AOOP - PRB INC Alert Analysis Worker"
+    },
+    {
+      "table": "sys_ui_page",
+      "sys_id": "0418f9cc2d456dca4a51e9906c8ac43d",
+      "name": "aoop_prb_analysis_options"
+    },
+    {
+      "table": "sys_ui_action",
+      "sys_id": "61e6965ce34c416b1901324a981ec856",
+      "name": "Create - INC and Alert Relationship Analysis"
+    },
+    {
+      "table": "sys_translated",
+      "sys_id": "5e66fa0523d458ded8f46c46f8039236",
+      "name": "sys_ui_action"
+    }
+  ]
+}

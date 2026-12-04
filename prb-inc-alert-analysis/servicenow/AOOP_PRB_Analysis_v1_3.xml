@@ -1,0 +1,474 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unload unload_date="2026-12-02 00:00:00">
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>e80ad77dc3f6d154b4003d8c4a2c7397</sys_id>
+    <name>AOOP_PRBAnalysisConfig</name>
+    <api_name>global.AOOP_PRBAnalysisConfig</api_name>
+    <active>true</active>
+    <client_callable>false</client_callable>
+    <access>package_private</access>
+    <script>var AOOP_PRBAnalysisConfig = Class.create();
+AOOP_PRBAnalysisConfig.prototype = {
+    initialize: function() {},
+    get: function() {
+        // CONFIGURACOES EDITAVEIS: manter a janela posterior fixa em 1h.
+        return {
+            EVENT_NAME: 'aoop.prb.inc_alert.analysis',
+            REQUIRED_ROLE: 'itil',
+            DEFAULT_BEFORE_HOURS: 2,
+            AFTER_HOURS: 1,
+            ITOM_CREATORS: ['system'],
+            ITOM_CALLER_SYS_IDS: ['9d5de9e5930022005bc5f179077ffb07'], // Caller Event Management confirmado no handler nativo.
+            ITOM_CONTACT_TYPES: ['alarm','alert'], // comparacao sem diferenciar maiusculas/minusculas.
+            ALERT_TIME_FIELD: 'initial_remote_time',
+            ENABLE_NATIVE_SIMILAR_ALERTS: true,
+            MAX_INCIDENTS: 100,
+            MAX_ALERTS: 50000,
+            MAX_NATIVE_ALERTS: 10000,
+            MAX_SECONDS: 240,
+            MAX_VARIABLE_ANSWERS: 10000,
+            MAX_IMPACTED_RELATIONS: 20000,
+            STRONG_MEDIUM_EXAMPLES: 10,
+            WEAK_EXAMPLES: 5,
+            MAX_SI_GROUPS: 30,
+            READ_APPLICATION_VARIABLES: true,
+            ALLOWED_VARIABLE_TYPES: ['6','16','8'], // texto simples, multilinha, referencia ao CMDB.
+            SI_CLASSES: ['cmdb_ci_service_auto','cmdb_ci_service_calculated','cmdb_ci_service_discovered','cmdb_ci_service_by_tags'],
+            INCIDENT_IMPACTED_RELATION: {table:'task_cmdb_ci_service',parent:'task',service:'cmdb_ci_service'},
+            // Relacao nativa validada no dicionario desta instancia.
+            ALERT_IMPACTED_RELATION: {table:'sn_em_ai_alert_services',parent:'alert',service:'business_service'},
+            TRUSTED_TAG_KEYS: ['application','app','application_name','app_name','service','service_name','system','sistema','aplicacao'],
+            FILE_PREFIX: 'Relatorio_PRB_INC_Alertas'
+        };
+    },
+    type: 'AOOP_PRBAnalysisConfig'
+};
+</script>
+    <description>AOOP PRB INC x Alertas v1.3 - componente isolado.</description>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sys_script_include>
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>917188d95cae90493f7c06457c9b3ad7</sys_id>
+    <name>AOOP_PRBAnalysis</name>
+    <api_name>global.AOOP_PRBAnalysis</api_name>
+    <active>true</active>
+    <client_callable>false</client_callable>
+    <access>package_private</access>
+    <script>var AOOP_PRBAnalysis = Class.create();
+AOOP_PRBAnalysis.prototype = {
+ initialize: function() {},
+ run: function(problemId,beforeHours,request) {
+ var C=new AOOP_PRBAnalysisConfig().get();
+ C.PROBLEM_SYS_ID=String(problemId);C.BEFORE_HOURS=Number(beforeHours);C.AFTER_HOURS=1;
+ request=request||{};
+
+
+var PRB_CORRELATION_RULES=[{"name": "Portal de Neg\u00f3cios", "aliases": ["PDN", "Portal de Negocios", "BSPN"]}, {"name": "Portal do Corretor", "aliases": ["Portal do corretor"]}, {"name": "Portal Institucional", "aliases": ["Portal Institucional", "Site Institucional"]}, {"name": "Portal Prote\u00e7\u00e3o", "aliases": ["Portal Protecao"]}, {"name": "App Corretor", "aliases": ["App Corretor", "Aplicativo do Corretor"]}, {"name": "App Bradesco Seguros", "aliases": ["App Bradesco Seguros", "Aplicativo Bradesco Seguros", "MOBI-BradescoSegurosCelular"]}, {"name": "App Bradesco Sa\u00fade", "aliases": ["App Bradesco Saude", "App Saude"]}, {"name": "Sala de Seguros / App Banco", "aliases": ["Sala de Seguros", "Sala Seguros", "App Banco Seguros", "AppBanco"]}, {"name": "PIX", "aliases": ["PIX"]}, {"name": "GCN", "aliases": ["GCN"]}, {"name": "SMB", "aliases": ["SMB"]}, {"name": "ICMClient", "aliases": ["ICMClient"]}, {"name": "Citrix", "aliases": ["Citrix"]}, {"name": "PEGA", "aliases": ["PEGA"]}, {"name": "SCAM", "aliases": ["SCAM"]}, {"name": "SISB", "aliases": ["SISB"]}, {"name": "SISE", "aliases": ["SISE"]}, {"name": "SISA", "aliases": ["SISA"]}, {"name": "SASE", "aliases": ["SASE"]}, {"name": "ALTA", "aliases": ["ALTA"]}, {"name": "CRVP", "aliases": ["CRVP"]}, {"name": "TCAP", "aliases": ["TCAP"]}, {"name": "SGRC", "aliases": ["SGRC"]}, {"name": "OPIN", "aliases": ["OPIN"]}, {"name": "FINCH", "aliases": ["FINCH"]}, {"name": "SAP Ariba", "aliases": ["SAP Ariba"]}, {"name": "SAP Logon", "aliases": ["SAP Logon"]}, {"name": "SAP GUI", "aliases": ["SAP GUI"]}, {"name": "EDW", "aliases": ["EDW"]}, {"name": "Simule e Contrate Previd\u00eancia", "aliases": ["simule e contrate", "simule contrate", "simulecontrate", "mobilebvp_simulecontrate"]}, {"name": "Previd\u00eancia / PPRA", "aliases": ["PPRA-Previdencia", "PPRAD000"]}, {"name": "Portal de Neg\u00f3cios", "aliases": ["PortalDeNegocios", "PortalNegocios", "BSPN-PortalNegocios"]}, {"name": "SAP", "aliases": ["SAP"]}];
+var PRB_FRIENDLY_NAMES={"GSRE": "Sinistro Auto", "SGSD": "Portal dos Prestadores", "SCAM": "SCAM / Reembolso e an\u00e1lise m\u00e9dica", "SIAW": "Oficinas e sinistro Auto", "WSAF": "Orquestra\u00e7\u00e3o Auto", "SCBA": "Endosso e emiss\u00e3o Frota", "BUCB": "Servi\u00e7os cadastrais / BUCB", "CRVP": "Vida / P\u00f3s-vendas", "SISB": "Interna\u00e7\u00e3o e exames / SISB", "BSSI": "Portal Institucional", "TCAP": "Capitaliza\u00e7\u00e3o", "CADP": "Cadastro de Pessoas", "RSAP": "Cart\u00e3o / RSAP", "BSFP": "App Banco / Servi\u00e7os de seguros", "WSBL": "Cota\u00e7\u00e3o", "MOBI": "App Bradesco Seguros", "WSRE": "Cotador de equipamentos", "SEGU": "Servi\u00e7os ao segurado", "LEXW": "Sistemas jur\u00eddicos / LEXW", "PPRA": "Previd\u00eancia", "PPRAD000": "Previd\u00eancia", "ALTA": "ALTA / Saldo Internet", "PEGA": "PEGA", "SGRC": "SGRC / OpenPages", "FINCH": "FINCH / Sistemas jur\u00eddicos", "SCAM-ReembolsoAnalise": "SCAM / An\u00e1lise de reembolso"};
+var PRB_COMPONENT_PREFIXES=["BSBI", "BSFP", "BSMO", "BSSI", "BUCB", "BVP", "CADP", "CRVP", "CVCR", "EEDI", "EEEM", "EEM", "GSRE", "GTAB", "LEXW", "MOBI", "NASA", "PDN", "PPRA", "RSAP", "SCAM", "SCBA", "SEGU", "SGSD", "SIAW", "SISB", "TCAP", "TDCC", "VIDA", "WSAF", "WSBL", "WSRE"];
+var PRB_SECONDARY_FIELDS=["u_incident_title", "u_titulo_quadro", "u_descricao_ocorrencia_quadro_avisos", "business_service", "service_offering", "subcategory", "u_rotina_afetada", "u_rotina_causadora", "u_descricao_da_causa", "close_notes", "comments", "work_notes", "u_bia_tech", "u_acoes_quadro_avisos", "u_room_url"];
+var PRB_REPORT_CSS="\nbody{margin:0;background:#f2f5f8;color:#263b4c;font:15px/1.5 Arial}header{background:#17384e;color:white;padding:30px;border-bottom:5px solid #df267a}main{max-width:1500px;margin:auto;padding:26px}section{background:white;border-radius:10px;padding:24px;margin-bottom:22px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe3e9;overflow-wrap:anywhere}th{background:#e8eff4}tr:nth-child(even){background:#f6f8fa}details{padding:15px;border:1px solid #dbe3e9;border-radius:8px;margin:12px 0}summary{cursor:pointer;font-weight:bold;color:#17384e}.note{padding:14px;background:#fff6df;border-left:4px solid #dba632}input{padding:12px;width:min(600px,90%);font:inherit;border:1px solid #afc0ce;border-radius:6px}h2{color:#17384e}.evidence{background:#f8fafc}code{font-size:12px}\n[hidden]{display:none!important}a{color:#12677f}.application-tools,.list-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}.application-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-height:370px;overflow:auto;padding:4px 8px 8px 4px}.application-card{display:flex;flex-direction:column;justify-content:center;min-height:105px;padding:16px;text-decoration:none;color:#17384e;border:1px solid #c9dce5;border-radius:10px;background:#f5fafc;transition:background .15s}.application-card strong{font-size:30px;color:#147d92;line-height:1.15}.application-card span{font-size:13px;margin-top:7px}.application-card:hover,.application-card:focus{background:#e0f2f5;outline:2px solid #147d92;outline-offset:1px}.application-card[aria-current=\"true\"]{background:#d6edf1;border-color:#147d92}.group-note,.table-count{font-size:13px;color:#536b7b}.table-count{font-weight:bold}.incident-link{font-weight:bold;text-underline-offset:3px;white-space:nowrap}button{font:inherit;padding:10px 15px;border:1px solid #17384e;border-radius:6px;background:#17384e;color:white;cursor:pointer}#selection-label{font-weight:bold;color:#147d92;font-size:18px}.case-time{display:flex;flex-direction:column;gap:5px;padding:13px;background:#eaf4f7;border-left:4px solid #147d92;margin:14px 0}.case-time span,.case-time a{font-size:13px}.incident{scroll-margin-top:20px}#quadros-incidentes{scroll-margin-top:20px}.incident:target{border:2px solid #147d92}#quadros-incidentes h3{margin-top:25px}#quadros-incidentes td{font-variant-numeric:tabular-nums}.empty-message{padding:12px;background:#f5f7f9}@media(max-width:600px){main{padding:14px}section{padding:17px}.application-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:350px}.application-card{padding:12px;overflow-wrap:anywhere}input{width:100%}}@media print{.application-tools,.list-tools,#search{display:none}.application-grid{max-height:none;overflow:visible}}\n\n.overview-nav{border-left:4px solid #147d92;background:#eaf4f7;padding:15px 20px;margin-bottom:22px;border-radius:7px}.overview-nav a{font-weight:bold}.ranking-eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.3px;color:#577080;margin:0 0 7px}.ranking-section h2{margin:0 0 10px}.ranking-intro{max-width:1000px;color:#4b6577}.ranking-summary{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.ranking-summary span{padding:12px 18px;background:#f2f7fa;border:1px solid #dce7ed;border-radius:8px;font-size:13px}.ranking-summary b{font-size:21px;color:#17384e;margin-right:5px}.ranking-row{display:grid;grid-template-columns:minmax(230px,330px) minmax(160px,1fr) 100px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #e9eff3}.ranking-label{display:flex;gap:12px;font-size:13px;overflow-wrap:anywhere}.ranking-pos{font-size:12px;color:#6c8290;min-width:20px}.ranking-track{background:#edf2f5;height:23px;border-radius:4px;overflow:hidden}.ranking-fill{height:100%;min-width:2px;border-radius:4px}.ranking-fill.aplicacao{background:#147d92}.ranking-fill.servico{background:#4b62a4}.ranking-value{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.ranking-value small{display:block;color:#607786;font-size:11px}@media(max-width:680px){.ranking-row{grid-template-columns:minmax(0,1fr) 75px;gap:6px}.ranking-label{grid-column:1/-1}.ranking-summary{gap:8px}.ranking-summary span{padding:10px}.ranking-track{height:19px}}@media print{.ranking-row{break-inside:avoid}}\n.si-sub{display:block;color:#607786;font-size:11px;margin-top:4px}.ranking-label{min-width:0}\n.other-link-note{background:#f1f7fb;padding:12px;border-left:4px solid #4e86a9}.card-scope{margin-top:8px!important;font-size:11px!important}#auditoria-outros-inc{scroll-margin-top:20px}.indicator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:15px}.indicator-card{padding:23px;border:1px solid #d5e0e8;background:#fff;border-radius:10px}.indicator-card strong{display:block;font-size:30px;color:#147d92;line-height:1.2}.indicator-card h3{font-size:15px;margin:15px 0 7px}.indicator-card p{font-size:12px;color:#4b6577;margin:0}.alert-before td,.has-before&gt;td{background:#e0f3e8!important}.alert-before td:first-child,.has-before&gt;td:first-child{border-left:5px solid #29865d}.alert-first-after td,.has-after&gt;td{background:#e6f0ff!important}.alert-first-after td:first-child,.has-after&gt;td:first-child{border-left:5px solid #3677bf}.incident.has-before&gt;summary{background:#e0f3e8;padding:10px;border-radius:5px}.incident.has-after&gt;summary{background:#e6f0ff;padding:10px;border-radius:5px}.highlight-legend{display:flex;gap:12px;flex-wrap:wrap}.highlight-legend span{padding:8px 12px;border-radius:5px;font-size:13px}.legend-before{background:#e0f3e8;border-left:4px solid #29865d}.legend-after{background:#e6f0ff;border-left:4px solid #3677bf}header h1{font-size:27px;max-width:1300px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}#indicadores{background:transparent;padding:0}#indicadores h2{margin-top:0}@media(max-width:550px){.indicator-grid{grid-template-columns:1fr 1fr;gap:8px}.indicator-card{padding:14px}.indicator-card strong{font-size:23px}}\n\nheader h1{font-size:30px;line-height:1.22;margin:10px 0 12px;max-width:1150px}.prb-brand{font-size:12px;letter-spacing:1.6px;color:#9edce7;font-weight:bold}.prb-subtitle{max-width:1060px;font-size:16px;color:#e0ecf2}.execution-meta{display:flex;gap:12px 32px;flex-wrap:wrap;border-top:1px solid #466275;margin-top:22px;padding-top:18px;font-size:13px}.execution-meta&gt;div{flex:1 1 260px}.execution-meta&gt;div&gt;span:first-child{display:block;font-weight:bold;color:#b9d5e1;margin-bottom:3px}.execution-meta a{color:#fff;text-decoration:underline;overflow-wrap:anywhere}.meta-placeholder{color:#e4edf2}.purpose-notice{border-left:5px solid #df267a}.purpose-notice h2{margin-top:0;font-size:20px}.purpose-notice p{margin:12px 0}.preview-context{padding:12px 15px;background:#eef5fa;border:1px solid #d4e1eb;border-radius:7px;color:#435c6c;font-size:13px;line-height:1.6}.problem-meta{margin:22px 0;display:grid;gap:12px}.problem-meta&gt;div{display:grid;grid-template-columns:170px 1fr;gap:12px}.problem-meta dt{font-weight:bold}.problem-meta dd{margin:0}.demo-label{font-size:11px;background:#eef2f5;color:#607584;padding:3px 7px;border-radius:20px;margin-left:5px}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.summary-volume{border:1px solid #d2e1e9;border-radius:9px;background:#f7fbfd;padding:20px}.summary-volume strong{font-size:34px;color:#147d92;line-height:1.1}.summary-volume h3{font-size:15px;color:#17384e;margin:12px 0 6px}.summary-volume p{font-size:13px;color:#536b7b;margin:0}.pending-count{font-size:25px!important}.report-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #e1e9ef;padding-top:15px}.compact-method,.source-reference{background:#fff;padding:20px 24px;margin:0 0 22px;border:1px solid #dbe3e9;border-radius:10px}.compact-method&gt;summary,.source-reference&gt;summary{font-size:17px}.prb-footer{max-width:1500px;margin:auto;padding:6px 26px 28px;color:#607584;font-size:12px}@media(max-width:700px){header{padding:24px 18px}header h1{font-size:25px}.summary-grid{grid-template-columns:1fr}.problem-meta&gt;div{grid-template-columns:1fr;gap:2px}.execution-meta{gap:16px}.execution-meta&gt;div{flex-basis:100%}.compact-method,.source-reference{padding:17px}}\n\n\n.native-alert-cell a{white-space:nowrap;font-weight:bold;text-underline-offset:3px}.native-similar-count{text-align:center}.native-similar-count span{cursor:help;border-bottom:1px dotted #758b98}.native-alert-block{border:1px solid #b8d8e2;background:#f3fafc;padding:15px;border-radius:8px;margin:14px 0}.native-alert-block h3{margin:0 0 12px;font-size:16px}.native-alert-detail{background:#fff;border-left:4px solid #147d92;scroll-margin-top:20px}.native-alert-meta{display:grid;gap:8px}.native-alert-meta&gt;div{display:grid;grid-template-columns:190px 1fr;gap:10px}.native-alert-meta dt{font-weight:bold}.native-alert-meta dd{margin:0;overflow-wrap:anywhere}.native-alert-block pre{max-height:260px;overflow:auto}.muted{color:#607584}@media(max-width:600px){.native-alert-meta&gt;div{grid-template-columns:1fr;gap:0}}\n";
+
+    var startedMs=new Date().getTime(), started=new GlideDateTime(), queries=0;
+    var base=String(gs.getProperty('glide.servlet.uri')||'').replace(/\/?$/,'/');
+    var warnings=[], nativeByInc={}, alertById={}, scoped=[], nativeAlerts={}, incidents=[], creatorMap={}, siClassCache={};
+    function keys(o){return Object.keys(o);}
+    function val(g,f){return g.isValidField(f)?String(g.getValue(f)||''):'';}
+    function disp(g,f){return g.isValidField(f)?String(g.getDisplayValue(f)||''):'';}
+    function esc(s){return String(s===null||s===undefined?'':s).replace(/&amp;/g,'&amp;amp;').replace(/&lt;/g,'&amp;lt;').replace(/&gt;/g,'&amp;gt;').replace(/"/g,'&amp;quot;').replace(/'/g,'&amp;#39;');}
+    function fold(s){return String(s||'').toLowerCase().replace(/[\u00e1\u00e0\u00e2\u00e3\u00e4]/g,'a').replace(/[\u00e9\u00e8\u00ea\u00eb]/g,'e').replace(/[\u00ed\u00ec\u00ee\u00ef]/g,'i').replace(/[\u00f3\u00f2\u00f4\u00f5\u00f6]/g,'o').replace(/[\u00fa\u00f9\u00fb\u00fc]/g,'u').replace(/\u00e7/g,'c');}
+    function clean(s){return String(s||'').replace(/&lt;[^&gt;]+&gt;/g,' ').replace(/\\[rn]/g,' ').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');}
+    function rx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&amp;');}
+    function check(){if((new Date().getTime()-startedMs)/1000&gt;C.MAX_SECONDS)throw new Error('Limite de tempo excedido; nenhum relatorio parcial sera emitido.');}
+    function query(g){check();g.query();queries++;}
+    function gr(t,fields){var g=new GlideRecord(t);if(!g.isValid())throw new Error('Tabela indisponivel: '+t);(fields||[]).forEach(function(f){if(!g.isValidField(f))throw new Error('Campo obrigatorio indisponivel: '+t+'.'+f);});return g;}
+    function ms(s){if(!s)return null;var d=new GlideDateTime();d.setValue(s);var n=Number(d.getNumericValue());return isFinite(n)?n:null;}
+    function stamp(n){var d=new GlideDateTime();d.setNumericValue(n);return String(d.getValue());}
+    function shown(n){if(n===null||n===undefined)return 'Nao informado';var d=new GlideDateTime();d.setNumericValue(n);return String(d.getDisplayValue());}
+    function number(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+    function pct(n){return incidents.length?(100*n/incidents.length).toFixed(2).replace('.',',')+'%':'N/D';}
+    function delta(n){var a=Math.abs(n),s=Math.floor(a/1000);return (n&lt;0?'\u2212':'+')+Math.floor(s/3600)+'h'+('0'+Math.floor(s%3600/60)).slice(-2)+'m'+('0'+(s%60)).slice(-2)+'s';}
+    function url(table,id){return base+table+'.do?sys_id='+encodeURIComponent(id);}
+    function listUrl(table,q){return base+table+'_list.do?sysparm_query='+encodeURIComponent(q);}
+    function link(u,s){return '&lt;a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"&gt;'+esc(s)+'&lt;/a&gt;';}
+    function table(headers,rows){return '&lt;div class="scroll"&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;'+headers.map(function(h){return '&lt;th&gt;'+esc(h)+'&lt;/th&gt;';}).join('')+'&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;'+rows.map(function(r){return '&lt;tr'+(r.tone?' class="'+r.tone+'"':'')+'&gt;'+r.cells.map(function(c){return '&lt;td&gt;'+c+'&lt;/td&gt;';}).join('')+'&lt;/tr&gt;';}).join('')+'&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;';}
+    function ascii(s){return s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\x00-\x7f]/g,function(c){var n=c.charCodeAt(0);if(c.length===2)n=65536+(n-55296)*1024+c.charCodeAt(1)-56320;return '&amp;#'+n+';';});}
+    if(!/^[a-f0-9]{32}$/i.test(C.PROBLEM_SYS_ID))throw new Error('Preencha PROBLEM_SYS_ID no inicio do script.');
+    ['BEFORE_HOURS','AFTER_HOURS','MAX_INCIDENTS','MAX_ALERTS','MAX_NATIVE_ALERTS','MAX_SECONDS','STRONG_MEDIUM_EXAMPLES','WEAK_EXAMPLES','MAX_SI_GROUPS'].forEach(function(k){if(typeof C[k]!=='number'||!isFinite(C[k])||C[k]&lt;=0)throw new Error(k+' deve ser positivo.');});
+    ['MAX_INCIDENTS','MAX_ALERTS','MAX_NATIVE_ALERTS','STRONG_MEDIUM_EXAMPLES','WEAK_EXAMPLES','MAX_SI_GROUPS'].forEach(function(k){if(C[k]%1)throw new Error(k+' deve ser inteiro.');});
+    if(C.BEFORE_HOURS%1||C.BEFORE_HOURS&lt;2||C.BEFORE_HOURS&gt;8)throw new Error('Janela deve ser de 2 ate 8h.');
+        function isSI(cls){return C.SI_CLASSES.indexOf(cls)&gt;=0;}
+    var ciCache={};
+    function ciInfo(id){
+        if(!id)return {cls:'',name:''};if(ciCache[id])return ciCache[id];
+        var c=new GlideRecord('cmdb_ci'),r={cls:'',name:''};if(c.get(id)){r.cls=val(c,'sys_class_name');r.name=disp(c,'name');}ciCache[id]=r;return r;
+    }
+    function directSI(id){var out={};if(id&amp;&amp;isSI(ciInfo(id).cls))out[id]='cmdb_ci direto';return out;}
+    function impacted(ids,definition,callback){
+        if(!definition||!definition.table||!ids.length)return;
+        var r=new GlideRecord(definition.table);if(!r.isValid()||!r.isValidField(definition.parent)||!r.isValidField(definition.service)){warnings.push('Relacao de SIs impactadas indisponivel: '+definition.table);return;}
+        r.addQuery(definition.parent,'IN',ids.join(','));r.setLimit(C.MAX_IMPACTED_RELATIONS+1);query(r);var count=0;
+        while(r.next()){check();if(++count&gt;C.MAX_IMPACTED_RELATIONS)throw new Error('Relacoes de SI excedem MAX_IMPACTED_RELATIONS.');var sid=val(r,definition.service);if(isSI(ciInfo(sid).cls))callback(val(r,definition.parent),sid);}
+    }
+    function incidentFields(g){var fields={};primaryFields.concat(secondaryFields).concat(['u_incident_environment','environment']).forEach(function(f){fields[f]=(appFields.indexOf(f)&gt;=0||f==='business_service'||f==='service_offering')?disp(g,f):val(g,f);});return fields;}
+    function loadVariables(){
+        if(!C.READ_APPLICATION_VARIABLES||!incidents.length)return;
+        var q=new GlideRecord('question_answer');if(!q.isValid()||!q.isValidField('table_sys_id')){warnings.push('Variaveis de Record Producer indisponiveis (question_answer).');return;}
+        q.addQuery('table_sys_id','IN',incidents.map(function(i){return i.id;}).join(','));if(q.isValidField('table_name'))q.addQuery('table_name','incident');q.setLimit(C.MAX_VARIABLE_ANSWERS+1);query(q);var count=0;
+        while(q.next()){
+            check();if(++count&gt;C.MAX_VARIABLE_ANSWERS)throw new Error('Respostas de variaveis excedem MAX_VARIABLE_ANSWERS.');
+            var inc=nativeByInc[val(q,'table_sys_id')];if(!inc)continue;var question=q.getElement('question').getRefRecord();if(!question||!question.isValidRecord())continue;
+            var label=val(question,'question_text')||val(question,'name'),type=val(question,'type');
+            // Coleta apenas perguntas identificadoras de aplicacao/URL; nao interpreta UI Policies.
+            if(!/aplica[\u00e7c][\u00e3a]o|sistema|application|system|\burl\b/i.test(label)||C.ALLOWED_VARIABLE_TYPES.indexOf(type)&lt;0)continue;
+            var value=val(q,'value');if(type==='8'){
+                var target=val(question,'reference');if(!/^cmdb_ci(?:_[a-z0-9_]+)?$/.test(target))continue;
+                var record=new GlideRecord(target);if(!record.isValid()||!record.get(value))continue;value=String(record.getDisplayValue());
+            }
+            if(value)inc.variables.push({question:label,value:value});
+        }
+    }
+
+    function classifyITOM(i){
+        // Origem ITOM nao exige ausencia de acionamento humano. Sempre requer vinculo real.
+        if(!i.directAlerts.length){i.itomReason='Sem alerta diretamente vinculado';return false;}
+        if((C.ITOM_CALLER_SYS_IDS||[]).indexOf(i.callerId)&gt;=0){i.itomReason='Alerta vinculado + Caller tecnico de Event Management por sys_id';return true;}
+        if((C.ITOM_CONTACT_TYPES||[]).map(fold).indexOf(fold(i.contactType))&gt;=0){i.itomReason='Alerta vinculado + canal de alerta: '+i.contactType;return true;}
+        if(creatorMap['$'+fold(i.creator)]){i.itomReason='Alerta vinculado + criador de automacao configurado: '+i.creator;return true;}
+        i.itomReason='Alerta vinculado, sem marcador de origem ITOM confirmado';return false;
+    }
+
+    // Motor v0.2 portado: maior evidencia vence; score nao e probabilidade.
+    function norm(s){return fold(s).replace(/[^a-z0-9]/g,'');}
+    var generic='portal,sistema,aplicacao,servico,infraestrutura,sap,auto,saude,seguros,bradesco,hml,prd,production,homologation,erro,falha,indisponibilidade,mainframe,batch,control,ended,operacional'.split(',');
+    function specific(s){s=String(s||'');return norm(s).length&gt;=4&amp;&amp;generic.indexOf(fold(s).replace(/^\s+|\s+$/g,''))&lt;0&amp;&amp;s.length&lt;150&amp;&amp;!/^[\W\d_]+$/.test(s)&amp;&amp;!/^(com|sem|nao|esta|que|afetad[ao]|indisponivel|erro|falha)\b/.test(fold(s));}
+    function environment(s){s=fold(s);if(/^(production|producao|prd|prod)$/.test(s))return 'production';if(/^(homologation|homologacao|hml|homolog|hom)$/.test(s))return 'homologation';if(/^(development|desenvolvimento|dev|dsv)$/.test(s))return 'development';return '';}
+    function names(text,field,secondary){
+        text=String(text||'');var out=[],m;
+        function add(s,kind){s=s.replace(/^[\s\[\]"'*.:-]+|[\s\[\]"'*.:-]+$/g,'');if(specific(s))out.push({name:s,key:norm(s),kind:kind,field:field,secondary:!!secondary});}
+        var r=/\b(?:(?:aplica[\u00e7c][\u00e3a]o|sistema)\s*(?:afetad[ao]\s*)?(?:[:=]\s*|\s+)|(?:application|system)\s*[:=]\s*)([\w\u00c0-\u00ff][\w\u00c0-\u00ff ._-]{2,85})/gi;
+        while((m=r.exec(text)))add(m[1].split(/\s+(?:n[\u00e3a]o|est[\u00e1a]|apresenta|com|encontra|afetad[ao]|indispon[i\u00ed]vel|parou|foi|ap[o\u00f3]s|que)(?![A-Za-z\u00c0-\u00ff0-9_])|[(),;\n]/i)[0],'application');
+        if(['short_description','u_subject','u_incident_title'].indexOf(field)&gt;=0){m=/^\s*\[([^\]\n]{3,100})\]/.exec(text);if(m&amp;&amp;!/https?:\/\/|\b(job|host|alert|status|step)\b|\d{4}[.\/-]\d{2}/i.test(m[1]))add(m[1].split('|')[0],'application');}
+        [/\bJOB\s*[:=-]?\s+([A-Za-z][A-Za-z0-9_]{3,35})\b/gi,/\bJob\s*\[[^\]\n]*?\s-\s([A-Za-z][A-Za-z0-9_]{3,35})\s*\]/gi].forEach(function(re){while((m=re.exec(text)))add(m[1],'component');});
+        r=/\b[A-Za-z][A-Za-z0-9]{2,11}-[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b/g;
+        while((m=r.exec(text))){var s=m[0];if(!/\b(erro|failed|service-now|post-mortem)\b/i.test(s)&amp;&amp;(/\d|-(srv|bff|api)-/i.test(s)||/^[A-Z]{3,8}-/.test(s)))add(s,'component');}
+        return out;
+    }
+    var primaryFields=['short_description','description','u_subject','u_business_apllication','u_incident_title'];
+    var secondaryFields=['u_titulo_quadro','u_descricao_ocorrencia_quadro_avisos','business_service','service_offering','comments','work_notes','close_notes','u_bia_tech'];
+    var appFields=['u_business_apllication','u_application_list','application_name','application'];
+    function entity(value,field,secondary,kind){return {name:value,key:norm(value),field:field,secondary:!!secondary,kind:kind||'application'};}
+    function features(i){
+        i.entities=[];i.du=[];i.env=environment(i.fields.u_incident_environment||i.fields.environment);
+        primaryFields.concat(secondaryFields).forEach(function(f){var s=i.fields[f]||'',sec=secondaryFields.indexOf(f)&gt;=0;if(appFields.indexOf(f)&gt;=0&amp;&amp;specific(s))i.entities.push(entity(s,f,sec));i.entities=i.entities.concat(names(s,f,sec));keys(urls(s)).forEach(function(k){var u=urls(s)[k];u.field=f;u.secondary=sec;i.du.push(u);});});
+        (i.variables||[]).forEach(function(v){if(/aplica[\u00e7c][\u00e3a]o|sistema|application|system/i.test(v.question)&amp;&amp;specific(v.value))i.entities.push(entity(v.value,'variavel: '+v.question));var us=urls(v.value);keys(us).forEach(function(k){us[k].field='variavel: '+v.question;i.du.push(us[k]);});});
+        i.pa=apps(i.primary);i.sa=apps(i.secondary);i.pc=components(i.primary);i.sc=components(i.secondary);
+    }
+    function dynamicFriendly(i){var es=i.entities.filter(function(e){return !e.secondary&amp;&amp;e.kind==='application';});if(es.length)return es[0].name;es=i.entities.filter(function(e){return !e.secondary&amp;&amp;e.kind==='component';});return es.length?es[0].name+' (componente tecnico)':friendly(i);}
+    function tagPairs(a){
+        var out=[];function walk(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return;}if((o.key||o.name)&amp;&amp;o.value!==undefined){out.push([String(o.key||o.name),String(o.value)]);return;}keys(o).forEach(function(k){if(o[k]&amp;&amp;typeof o[k]==='object')walk(o[k]);else if(o[k]!==null)out.push([k,String(o[k])]);});}
+        try{walk(JSON.parse(a.tags||'{}'));}catch(ignore){}
+        var tail=a.description.split(/\bTAGS\s*:/i).slice(1).join(' '),r=/(?:^|[,;\n])\s*([\w.-]+)\s*[:=]\s*([^,;\n]+)/g,m;
+        while((m=r.exec(tail)))out.push([m[1],m[2].replace(/^[\s"']+|[\s"']+$/g,'')]);return out;
+    }
+    function alertFeatures(a){
+        if(a.features)return a.features;var parts=a.description.split(/\bTAGS\s*:/i),op=parts.shift()||'',tags=parts.join(' '),p=a.node+'\n'+a.ci+'\n'+(op.match(/^(CI|ImpactedEntity):.*$/gm)||[]).join('\n');
+        var b={primary:p,op:op,pa:apps(p),oa:apps(op),ta:apps(tags),pc:components(p),oc:components(op),u:urls(op),entities:[],tags:tagPairs(a),env:environment(a.environment)};
+        appFields.forEach(function(f){if(specific(a.fields[f]))b.entities.push(entity(a.fields[f],f));});
+        if(isSI(a.siClass)&amp;&amp;specific(a.ci))b.entities.push(entity(a.ci,'cmdb_ci (classe SI; comparacao por nome)'));
+        ['node','cmdb_ci','short_description','description'].forEach(function(f){b.entities=b.entities.concat(names(f==='description'?op:a.fields[f],f,false));});
+        ['node','cmdb_ci'].forEach(function(f){if(specific(a.fields[f]))b.entities.push(entity(a.fields[f],f,false,'technical'));});a.features=b;return b;
+    }
+    function match(i,a){
+        var b=alertFeatures(a),reasons=[],shared=keys(i.si).filter(function(k){return !!a.si[k];}),conflictSI=keys(i.si).length&amp;&amp;keys(a.si).length&amp;&amp;!shared.length,conflictEnv=i.env&amp;&amp;b.env&amp;&amp;i.env!==b.env;
+        function add(score,rule,key,iv,av,fi,fa,structural){if(score&gt;=90&amp;&amp;!structural&amp;&amp;(conflictSI||conflictEnv)){score=79;rule+=' - limitada a Media por '+(conflictEnv?'ambiente divergente':'SIs divergentes');}reasons.push({score:score,rule:rule,key:key,inc:clean(iv).slice(0,450),alert:clean(av).slice(0,450),incident_field:fi||'',alert_field:fa||'',structural:!!structural});}
+        if(a.incidentId===i.id)add(110,'Vinculo explicito alerta -&gt; INC',i.number,i.number,a.incident,'number','incident',true);
+        shared.forEach(function(id){add(105,'Mesma SI pelo sys_id (direta/impactada)',id,i.si[id],a.si[id],'SI INC','SI alerta',true);});
+        i.du.forEach(function(x){keys(b.u).forEach(function(k){var y=b.u[k];if(x.host+x.path===y.host+y.path&amp;&amp;x.path!=='/')add(x.secondary?74:98,'URL especifica exata'+(x.secondary?' no historico':''),k,x.url,y.url,x.field,'description operacional');else if(x.host===y.host)add(32,'Mesmo host sem caminho especifico confirmado',x.host,x.url,y.url,x.field,'description operacional');});});
+        i.entities.forEach(function(x){
+            b.entities.forEach(function(y){if(x.key===y.key)add(x.secondary?72:y.field==='description'?76:96,x.secondary?'Nome completo exato em informacao secundaria do INC':y.field==='description'?'Nome completo na descricao operacional do alerta':'Nome completo exato em evidencias primarias',x.name,x.name,y.name,x.field,y.field);});
+            var tokens=fold(x.name).match(/[a-z0-9]+/g)||[],pat='(^|[^a-z0-9])'+tokens.map(rx).join('[\\W_]*')+'(?=$|[^a-z0-9])';
+            if(tokens.length&amp;&amp;new RegExp(pat).test(fold(b.op)))add(x.secondary?65:70,'Nome especifico citado no texto operacional',x.name,x.name,b.op,x.field,'description operacional');
+            b.tags.forEach(function(t){var k=fold(t[0]).replace(/^\s+|\s+$/g,'');if(['environment','env','ambiente','company','empresa','team','equipe','no_ic','no_group'].indexOf(k)&gt;=0)return;if(norm(t[1])!==x.key)return;var trusted=C.TRUSTED_TAG_KEYS.indexOf(k)&gt;=0;add(trusted?(!x.secondary&amp;&amp;x.field!=='description'?92:68):40,trusted?'TAG estruturada de aplicacao exata':'Nome em TAG nao identificadora',x.name,x.name,t[0]+'='+t[1],x.field,'sn_alert_tags / TAGS');});
+        });
+        if(specific(i.ci)&amp;&amp;(norm(i.ci)===norm(a.ci)||norm(i.ci)===norm(a.node)))add(74,'Mesmo IC tecnico; SI/aplicacao nao comprovada',i.ci,i.ci,a.ci||a.node,'cmdb_ci','cmdb_ci/node');
+        keys(i.pa).forEach(function(k){if(b.pa[k]||b.oa[k])add(70,'Alias conhecido em texto operacional (apoio do dicionario)',k,i.pa[k],b.pa[k]||b.oa[k]);});
+        keys(i.sa).forEach(function(k){if(b.pa[k]||b.oa[k])add(65,'Alias somente em informacao secundaria do INC',k,i.sa[k],b.pa[k]||b.oa[k]);});
+        keys(i.pa).concat(keys(i.sa)).forEach(function(k){if(b.ta[k])add(38,'Aplicacao somente em TAG generica',k,k,b.ta[k]);});
+        var ip={},ap={};keys(i.pc).forEach(function(k){ip[k.split('-')[0]]=true;});keys(b.pc).forEach(function(k){ap[k.split('-')[0]]=true;});intersect(ip,ap,function(k){add(35,'Somente prefixo/familia do componente',k,keys(i.pc).join(', '),keys(b.pc).join(', '));});
+        if(!reasons.length)return null;var unique={};reasons=reasons.filter(function(r){var k=JSON.stringify([r.rule,r.key,r.incident_field,r.alert_field]);if(unique[k])return false;unique[k]=true;return true;});reasons.sort(function(x,y){return y.score-x.score||x.rule.localeCompare(y.rule)||x.key.localeCompare(y.key);});var best=reasons[0];return {alert:a,grade:best.score&gt;=90?'Forte':best.score&gt;=60?'Media':'Fraca',rank:best.score,delta:a.time-i.opened,reasons:reasons};
+    }
+
+    C.ITOM_CREATORS.forEach(function(x){creatorMap['$'+fold(x)]=true;});
+    var prb=gr('problem',['sys_id','number','short_description']);if(!prb.get(C.PROBLEM_SYS_ID))throw new Error('PRB nao encontrado: '+C.PROBLEM_SYS_ID);
+    var problem={id:val(prb,'sys_id'),number:val(prb,'number'),title:val(prb,'short_description'),company:disp(prb,'company')||'Nao informada'};
+    var ig=gr('incident',['sys_id','number','opened_at','sys_created_by','short_description']);
+    // Campos opcionais: nunca consultar uma coluna ausente. Parent exige classe Problem.
+    var relationFields=[];
+    if(ig.isValidField('problem_id'))relationFields.push('problem_id');
+    if(ig.isValidField('parent')&amp;&amp;val(prb,'sys_class_name')==='problem')relationFields.push('parent');
+    if(!relationFields.length)throw new Error('Nenhuma relacao valida de Incident com Problem disponivel (problem_id/parent).');
+    var relationQuery=ig.addQuery(relationFields[0],problem.id);
+    if(relationFields.length&gt;1)relationQuery.addOrCondition(relationFields[1],problem.id);
+    ig.orderBy('opened_at');ig.setLimit(C.MAX_INCIDENTS+1);query(ig);
+    while(ig.next()){
+        if(incidents.length&gt;=C.MAX_INCIDENTS)throw new Error('PRB excede MAX_INCIDENTS. Aumente o limite para avaliar o conjunto completo.');
+        var inc={id:val(ig,'sys_id'),number:val(ig,'number'),title:val(ig,'short_description'),creator:val(ig,'sys_created_by'),callerId:val(ig,'caller_id'),contactType:val(ig,'contact_type'),priority:disp(ig,'priority'),ci:disp(ig,'cmdb_ci'),ciId:val(ig,'cmdb_ci'),fields:incidentFields(ig),si:directSI(val(ig,'cmdb_ci')),variables:[],opened:ms(val(ig,'opened_at')),directAlerts:[],candidates:[],strong:[],medium:[],weak:[]};
+        if(inc.opened===null)throw new Error(inc.number+': abertura ausente/invalida.');
+        inc.primary=['short_description','description','cmdb_ci','u_subject'].map(function(f){return f==='cmdb_ci'?disp(ig,f):val(ig,f);}).join('\n');
+        inc.secondary=PRB_SECONDARY_FIELDS.map(function(f){return f==='business_service'||f==='service_offering'?disp(ig,f):val(ig,f);}).join('\n');
+        inc.board=val(ig,'u_titulo_quadro');inc.description=val(ig,'description');
+        nativeByInc[inc.id]=inc;inc.start=inc.opened-C.BEFORE_HOURS*3600000;inc.end=inc.opened+C.AFTER_HOURS*3600000;incidents.push(inc);
+    }
+    gr('em_alert',['sys_id','number','incident',C.ALERT_TIME_FIELD,'severity','source','description']);
+    loadVariables();
+    impacted(incidents.map(function(i){return i.id;}),C.INCIDENT_IMPACTED_RELATION,function(id,sid){nativeByInc[id].si[sid]='servico impactado';});
+    function readAlert(g){
+        var a={id:val(g,'sys_id'),number:val(g,'number'),incidentId:val(g,'incident'),incident:disp(g,'incident'),time:ms(val(g,C.ALERT_TIME_FIELD)),created:disp(g,'sys_created_on'),severity:disp(g,'severity'),source:disp(g,'source'),type:disp(g,'type'),ci:disp(g,'cmdb_ci'),ciId:val(g,'cmdb_ci'),node:val(g,'node'),metric:val(g,'metric_name'),description:val(g,'description'),shortDescription:val(g,'short_description'),environment:disp(g,'u_ambiente'),maintenance:disp(g,'maintenance')};
+        a.tags=val(g,'sn_alert_tags');a.fields={};['node','cmdb_ci','short_description','description'].concat(appFields).forEach(function(f){a.fields[f]=f==='cmdb_ci'?a.ci:(appFields.indexOf(f)&gt;=0?disp(g,f):val(g,f));});a.si=directSI(a.ciId);
+        a.siClass='';if(a.ciId){if(Object.prototype.hasOwnProperty.call(siClassCache,a.ciId))a.siClass=siClassCache[a.ciId];else{try{var ce=g.getElement('cmdb_ci').getRefRecord();if(ce&amp;&amp;ce.isValidRecord())a.siClass=String(ce.getValue('sys_class_name')||'');}catch(ignore){}siClassCache[a.ciId]=a.siClass;}}
+        return a;
+    }
+    // Vinculos nativos sao lidos SEM filtro de type, severidade, origem ou janela.
+    if(incidents.length){var ng=gr('em_alert');ng.addQuery('incident','IN',incidents.map(function(i){return i.id;}).join(','));ng.setLimit(C.MAX_NATIVE_ALERTS+1);query(ng);while(ng.next()){
+        if(keys(nativeAlerts).length&gt;=C.MAX_NATIVE_ALERTS)throw new Error('Vinculos diretos excedem MAX_NATIVE_ALERTS.');
+        var na=readAlert(ng);if(!nativeAlerts[na.id]){nativeAlerts[na.id]=na;alertById[na.id]=na;if(nativeByInc[na.incidentId])nativeByInc[na.incidentId].directAlerts.push(na);}
+    }}
+    var merged=[];incidents.slice().sort(function(a,b){return a.start-b.start;}).forEach(function(i){var last=merged[merged.length-1];if(last&amp;&amp;i.start&lt;=last.end)last.end=Math.max(last.end,i.end);else merged.push({start:i.start,end:i.end});});
+    var scopedIds={};merged.forEach(function(w){var ag=gr('em_alert');ag.addQuery(C.ALERT_TIME_FIELD,'&gt;=',stamp(w.start));ag.addQuery(C.ALERT_TIME_FIELD,'&lt;=',stamp(w.end));ag.setLimit(C.MAX_ALERTS+1);query(ag);while(ag.next()){
+        check();var id=val(ag,'sys_id');if(scopedIds[id])continue;if(scoped.length&gt;=C.MAX_ALERTS)throw new Error('Uniao das janelas excede MAX_ALERTS; aumente o limite.');
+        var a=alertById[id]||readAlert(ag);if(a.time===null)throw new Error('Alerta sem horario valido na query temporal: '+a.number);alertById[id]=a;scopedIds[id]=true;scoped.push(a);
+    }});
+    // Reuso da consulta da related list. Falha = indisponivel, nunca zero presumido.
+    keys(nativeAlerts).forEach(function(id){check();var a=nativeAlerts[id];a.similar=null;a.similarQuery='';a.similarStatus='Nao consultado';if(!C.ENABLE_NATIVE_SIMILAR_ALERTS)return;
+        try{var parent=gr('em_alert');if(!parent.get(id))throw new Error('Alerta nao localizado');var q=gr('em_alert');new EmAiInsight().getRelatedAlertQuery(q,parent);a.similarQuery=String(q.getEncodedQuery()||'');if(!a.similarQuery)throw new Error('Consulta nativa vazia; contagem nao executada');query(q);a.similar=Number(q.getRowCount());if(!isFinite(a.similar))throw new Error('Contagem nativa invalida');a.similarStatus='Consulta nativa';}catch(e){a.similar=null;a.similarStatus='Indisponivel';warnings.push('Alertas Similares de '+a.number+': '+String(e.message||e));}
+    });
+    function apps(text){var out={},s=fold(text);PRB_CORRELATION_RULES.forEach(function(r){r.aliases.some(function(alias){var m=new RegExp('(^|[^a-z0-9])'+rx(fold(alias))+'(?=$|[^a-z0-9])').exec(s);if(!m)return false;if(r.name==='ALTA'&amp;&amp;(String(text).indexOf('ALTA')&lt;0||/(criticidade|prioridade|severidade)\s*[:=-]?\s*$/.test(s.slice(Math.max(0,m.index-25),m.index))))return false;out[r.name]=alias;return true;});});return out;}
+    function components(s){var out={},matches=String(s||'').match(/\b[A-Za-z][A-Za-z0-9]{2,11}-[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b/g)||[];matches.forEach(function(x){if(PRB_COMPONENT_PREFIXES.indexOf(x.split('-')[0].toUpperCase())&gt;=0||/-(srv|bff)-/i.test(x))out[fold(x)]=x;});return out;}
+    function urls(s){var out={},list=String(s||'').match(/https?:\/\/[^\s&lt;&gt;"']+/gi)||[];list.forEach(function(x){x=x.replace(/[.,;:)\]}]+$/g,'');var m=/^https?:\/\/([^\/?#]+)([^?#]*)/i.exec(x);if(!m)return;var host=fold(m[1]).replace(/:(80|443)$/,'');if(/(^|\.)(dynatrace\.com|service-now\.com|teams\.microsoft\.com|teams\.live\.com|zoom\.us|sharepoint\.com)$/.test(host))return;var path=(m[2]||'/').replace(/\/$/,'')||'/';out[host+path]={host:host,path:path,url:x};});return out;}
+    function friendly(i){var t=fold(i.title+' '+i.description),b=fold(i.board);if(/^\s*bs\s*-\s*diversos\b/.test(b)||/\b(diversas|multiplas|varias)\s+aplicacoes\b|\b(problema|impacto)\s+generalizado\b/.test(t))return 'Multiplas aplicacoes / impacto generalizado';var c=components(i.title),a=apps(i.title);if(keys(c).length){var v=c[keys(c)[0]];return (PRB_FRIENDLY_NAMES[v.split('-')[0].toUpperCase()]||v)+' \u2014 '+v;}if(keys(a).length)return keys(a).slice(0,3).map(function(k){return PRB_FRIENDLY_NAMES[k]||k;}).join(' / ');c=components(i.description);if(keys(c).length){var d=c[keys(c)[0]];return (PRB_FRIENDLY_NAMES[d.split('-')[0].toUpperCase()]||d)+' \u2014 '+d;}var prefix=i.ci.split('-')[0].toUpperCase();if(PRB_FRIENDLY_NAMES[i.ci])return PRB_FRIENDLY_NAMES[i.ci];if(PRB_FRIENDLY_NAMES[prefix])return PRB_FRIENDLY_NAMES[prefix]+' \u2014 '+i.ci;if(keys(i.pa).length)return keys(i.pa).slice(0,3).map(function(k){return PRB_FRIENDLY_NAMES[k]||k;}).join(' / ');if(keys(i.pc).length){var x=i.pc[keys(i.pc)[0]];return (PRB_FRIENDLY_NAMES[x.split('-')[0].toUpperCase()]||x)+' \u2014 '+x;}return keys(i.sa).length?keys(i.sa).slice(0,3).join(' / '):'Nao identificada com seguranca';}
+    function intersect(a,b,fn){keys(a).forEach(function(k){if(Object.prototype.hasOwnProperty.call(b,k))fn(k);});}
+
+    impacted(scoped.map(function(a){return a.id;}),C.ALERT_IMPACTED_RELATION,function(id,sid){alertById[id].si[sid]='servico impactado';});
+    var relatedIds={},invalidScoped=0;incidents.forEach(function(i){features(i);i.application=dynamicFriendly(i);i.group=i.application.split(' \u2014 ')[0];i.itom=classifyITOM(i);scoped.forEach(function(a,n){if(n%100===0)check();if(a.time&lt;i.start||a.time&gt;i.end)return;var c=match(i,a);if(!c)return;i.candidates.push(c);relatedIds[a.id]=true;(c.grade==='Forte'?i.strong:c.grade==='Media'?i.medium:i.weak).push(c);});
+        function chronological(a,b){return a.delta-b.delta||a.alert.number.localeCompare(b.alert.number);}i.strong.sort(chronological);i.first=i.strong[0]||null;i.before=i.strong.filter(function(c){return c.delta&lt;0;}).length;i.tone=i.before?'has-before':i.strong.length?'has-after':'';
+        var after=i.strong.filter(function(c){return c.delta&gt;=0;});i.firstAfter=after[0]||null;i.examples=i.strong.slice(0,C.STRONG_MEDIUM_EXAMPLES);if(i.firstAfter&amp;&amp;i.examples.indexOf(i.firstAfter)&lt;0){i.examples=i.examples.slice(0,C.STRONG_MEDIUM_EXAMPLES-1);i.examples.push(i.firstAfter);}i.medium.sort(function(a,b){return b.rank-a.rank||Math.abs(a.delta)-Math.abs(b.delta);});i.examples=i.examples.concat(i.medium.slice(0,C.STRONG_MEDIUM_EXAMPLES-i.examples.length)).sort(chronological);i.weak.sort(function(a,b){return b.rank-a.rank||Math.abs(a.delta)-Math.abs(b.delta);});i.weakExamples=i.weak.slice(0,C.WEAK_EXAMPLES).sort(chronological);
+    });
+    incidents.sort(function(a,b){return (a.first?a.first.delta:Infinity)-(b.first?b.first.delta:Infinity)||a.opened-b.opened||a.number.localeCompare(b.number);});
+    var itom=0,withoutNative=0,potential=0,withoutPotential=0;incidents.forEach(function(i){if(i.itom)itom++;if(!i.directAlerts.length)withoutNative++;if(!i.directAlerts.length&amp;&amp;i.strong.length+i.medium.length)potential++;if(i.strong.length+i.medium.length===0)withoutPotential++;});
+    var nativeOutside=keys(nativeAlerts).filter(function(id){return !scopedIds[id];}).length;
+    var cards=[[number(incidents.length),'Incidentes - Avaliados','Incidentes distintos associados por problem_id ou Parent do tipo Problem, conforme campos disponiveis.'],[pct(itom),'% de INC criado por ITOM',itom+'/'+incidents.length+'; alerta vinculado e Caller tecnico, canal de alerta ou criador de automacao configurado.'],[pct(withoutNative),'INC sem Alerta de TI \u2014 vinculo real',withoutNative+'/'+incidents.length+' sem alerta associado na instancia, independentemente da janela.'],[pct(potential),'% de INC com alertas em potencial',potential+'/'+incidents.length+'; forte/media na janela e sem vinculo real.'],[pct(withoutPotential),'% de INC sem potencial correlacao com Alertas de TI',withoutPotential+'/'+incidents.length+' sem forte/media na janela.']];
+    function cardHtml(items){return '&lt;div class="indicator-grid"&gt;'+items.map(function(c){return '&lt;article class="indicator-card"&gt;&lt;strong&gt;'+esc(c[0])+'&lt;/strong&gt;&lt;h3&gt;'+esc(c[1])+'&lt;/h3&gt;&lt;p&gt;'+esc(c[2])+'&lt;/p&gt;&lt;/article&gt;';}).join('')+'&lt;/div&gt;';}
+    function nativeId(i,a){return 'native-'+i.id+'-'+a.id;}
+    function nativeLink(i,a){return '&lt;a class="native-alert-link" href="#'+nativeId(i,a)+'"&gt;'+esc(a.number)+'&lt;/a&gt;';}
+    var incidentRows=incidents.map(function(i){return {tone:'incident-row '+i.tone,cells:['&lt;a class="incident-link" href="#case-'+i.id+'"&gt;'+esc(i.number)+'&lt;/a&gt;',i.directAlerts.map(function(a){return nativeLink(i,a);}).join('&lt;br&gt;'),i.directAlerts.map(function(a){return a.similar===null?'\u2014':number(a.similar);}).join('&lt;br&gt;'),esc(i.application),esc(i.priority),i.itom?'Yes':'No',esc(i.creator),esc(shown(i.opened)),i.first?esc(i.first.alert.number)+'&lt;br&gt;&lt;b&gt;'+esc(delta(i.first.delta))+'&lt;/b&gt;&lt;br&gt;&lt;small&gt;'+esc(i.first.alert.severity+' \u00b7 '+i.first.alert.source)+'&lt;/small&gt;':'Sem forte',i.strong.length+' / '+i.medium.length+' / '+i.weak.length,i.directAlerts.length?i.directAlerts.length+' alerta(s)':'Sem vinculo']};});
+    function alertsTable(i,items){if(!items.length)return '&lt;p&gt;Nenhum candidato com os criterios definidos.&lt;/p&gt;';return table(['Alerta','Severidade','Source','Inicio na origem','\u0394 referencia','Relacao','IC / node','Metrica','Criterio','Chave','INC vinculado'],items.map(function(c){var a=c.alert;return {tone:c.grade==='Forte'&amp;&amp;c.delta&lt;0?'alert-before':c===i.firstAfter?'alert-first-after':'',cells:[link(url('em_alert',a.id),a.number),esc(a.severity),esc(a.source),esc(shown(a.time)),esc(delta(c.delta)),esc(c.grade),esc(a.node||a.ci),esc(a.metric),esc(c.reasons[0].rule),esc(c.reasons[0].key),a.incidentId?link(url('incident',a.incidentId),a.incident||a.incidentId):'Sem vinculo']};}))+items.map(function(c){return '&lt;details class="evidence"&gt;&lt;summary&gt;Evidencias de '+esc(c.alert.number)+'&lt;/summary&gt;'+table(['Criterio','Evidencia no INC','Evidencia no alerta'],c.reasons.slice(0,6).map(function(r){return {cells:[esc(r.rule),esc(r.inc),esc(r.alert)]};}))+'&lt;/details&gt;';}).join('');}
+    var detail=incidents.map(function(i){return '&lt;details class="incident '+i.tone+'" id="case-'+i.id+'"&gt;&lt;summary&gt;'+esc(i.number+' \u2014 '+i.application+' \u2014 '+i.strong.length+' fortes / '+i.medium.length+' medias / '+i.weak.length+' fracas')+'&lt;/summary&gt;&lt;p&gt;'+link(url('incident',i.id),'Abrir INC no ServiceNow')+' \u00b7 Criado por: '+esc(i.creator)+' \u00b7 ITOM: '+(i.itom?'Yes':'No')+' - Criterio: '+esc(i.itomReason)+'&lt;/p&gt;&lt;div class="native-alert-block"&gt;&lt;h3&gt;Alerta de TI diretamente associado&lt;/h3&gt;'+(i.directAlerts.length?i.directAlerts.map(function(a){return '&lt;details class="native-alert-detail" id="'+nativeId(i,a)+'" data-case="case-'+i.id+'"&gt;&lt;summary&gt;'+esc(a.number+' \u00b7 '+a.severity+' \u00b7 '+a.source)+'&lt;/summary&gt;&lt;p&gt;'+link(url('em_alert',a.id),'Abrir alerta no ServiceNow')+'&lt;/p&gt;'+table(['Severidade','Source','Inicio na origem','Metrica','IC / node','Alertas Similares'],[{cells:[esc(a.severity),esc(a.source),esc(shown(a.time)),esc(a.metric),esc(a.ci||a.node),a.similar===null?'Indisponivel':link(listUrl('em_alert',a.similarQuery),number(a.similar))]}])+'&lt;p&gt;'+esc(a.similarStatus)+'. Os criterios e o periodo de similaridade sao controlados pelo ServiceNow.&lt;/p&gt;&lt;pre&gt;'+esc((a.shortDescription||a.description).slice(0,1800))+'&lt;/pre&gt;&lt;/details&gt;';}).join(''):'&lt;p&gt;Nenhum alerta diretamente vinculado.&lt;/p&gt;')+'&lt;/div&gt;&lt;p&gt;&lt;b&gt;'+esc(i.title)+'&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Aplicacao candidata: '+esc(i.application)+'. Referencia: abertura em '+esc(shown(i.opened))+'. Janela: '+esc(shown(i.start))+' ate '+esc(shown(i.end))+'. Alertas na janela: '+scoped.filter(function(a){return a.time&gt;=i.start&amp;&amp;a.time&lt;=i.end;}).length+'.&lt;/p&gt;&lt;pre&gt;'+esc(i.description)+'&lt;/pre&gt;&lt;p&gt;&lt;a href="#quadros-incidentes"&gt;Voltar a lista&lt;/a&gt;&lt;/p&gt;&lt;h3&gt;Forte/Media relacao \u2014 ate '+C.STRONG_MEDIUM_EXAMPLES+' exemplos&lt;/h3&gt;'+alertsTable(i,i.examples)+'&lt;h3&gt;Fraca relacao \u2014 ate '+C.WEAK_EXAMPLES+' exemplos&lt;/h3&gt;'+alertsTable(i,i.weakExamples)+'&lt;/details&gt;';}).join('');
+    var appGroups={};incidents.forEach(function(i){if(!appGroups[i.group])appGroups[i.group]=[];appGroups[i.group].push(i);});
+    var appHtml=keys(appGroups).sort(function(a,b){return appGroups[b].length-appGroups[a].length||a.localeCompare(b);}).map(function(name){return '&lt;button type="button" class="application-card" data-app="'+esc(name)+'"&gt;&lt;strong&gt;'+appGroups[name].length+'&lt;/strong&gt;&lt;span&gt;'+esc(name)+'&lt;/span&gt;&lt;/button&gt;';}).join('');
+    // Visao de SI informada no IC do alerta; classificacao pela classe real, nao pelo nome.
+    var siGroups={},siCount=0,otherCI=0,missingCI=0;scoped.forEach(function(a){if(['cmdb_ci_service_auto','cmdb_ci_service_calculated','cmdb_ci_service_discovered','cmdb_ci_service_by_tags'].indexOf(a.siClass)&gt;=0){siCount++;if(!siGroups[a.ciId])siGroups[a.ciId]={name:a.ci,id:a.ciId,count:0};siGroups[a.ciId].count++;}else if(a.ciId)otherCI++;else missingCI++;});
+    function renderSIOverview(){
+        var total=scoped.length;
+        function share(n,baseCount){return baseCount?(100*n/baseCount).toFixed(2).replace('.',',')+'%':'N/D';}
+        var cardsSI=[[number(siCount),'SI informada no IC do alerta',share(siCount,total)+' dos '+number(total)+' alertas avaliados.'],[number(otherCI),'IC associado de outra classe',share(otherCI,total)+' dos '+number(total)+' alertas avaliados.'],[number(missingCI),'Sem IC associado no alerta',share(missingCI,total)+' dos '+number(total)+' alertas avaliados.']];
+        var ordered=keys(siGroups).sort(function(a,b){return siGroups[b].count-siGroups[a].count||siGroups[a].name.localeCompare(siGroups[b].name)||a.localeCompare(b);});
+        var maximum=ordered.length?siGroups[ordered[0]].count:0,limit=Math.min(20,C.MAX_SI_GROUPS);
+        var classNames={cmdb_ci_service_auto:'Service Instance / Application Service',cmdb_ci_service_calculated:'Calculated Application Service',cmdb_ci_service_discovered:'Mapped Application Service',cmdb_ci_service_by_tags:'Tag-Based Application Service'};
+        var bars=ordered.slice(0,limit).map(function(id,pos){
+            var group=siGroups[id],sample=scoped.filter(function(a){return a.ciId===id;})[0];
+            var meta=sample?(classNames[sample.siClass]||sample.siClass):'';
+            return '&lt;div class="ranking-row"&gt;&lt;div class="ranking-label"&gt;&lt;span class="ranking-pos"&gt;'+('0'+(pos+1)).slice(-2)+'&lt;/span&gt;&lt;div&gt;'+link(url('cmdb_ci',id),group.name)+'&lt;span class="si-sub"&gt;'+esc(meta)+'&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ranking-track" role="img" aria-label="'+esc(group.name+': '+group.count+' alerta(s); '+share(group.count,siCount))+'"&gt;&lt;div class="ranking-fill aplicacao" style="width:'+(maximum?100*group.count/maximum:0).toFixed(2)+'%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="ranking-value"&gt;&lt;b&gt;'+number(group.count)+'&lt;/b&gt;&lt;small&gt;'+share(group.count,siCount)+'&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;';
+        }).join('');
+        return '&lt;section id="service-instances" class="ranking-section"&gt;&lt;p class="ranking-eyebrow"&gt;NORMALIZACAO DE SERVICE INSTANCES&lt;/p&gt;&lt;h2&gt;Service Instance associada aos alertas&lt;/h2&gt;&lt;div class="preview-context"&gt;Visao calculada exclusivamente para os '+number(total)+' alertas distintos nas janelas dos incidentes deste PRB. Associacao de SI nao comprova indisponibilidade ou causalidade.&lt;/div&gt;&lt;p&gt;Fonte: IC associado e classe real do IC no alerta. Correspondencias por nome, TAG ou URL continuam como evidencias textuais e nao preenchem uma referencia de SI.&lt;/p&gt;'+cardHtml(cardsSI)+'&lt;p&gt;Foram identificadas '+number(ordered.length)+' Service Instance(s) distintas pelo sys_id do IC associado.&lt;/p&gt;&lt;details&gt;&lt;summary&gt;Como a normalizacao foi aplicada&lt;/summary&gt;&lt;p&gt;A classificacao utiliza a classe real do IC do alerta. A contagem e distinta por alerta; o agrupamento utiliza o sys_id da SI e o nome exibido no CMDB. Nomes iguais nao unificam registros com IDs diferentes.&lt;/p&gt;&lt;p&gt;Esta visao apresenta apenas SIs diretamente informadas em cmdb_ci do alerta. Servicos impactados sao avaliados no motor de correlacao, mas nao sao convertidos em associacao direta nesta secao. Os tres cards usam como denominador todos os alertas avaliados. Os percentuais das barras usam apenas os alertas com SI direta.&lt;/p&gt;&lt;/details&gt;&lt;h3&gt;TOP #20 - Service Instances informadas nos alertas&lt;/h3&gt;'+(ordered.length?'&lt;p&gt;Volume de alertas distintos, de todos os tipos, agrupado pela SI associada. Percentuais sobre os '+number(siCount)+' alertas com SI direta. Escala de zero a '+number(maximum)+' alerta(s).&lt;/p&gt;'+bars+(ordered.length&gt;limit?'&lt;p&gt;Exibidas '+limit+' de '+ordered.length+' SIs; os cards consideram todo o recorte.&lt;/p&gt;':''):'&lt;p&gt;Nenhum alerta do recorte possui uma SI diretamente associada no IC. O ranking nao possui itens para exibir.&lt;/p&gt;')+'&lt;/section&gt;';
+    }
+
+    var elapsed=((new Date().getTime()-startedMs)/1000).toFixed(2), instance=gs.getProperty('instance_name')||base;
+    var h='&lt;!doctype html&gt;&lt;html lang="pt-BR"&gt;&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;Relatorio PRB - Auto avaliacao de INC x Alertas de TI&lt;/title&gt;&lt;style&gt;'+PRB_REPORT_CSS+'&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;div class="prb-brand"&gt;AOOP / NTT DATA&lt;/div&gt;&lt;h1&gt;Relatorio PRB - Auto avaliacao de INC x Alertas de TI&lt;/h1&gt;&lt;p&gt;Relatorio automatizado para apoio de investigacao de Problem (PRB), associado aos processos de Gerenciamento de Eventos e Incidentes.&lt;/p&gt;&lt;div class="execution-meta"&gt;&lt;div&gt;Nome da Instancia: '+link(base,instance)+'&lt;/div&gt;&lt;div&gt;Data de Execucao: '+esc(started.getDisplayValue())+'&lt;/div&gt;&lt;div&gt;Executado por: '+esc(request.requestedName||gs.getUserDisplayName())+'&lt;/div&gt;&lt;/div&gt;&lt;/header&gt;&lt;main&gt;&lt;section id="aviso-relatorio"&gt;&lt;h2&gt;Sobre este relatorio&lt;/h2&gt;&lt;p&gt;Apoia o post-mortem ao buscar alertas vinculados ou com similaridade de aplicacao, URL e texto na janela de cada incidente. As correspondencias ajudam a investigar alertas antecedentes e oportunidades de melhoria da monitoracao.&lt;/p&gt;&lt;p&gt;&lt;b&gt;E um acelerador de analise: nao comprova causalidade nem substitui os times de Monitoracao e Gerenciamento de Servicos de TI.&lt;/b&gt;&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;Resumo executivo&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Numero do Problema:&lt;/b&gt; '+link(url('problem',problem.id),problem.number)+'&lt;br&gt;&lt;b&gt;Empresa:&lt;/b&gt; '+esc(problem.company)+'&lt;br&gt;&lt;b&gt;Titulo:&lt;/b&gt; '+esc(problem.title)+'&lt;/p&gt;&lt;/section&gt;'+(warnings.length?'&lt;section class="note"&gt;&lt;b&gt;Observacoes&lt;/b&gt;&lt;ul&gt;'+warnings.map(function(w){return '&lt;li&gt;'+esc(w)+'&lt;/li&gt;';}).join('')+'&lt;/ul&gt;&lt;/section&gt;':'')+'&lt;section&gt;&lt;h2&gt;Indicadores de Incidentes&lt;/h2&gt;'+cardHtml(cards)+'&lt;/section&gt;&lt;section&gt;&lt;h2&gt;Indicadores de Alertas de TI&lt;/h2&gt;'+cardHtml([[number(scoped.length),'Alertas de TI - Avaliados','Uniao distinta das janelas de '+C.BEFORE_HOURS+'h antes ate 1h depois. Sem filtro de type, source ou severidade.'],[number(keys(relatedIds).length),'Alertas de TI - Potencial Relacionamento','Alertas distintos com relacao forte, media ou fraca.']])+(nativeOutside?'&lt;p&gt;'+nativeOutside+' alerta(s) diretamente vinculado(s) fora das janelas permanecem no detalhe e na verificacao de vinculo real, mas nao entram no volume de alertas avaliados temporalmente.&lt;/p&gt;':'')+'&lt;/section&gt;&lt;section&gt;&lt;h2&gt;Incidentes por aplicacao&lt;/h2&gt;&lt;button type="button" id="reset"&gt;Ver todos&lt;/button&gt;&lt;div class="application-grid"&gt;'+appHtml+'&lt;/div&gt;&lt;/section&gt;&lt;details id="metodo-temporal" class="compact-method"&gt;&lt;summary&gt;Como ler os resultados&lt;/summary&gt;&lt;p&gt;\u0394 = inicio do alerta \u2212 abertura do INC. Janela de '+C.BEFORE_HOURS+'h antes ate 1h depois. Negativo: alerta anterior. Verde: forte anterior. Azul: primeiro forte no instante ou depois. Similaridade nao comprova causa raiz.&lt;/p&gt;&lt;p&gt;Vinculo real e consultado em em_alert.incident sem janela. Origem ITOM exige alerta vinculado e Caller tecnico por sys_id, canal de alerta ou criador de automacao configurado. Nao significa necessariamente criacao sem acionamento humano. Potencial exige forte/media na janela e ausencia de vinculo real; sem potencial significa nenhum forte/media. Percentuais podem se sobrepor.&lt;/p&gt;&lt;p&gt;Alertas Similares usa EmAiInsight.getRelatedAlertQuery: criterios, inclusao do proprio alerta e periodo permanecem os da consulta nativa. Indisponivel nao significa zero. Janelas usam datas internas UTC; exibicao usa o fuso da sessao.&lt;/p&gt;&lt;/details&gt;&lt;section id="quadros-incidentes"&gt;&lt;h2&gt;Incidentes avaliados&lt;/h2&gt;&lt;input id="search" type="search" placeholder="Buscar INC, aplicacao ou titulo"&gt;&lt;p id="visible-count"&gt;&lt;/p&gt;'+table(['INC \u2014 abrir detalhe','ALERT - abrir detalhe','Alertas Similares','Aplicacao','Prioridade','INC criado a partir de ITOM','Criado por','Abertura','Primeiro forte / \u0394 referencia','Fortes / medias / fracas','Vinculo real'],incidentRows)+'&lt;/section&gt;&lt;section&gt;&lt;h2&gt;Criterios de relacao&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Forte:&lt;/b&gt; vinculo registrado, URL especifica igual, componente completo ou aplicacao inequivoca em campos primarios. &lt;b&gt;Media:&lt;/b&gt; historico/servico/oferta, corpo operacional, familia generica ou mesmo IC tecnico. &lt;b&gt;Fraca:&lt;/b&gt; TAG generica, prefixo ou host sem caminho confirmado. TAG estruturada identificadora pode ser Forte/Media. Mesma SI por sys_id direto/impactado tem precedencia. Ambiente/SIs divergentes limitam inferencias textuais a Media. Alias isolado nao e Forte. Somente proximidade temporal nao gera correspondencia.&lt;/p&gt;&lt;/section&gt;&lt;section id="detalhes-incidentes"&gt;&lt;h2&gt;Alertas e evidencias por incidente&lt;/h2&gt;'+detail+'&lt;/section&gt;'+renderSIOverview()+'&lt;/main&gt;&lt;footer class="prb-footer"&gt;PRB Analysis v1.3 \u00b7 Motor v0.2 \u00b7 '+esc(problem.number)+' \u00b7 Processamento ate a montagem do HTML: '+elapsed+' s \u00b7 '+queries+' consultas. HTML anexado ao PRB de origem.&lt;/footer&gt;';
+    var ids=incidents.map(function(i){return {id:i.id,app:i.group,title:fold(i.number+' '+i.application+' '+i.title)};});
+    h+='&lt;script&gt;const cases='+JSON.stringify(ids).replace(/&lt;/g,'\\u003c')+';let app="";function apply(){const q=document.getElementById("search").value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();let n=0;for(const c of cases){const show=(!app||c.app===app)&amp;&amp;c.title.includes(q);document.getElementById("case-"+c.id).hidden=!show;const row=document.querySelector("a[href=\\\"#case-"+c.id+"\\\"]").closest("tr");row.hidden=!show;if(show)n++;}document.getElementById("visible-count").textContent=n+" de "+cases.length+" incidentes";}document.getElementById("search").addEventListener("input",apply);document.getElementById("reset").onclick=()=&gt;{app="";document.getElementById("search").value="";apply();};document.querySelectorAll("[data-app]").forEach(x=&gt;x.onclick=()=&gt;{app=x.dataset.app;document.getElementById("search").value="";apply();document.getElementById("quadros-incidentes").scrollIntoView();});function openTarget(){const el=document.getElementById(location.hash.slice(1));if(!el)return;const c=el.closest("details.incident");if(c&amp;&amp;c.hidden){app="";document.getElementById("search").value="";apply();}let p=el;while(p){if(p.tagName==="DETAILS")p.open=true;p=p.parentElement;}el.scrollIntoView();}window.addEventListener("hashchange",openTarget);document.querySelectorAll("a[href^=\\\"#\\\"]").forEach(x=&gt;x.addEventListener("click",()=&gt;setTimeout(openTarget,0)));apply();if(location.hash)openTarget();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;';
+    // Mantem strings do script cliente intactas; apenas textos/atributos escapados viram entidades.
+    var scriptAt=h.indexOf('&lt;script&gt;');var scriptText=h.slice(scriptAt).replace(/[^\x00-\x7f]/g,function(c){return '\\u'+('0000'+c.charCodeAt(0).toString(16)).slice(-4);});var htmlOutput=ascii(h.slice(0,scriptAt))+scriptText;
+    check();var file=C.FILE_PREFIX+'_'+problem.number+'_'+started.getNumericValue()+'.html';
+    // Releitura minima: apenas anexo neste Problem; nao insere INC de teste.
+    var target=gr('problem');if(!target.get(problem.id))throw new Error('PRB removido antes da gravacao do anexo.');
+    var att=new GlideSysAttachment().write(target,file,'text/html; charset=UTF-8',htmlOutput);
+    if(!att)throw new Error('Falha ao anexar HTML no PRB.');
+    var seconds=((new Date().getTime()-startedMs)/1000).toFixed(2);
+    gs.info('[PRB ANALYSIS] PRB='+problem.number+' | INC='+incidents.length+' | Alertas='+scoped.length+' | Tempo='+seconds+' s | Anexo='+att);
+    return {attachment:String(att),file:file,incidents:incidents.length,alerts:scoped.length,seconds:seconds};
+ },
+ type: 'AOOP_PRBAnalysis'
+};
+</script>
+    <description>AOOP PRB INC x Alertas v1.3 - componente isolado.</description>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sys_script_include>
+  <sys_script_include action="INSERT_OR_UPDATE">
+    <sys_id>b15742970f951fc7c4e912c535127031</sys_id>
+    <name>AOOP_PRBAnalysisAjax</name>
+    <api_name>global.AOOP_PRBAnalysisAjax</api_name>
+    <active>true</active>
+    <client_callable>true</client_callable>
+    <access>package_private</access>
+    <script>var AOOP_PRBAnalysisAjax = Class.create();
+AOOP_PRBAnalysisAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+    requestAnalysis: function() {
+        var C=new AOOP_PRBAnalysisConfig().get(),prefix='[Create - INC and Alert Relationship Analysis]';
+        try {
+            if(!gs.hasRole(C.REQUIRED_ROLE))throw new Error('Permissao insuficiente para executar a analise.');
+            var id=String(this.getParameter('sysparm_problem_id')||''),raw=String(this.getParameter('sysparm_before_hours')||'');
+            if(!/^[a-f0-9]{32}$/i.test(id))throw new Error('Problem invalido.');
+            if(!/^[2-8]$/.test(raw))throw new Error('Selecione um numero inteiro entre 2 e 8 horas.');
+            var p=new GlideRecordSecure('problem');if(!p.get(id)||!p.canRead()||!p.canWrite()||!p.work_notes.canWrite())throw new Error('Sem acesso para ler e atualizar o Problem.');
+            // Metodo rapido: somente nota + evento. Nenhuma query de alertas ou geracao de HTML.
+            var payload={beforeHours:Number(raw),afterHours:1,requestedBy:String(gs.getUserID()),requestedName:String(gs.getUserDisplayName()),requestedAt:String(new GlideDateTime().getValue())};
+            p.work_notes=prefix+' - Iniciar\u00e1 a an\u00e1lise automatizada dos incidentes associados ao este registro de problema.';
+            if(!p.update())throw new Error('Nao foi possivel registrar a solicitacao no Problem.');
+            gs.eventQueue(C.EVENT_NAME,p,JSON.stringify(payload),'');
+            return JSON.stringify({ok:true,message:'Solicitacao recebida. A analise sera executada em segundo plano. Acompanhe as Work notes e os anexos do PRB.'});
+        } catch(e) {
+            gs.error(prefix+' Solicitacao recusada: '+String(e.message||e));
+            return JSON.stringify({ok:false,message:String(e.message||e)});
+        }
+    },
+    isPublic: function(){return false;},
+    type: 'AOOP_PRBAnalysisAjax'
+});
+</script>
+    <description>AOOP PRB INC x Alertas v1.3 - componente isolado.</description>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sys_script_include>
+  <sysevent_register action="INSERT_OR_UPDATE">
+    <sys_id>4094480889871fb57a2daca6824c3b7c</sys_id>
+    <event_name>aoop.prb.inc_alert.analysis</event_name>
+    <table>problem</table>
+    <queue />
+    <description>Analise assincrona de incidentes e alertas a partir do Problem.</description>
+    <fired_by>AOOP_PRBAnalysisAjax</fired_by>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sysevent_register>
+  <sysevent_script_action action="INSERT_OR_UPDATE">
+    <sys_id>fe8da097074326c06c46280b23830f0a</sys_id>
+    <name>AOOP - PRB INC Alert Analysis Worker</name>
+    <active>true</active>
+    <event_name>aoop.prb.inc_alert.analysis</event_name>
+    <order>100</order>
+    <script>(function processPRBAnalysis() {
+    var prefix='[Create - INC and Alert Relationship Analysis]',id=String(current.getUniqueValue()),payload;
+    try {
+        payload=JSON.parse(String(event.parm1));
+        if(!payload||typeof payload.beforeHours!=='number'||payload.beforeHours%1||payload.beforeHours&lt;2||payload.beforeHours&gt;8||payload.afterHours!==1)throw new Error('Janela de analise invalida no evento.');
+        var result=new AOOP_PRBAnalysis().run(id,payload.beforeHours,payload);
+        var p=new GlideRecord('problem');if(!p.get(id))throw new Error('Problem nao localizado apos a analise.');
+        p.work_notes=prefix+' - Conclu\u00eddo, anexo dispon\u00edvel neste registro. Por favor, baixar e avaliar.'+
+            '\nArquivo: '+result.file+'\nAcesso: '+gs.getProperty('glide.servlet.uri')+'sys_attachment.do?sys_id='+result.attachment+
+            '\nJanela: '+payload.beforeHours+'h antes ate 1h depois da abertura de cada INC.'+
+            '\nIncidentes: '+result.incidents+' | Alertas avaliados: '+result.alerts+' | Tempo de execucao: '+result.seconds+' s.'+
+            '\nSolicitado por: '+payload.requestedName;
+        if(!p.update())throw new Error('HTML anexado, mas nao foi possivel registrar a nota de conclusao.');
+    } catch(e) {
+        gs.error(prefix+' PRB='+id+' | '+String(e.message||e));
+        var failed=new GlideRecord('problem');if(failed.get(id)){
+            failed.work_notes=prefix+' - Falha na an\u00e1lise automatizada. '+String(e.message||e)+
+                '\nNenhum relatorio parcial deve ser considerado conclusivo. Consulte o log da execucao.';failed.update();
+        }
+    }
+})();
+</script>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sysevent_script_action>
+  <sys_ui_page action="INSERT_OR_UPDATE">
+    <sys_id>0418f9cc2d456dca4a51e9906c8ac43d</sys_id>
+    <name>aoop_prb_analysis_options</name>
+    <direct>false</direct>
+    <html>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+&lt;j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null"&gt;
+  &lt;div style="padding:20px"&gt;
+    &lt;p&gt;Selecionar a janela de busca de Alertas de TI para cada incidente associado ao Problem.&lt;/p&gt;
+    &lt;label for="aoop_before_hours"&gt;&lt;strong&gt;De: horas antes da abertura do INC&lt;/strong&gt;&lt;/label&gt;
+    &lt;select id="aoop_before_hours" class="form-control"&gt;
+      &lt;option value="2"&gt;2 horas&lt;/option&gt;&lt;option value="3"&gt;3 horas&lt;/option&gt;&lt;option value="4"&gt;4 horas&lt;/option&gt;
+      &lt;option value="5"&gt;5 horas&lt;/option&gt;&lt;option value="6"&gt;6 horas&lt;/option&gt;&lt;option value="7"&gt;7 horas&lt;/option&gt;&lt;option value="8"&gt;8 horas&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p style="margin-top:12px"&gt;&lt;strong&gt;Até: 1 hora depois da abertura do INC (fixo).&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;A análise é executada em segundo plano. Ao terminar, o HTML ficará nos anexos e uma nota será registrada no Problem.&lt;/p&gt;
+    &lt;p id="aoop_request_status" role="status" aria-live="polite"&gt;&lt;/p&gt;
+    &lt;div style="text-align:right;margin-top:16px"&gt;
+      &lt;button class="btn btn-default" onclick="aoopCancelAnalysis();return false;"&gt;Cancelar&lt;/button&gt;
+      &lt;button id="aoop_start_analysis" class="btn btn-primary" onclick="aoopSubmitAnalysis();return false;"&gt;Iniciar análise&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/j:jelly&gt;
+</html>
+    <client_script>var aoopPRBRequestPending=false;
+function aoopCancelAnalysis(){GlideModal.get().destroy();}
+function aoopSubmitAnalysis(){
+    if(aoopPRBRequestPending)return;
+    var modal=GlideModal.get(),id=String(modal.getPreference('problem_id')||''),hours=document.getElementById('aoop_before_hours').value;
+    var button=document.getElementById('aoop_start_analysis'),status=document.getElementById('aoop_request_status');
+    if(!/^[a-f0-9]{32}$/i.test(id)||!/^[2-8]$/.test(hours)){status.textContent='Problem ou janela invalida.';return;}
+    aoopPRBRequestPending=true;button.disabled=true;status.textContent='Registrando solicitacao...';
+    var ga=new GlideAjax('AOOP_PRBAnalysisAjax');
+    ga.addParam('sysparm_name','requestAnalysis');ga.addParam('sysparm_problem_id',id);ga.addParam('sysparm_before_hours',hours);
+    // Callback assincrono: nunca getXMLWait(), gsftSubmit() ou polling bloqueante.
+    ga.getXMLAnswer(function(answer){
+        var response;try{response=JSON.parse(answer);}catch(e){response={ok:false,message:'Resposta indisponivel. Verifique as Work notes antes de tentar novamente.'};}
+        if(!response.ok){status.textContent=response.message;button.disabled=false;aoopPRBRequestPending=false;return;}
+        status.textContent=response.message;
+        if(typeof g_form!=='undefined')g_form.addInfoMessage(response.message);
+        modal.destroy();
+    });
+}
+</client_script>
+    <description>Janela 2 a 8h antes e 1h depois; solicitacao assincrona.</description>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sys_ui_page>
+  <sys_ui_action action="INSERT_OR_UPDATE">
+    <sys_id>61e6965ce34c416b1901324a981ec856</sys_id>
+    <name>Create - INC and Alert Relationship Analysis</name>
+    <action_name>aoop_prb_inc_alert_analysis</action_name>
+    <table>problem</table>
+    <active>true</active>
+    <client>true</client>
+    <form_action>true</form_action>
+    <list_action>false</list_action>
+    <form_link>true</form_link>
+    <form_button>false</form_button>
+    <form_context_menu>false</form_context_menu>
+    <list_link>false</list_link>
+    <list_button>false</list_button>
+    <show_insert>false</show_insert>
+    <show_update>true</show_update>
+    <onclick>aoopOpenPRBAnalysis();</onclick>
+    <condition>current.getTableName() == 'problem' &amp;&amp; !current.isNewRecord() &amp;&amp; current.canWrite() &amp;&amp; gs.hasRole(new AOOP_PRBAnalysisConfig().get().REQUIRED_ROLE)</condition>
+    <script>function aoopOpenPRBAnalysis() {
+    if(g_form.getTableName()!=='problem'||g_form.isNewRecord())return false;
+    var modal=new GlideModal('aoop_prb_analysis_options',false,520);
+    modal.setTitle('Create - INC and Alert Relationship Analysis');
+    modal.setPreference('problem_id',g_form.getUniqueValue());
+    modal.render();
+    return false;
+}
+</script>
+    <order>500</order>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sys_ui_action>
+  <sys_translated action="INSERT_OR_UPDATE">
+    <sys_id>5e66fa0523d458ded8f46c46f8039236</sys_id>
+    <name>sys_ui_action</name>
+    <element>name</element>
+    <value>Create - INC and Alert Relationship Anal</value>
+    <label>Create - INC and Alert Relationship Analysis</label>
+    <language>en</language>
+    <sys_scope>global</sys_scope>
+    <sys_package>global</sys_package>
+  </sys_translated>
+</unload>
