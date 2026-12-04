@@ -4,10 +4,10 @@
 
 | Item | Versão / identificação | Origem |
 |---|---|---|
-| Solução instalada por ação de PRB | v1.3, motor v0.2 | Pacote `AOOP_PRB_Analysis_ServiceNow_v1_3.zip` entregue em 02/12/2026. |
-| XML | `servicenow/AOOP_PRB_Analysis_v1_3.xml` | Mesmo conteúdo do pacote v1.3; não é uma nova exportação da instância. |
+| Solução instalada por ação de PRB | v1.4, motor v0.3 | Evolução controlada do pacote v1.3 em 04/12/2026, com remoção física dos dicionários. |
+| XML | `servicenow/AOOP_PRB_Analysis_v1_4.xml` | XML gerado das fontes v1.4; preserva sys_ids dos componentes e mantém o fluxo clássico. |
 | Massa | `test-data/AOOP_PRB_Massa_Teste_v1.js` e `.txt` | Última revisão entregue, com criação ITOM nativa e PRB criado ao final; funcionamento confirmado pelo usuário em 04/12/2026. |
-| Documentação | 04/12/2026 | Regras conferidas no código versionado, sem ampliar funcionalidade. |
+| Documentação | 04/12/2026 | Regras conferidas no código v1.4, com perdas de aliases documentadas. |
 
 O pedido de armazenamento confirma que a última massa funcionou. Não foram fornecidos nesta confirmação números do novo PRB/INC/alertas nem o log final; nenhum resultado operacional novo foi inventado ou anexado ao repositório.
 
@@ -17,6 +17,8 @@ O pedido de armazenamento confirma que a última massa funcionou. Não foram for
 - **v1.1:** vínculo de INC por `problem_id` e/ou `parent`, respeitando o schema; Parent apenas para Problem, sem criar campo ausente.
 - **v1.2:** reconhecimento ITOM aceita Caller técnico por sys_id, canal configurado ou criador configurado, sempre exigindo vínculo real com alerta.
 - **v1.3:** visão de SIs com três cards, percentuais e TOP 20 por sys_id; preserva regras de janela/correlação.
+
+- **v1.4:** remoção física de aliases/aplicações, prefixos específicos e nomes amigáveis; motor dinâmico v0.3.
 
 A interface continua clássica. Nenhum botão adicional para SOW foi incluído nesta entrega.
 
@@ -45,3 +47,23 @@ As contagens acima pressupõem somente os registros sintéticos no recorte. Dado
 A inspeção dos exemplos fornecidos na PDI confirmou Caller Event Management, canal vazio e resolução do INC após fechar o alerta. O código do handler nativo foi lido para adaptar a chamada e a verificação do vínculo; não foi modificado. O fluxo acionado pelo gerador usa `autoOpen=false`: criação pelo handler a partir do alerta, não teste de regra automática sem intervenção humana.
 
 Os testes locais não comprovam permissões, desempenho em produção, execução assíncrona real, rotinas nativas de agrupamento/Alertas Similares ou promoção para outro ambiente. O XML versionado corresponde ao pacote entregue e suas fontes; não confirma eventual edição posterior feita diretamente na instância.
+
+
+## Aceite da remoção do dicionário — 04/12/2026
+
+Foram comparados oito casos direcionados no código v1.3 e no código final v1.4:
+
+| Caso | v1.3 | v1.4 | Avaliação |
+|---|---|---|---|
+| Alias isolado PIX | Média / 70 | Sem correspondência | Perda esperada: sem identidade estruturada. |
+| BSPN e PDN como aliases da mesma aplicação | Média / 70 | Sem correspondência | Perda esperada: equivalência cadastrada removida. |
+| CADP-NODE1 e CADP-NODE2, somente prefixo cadastrado | Fraca / 35 | Sem correspondência | Perda esperada: família específica retirada. |
+| Aplicação nova em TAG identificadora | Forte / 92 | Forte / 92 | Preservado. |
+| Mesmo componente completo CADP-NODE1 | Forte / 96 | Forte / 96 | Preservado por extração dinâmica, sem cadastro. |
+| Mesma SI impactada nos dois lados | Forte / 105 | Forte / 105 | Preservado. |
+| Família genérica XYZ-srv-api1 / XYZ-bff-api2 | Fraca / 35 | Fraca / 35 | Preservado sem prefixos específicos. |
+| Nome exato em campo estruturado de aplicação | Forte / 96 | Forte / 96 | Preservado; aliases secundários deixam de participar. |
+
+Na PDI, o código final v1.4 foi comparado antes da instalação com a versão instalada v1.3, usando uma única leitura dos dados do PRB0040001 e janela de 4h antes/1h depois: 4 INC, 18 alertas, 16 pares (12 fortes, 4 médios, 0 fracos), sem mudança de pares, classes, pontuações, evidências ou aplicações candidatas. Nenhum componente foi alterado durante essa comparação.
+
+O resumo da comparação usa uma massa sintética. Não garante preservação de correspondências que dependiam apenas de cadastros específicos em bases reais. Essas perdas são intencionais na v1.4, conforme os testes direcionados.

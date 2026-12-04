@@ -5,9 +5,9 @@ const Class={create:()=>function(){if(this.initialize)this.initialize.apply(this
 const source=fs.readFileSync(p+'AOOP_PRBAnalysis.js','utf8');
 // Extract the pure rule functions from the exact deployed source.
 const helpers=source.slice(source.indexOf('    function keys'),source.indexOf('    if(!/^[a-f0-9]'));
-const legacy=source.slice(source.indexOf('    function apps(text)'),source.indexOf('    impacted(scoped.map'));
-const dynamic=source.slice(source.indexOf('    // Motor v0.2'),source.indexOf('    C.ITOM_CREATORS'));
-const context={C:{MAX_SECONDS:240,TRUSTED_TAG_KEYS:['app','application','system']},startedMs:Date.now(),PRB_CORRELATION_RULES:[],PRB_COMPONENT_PREFIXES:[],PRB_FRIENDLY_NAMES:{},keys:Object.keys,isSI:()=>false};
+const legacy=source.slice(source.indexOf('    function components(s)'),source.indexOf('    impacted(scoped.map'));
+const dynamic=source.slice(source.indexOf('    // Motor dinamico'),source.indexOf('    C.ITOM_CREATORS'));
+const context={C:{MAX_SECONDS:240,TRUSTED_TAG_KEYS:['app','application','system']},startedMs:Date.now(),keys:Object.keys,isSI:()=>false};
 vm.createContext(context);vm.runInContext(helpers+legacy+dynamic,context);
 function test(inc={},alert={}){
  let i={id:'i',number:'INC001',opened:0,primary:'',secondary:'',ci:'',si:{},fields:{},...inc};
@@ -73,7 +73,7 @@ r=h.run({parentOnly:true,noProblemId:true,nonProblem:true});assert(r.error);asse
 r=h.run({parentOnly:true,noProblemId:true,unrelated:true});assert.ifError(r.error);assert.equal(r.result.incidents,0);
 console.log('PASS: parent-only schema, problem_id-only schema, OR dedup, neither field, non-Problem parent rejected, unrelated parent excluded.');
 context.C.ITOM_CALLER_SYS_IDS=['native-event-caller'];context.C.ITOM_CONTACT_TYPES=['alarm','alert'];context.creatorMap={'$system':true};
-vm.runInContext(source.slice(source.indexOf('    function classifyITOM'),source.indexOf('    // Motor v0.2')),context);
+vm.runInContext(source.slice(source.indexOf('    function classifyITOM'),source.indexOf('    // Motor dinamico')),context);
 function origin(overrides={}){const inc={directAlerts:[{id:'a'}],callerId:'ordinary-user',contactType:'phone',creator:'diego.peukert',...overrides};return {yes:context.classifyITOM(inc),reason:inc.itomReason};}
 assert.equal(origin({callerId:'native-event-caller'}).yes,true);
 assert.equal(origin({contactType:'Alert'}).yes,true);

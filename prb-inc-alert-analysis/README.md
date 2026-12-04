@@ -4,12 +4,12 @@ Gera um relatório HTML de apoio à investigação de Problem a partir dos incid
 
 | Item | Entrega |
 |---|---|
-| Versão da solução / motor | 1.3 / regras 0.2 |
+| Versão da solução / motor | 1.4 / regras 0.3 |
 | Aplicação | Global |
 | Interface | Formulário clássico de Problem; Related Link |
 | Ação | **Create - INC and Alert Relationship Analysis** |
 | Saída | HTML anexado ao próprio PRB e acompanhamento em Work notes |
-| XML | [AOOP_PRB_Analysis_v1_3.xml](servicenow/AOOP_PRB_Analysis_v1_3.xml) |
+| XML | [AOOP_PRB_Analysis_v1_4.xml](servicenow/AOOP_PRB_Analysis_v1_4.xml) |
 | Massa de testes | [JS](test-data/AOOP_PRB_Massa_Teste_v1.js) · [TXT para copiar no Background](test-data/AOOP_PRB_Massa_Teste_v1.txt) |
 
 A análise apoia o post-mortem e a identificação de oportunidades de monitoração. Similaridade não comprova causa raiz, impacto ou que um alerta poderia criar automaticamente um incidente. O motor usa regras determinísticas, sem IA/ML, embeddings ou comparação semântica de frases livres.
@@ -39,7 +39,7 @@ A ação considera dados já salvos. Ela não salva alterações pendentes do fo
 | Quais INC entram? | Os associados ao PRB por `problem_id` ou `parent`, conforme os campos existentes. Sem filtro de prioridade. |
 | Quais alertas entram? | Todos os alertas distintos nas janelas dos INC, usando `initial_remote_time`, sem filtrar fonte, tipo, severidade ou estado. |
 | O que é vínculo direto? | `em_alert.incident` referencia o INC; esse vínculo é consultado mesmo fora da janela. |
-| Como acha relação indireta? | Compara SI por ID, URL específica, nome completo de aplicação/componente, texto operacional, tags identificadoras, aliases, IC técnico e famílias de componentes. |
+| Como acha relação indireta? | Compara SI por ID, URL específica, nome completo de aplicação/componente, texto operacional, tags identificadoras, IC técnico e famílias técnicas genéricas de componentes. |
 | Como decide a força? | A evidência de maior pontuação vence: Forte ≥90, Média ≥60, Fraca <60. Não soma pontos. |
 | O que evita falso positivo? | Nomes genéricos são descartados; contexto secundário pesa menos; ambiente/SIs divergentes limitam inferências textuais a Média. Proximidade de horário sozinha não cria relação. |
 | Altera vínculos de INC/alerta? | Não. A solução lê esses registros e grava somente o relatório e notas no PRB. A massa de testes é um script separado que cria registros. |
@@ -56,14 +56,16 @@ Consulte a tabela completa em [REGRAS_CORRELACAO.md](docs/REGRAS_CORRELACAO.md);
 - Consulta nativa de Alertas Similares para os alertas diretamente associados.
 - Visão de SIs diretamente informadas nos alertas, com três cards e TOP 20 por volume.
 
-Não confundir esta aplicação com o assessment anterior em Python/CSV do repositório SN-Assessment: aqui a consulta é feita na instância, por PRB, e a referência temporal é `incident.opened_at`. Esta v1.3 não substitui a abertura por datas reais de sala de crise.
+Não confundir esta aplicação com o assessment anterior em Python/CSV do repositório SN-Assessment: aqui a consulta é feita na instância, por PRB, e a referência temporal é `incident.opened_at`. Esta v1.4 não substitui a abertura por datas reais de sala de crise.
 
 ## Reprodução das verificações locais
 
-Requer Node.js com o parser Acorn interno disponível, como no ambiente usado na entrega. Os testes não se conectam à instância; usam APIs simuladas.
+Requer Node.js com o parser Acorn interno disponível, como no ambiente usado na entrega. Os testes não se conectam à instância; usam APIs simuladas. A v1.4 não contém cadastro de aplicações, aliases ou prefixos específicos.
 
 ```bash
+python3 tests/validate_package.py
 node tests/test_components.cjs
+node tests/test_dictionary_removal.cjs
 node tests/test_mass_data.cjs
 LINK_MODE=parent node tests/test_mass_data.cjs
 LINK_MODE=parent NATIVE_FAIL=1 node tests/test_mass_data.cjs
@@ -72,3 +74,7 @@ CLOSE_MODE=missing node tests/test_mass_data.cjs
 ```
 
 O XML é um **unload de registros para Import XML**, não um Update Set para Preview/Commit. Veja a instalação antes de promover. Não inclui incidentes, alertas, relatórios operacionais ou credenciais.
+
+## Atualização v1.4
+
+Removidos fisicamente os dicionários de aplicações/aliases, prefixos específicos e nomes amigáveis e as regras dependentes desses cadastros. Identificação dinâmica, SI direta/impactada, URLs, tags e controles de contexto permanecem. Aliases isolados/diferentes e famílias sustentadas somente por prefixo cadastrado deixam de gerar correspondência. Famílias genéricas `-srv-`/`-bff-` continuam como evidência fraca. Veja o [histórico e plano de retorno](CHANGELOG.md).

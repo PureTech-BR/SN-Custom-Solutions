@@ -32,7 +32,7 @@ As fontes separadas em `servicenow/` correspondem ao conteúdo do XML. O pacote 
 ## Instalação
 
 1. Em subprodução, confirme os módulos/tabelas de Problem, Incident e Event Management e privilégios de administrador para importar os componentes.
-2. Baixe `servicenow/AOOP_PRB_Analysis_v1_3.xml`.
+2. Baixe `servicenow/AOOP_PRB_Analysis_v1_4.xml`.
 3. Importe o arquivo pela opção **Import XML** de uma lista administrativa apropriada.
 4. Confira os registros da tabela acima no escopo Global, principalmente a UI Page, a UI Action, o evento e a Script Action.
 5. Revise `AOOP_PRBAnalysisConfig`, especialmente relações/colunas de impacto, classes SI e marcadores de origem ITOM.

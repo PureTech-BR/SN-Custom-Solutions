@@ -1,6 +1,6 @@
 # Regras de correlação — Alertas de TI x Incidentes
 
-Esta documentação descreve o comportamento implementado em `AOOP_PRBAnalysis.js` v1.3, motor de regras v0.2. “Paridade” significa uma correspondência para investigação. Não cria vínculo na plataforma nem afirma causalidade.
+Esta documentação descreve o comportamento implementado em `AOOP_PRBAnalysis.js` v1.4, motor de regras v0.3. “Paridade” significa uma correspondência para investigação. Não cria vínculo na plataforma nem afirma causalidade.
 
 ## 1. Seleção dos registros e janela
 
@@ -29,7 +29,7 @@ Datas são consultadas em UTC interno. A exibição utiliza o fuso do contexto d
 
 Campos opcionais ausentes ficam vazios. `u_business_apllication` conserva a grafia efetiva do código; não foi corrigida para outro nome presumido. Referências de aplicação usam o nome exibido. Não se presume que toda coluna opcional seja texto ou exista em qualquer instância.
 
-As regras de aliases também usam os textos agregados do INC: primário (`short_description`, `description`, `cmdb_ci`, `u_subject`) e secundário (`PRB_SECONDARY_FIELDS`, incluindo títulos/ações do quadro, causa, rotina, serviço/oferta, comentários e notas). O código distingue esses agregados dos campos primários/secundários da extração dinâmica acima.
+A regra fraca de família técnica genérica usa o texto primário agregado do INC (`short_description`, `description`, `cmdb_ci`, `u_subject`) e a identificação primária do alerta. Não consulta catálogo de aplicações ou prefixos cadastrados.
 
 Variáveis: a pergunta deve identificar aplicação/sistema ou URL. Tipos de referência são aceitos somente para tabelas `cmdb_ci` ou suas classes. Não lê senhas/tipos mascarados e não interpreta UI Policies para afirmar se a pergunta estava visível.
 
@@ -49,13 +49,10 @@ Variáveis: a pergunta deve identificar aplicação/sistema ou URL. Tipos de ref
 | Mesmo nome normalizado de IC técnico do INC e IC ou node do alerta | 74 | Média | Mesmo servidor, sem comprovar SI/aplicação. Não exige sys_id igual nessa regra. |
 | Nome completo identificado somente em informação secundária do INC | 72 | Média | Aplicação aparece somente no serviço/histórico do INC. |
 | Nome específico do INC primário citado no texto operacional do alerta | 70 | Média | Nome aparece no texto com limites de palavras e separadores compatíveis. |
-| Alias conhecido no texto primário do INC e no texto primário/operacional do alerta | 70 | Média | Um alias cadastrado aponta para a mesma família de aplicação. |
 | TAG identificadora exata apoiada somente por entidade secundária ou `description` do INC | 68 | Média | Nome da aplicação só foi extraído da descrição do INC. |
 | Nome específico secundário do INC citado no texto operacional do alerta | 65 | Média | Informação vem apenas de notas/histórico. |
-| Alias conhecido somente no texto secundário do INC e no texto primário/operacional do alerta | 65 | Média | Alias aparece apenas em informação secundária do INC. |
 | Nome exato em TAG de chave não identificadora | 40 | Fraca | `observacao=Coral Sinistro`, sem chave de aplicação confiável. |
-| Alias de aplicação encontrado apenas no trecho genérico de TAGS do alerta | 38 | Fraca | A aplicação é mencionada no bloco de tags, sem uma identificação estruturada forte. |
-| Mesmo prefixo/família de componentes extraídos, sem identidade completa | 35 | Fraca | Componentes diferentes compartilham o prefixo `SCAM`. |
+| Mesma família de componentes técnicos genéricos `-srv-`/`-bff-`, sem identidade completa | 35 | Fraca | `XYZ-srv-api1` e `XYZ-bff-api2` compartilham a família `XYZ`; sem lista de prefixos cadastrados. |
 | Mesmo host de URL, sem confirmar caminho específico igual | 32 | Fraca | `/api/cotacao` no INC e `/api/emissao` no alerta. |
 
 O componente completo não tem uma regra de pontuação separada: usa a igualdade de entidades específicas. Se estiver apenas na descrição operacional, a pontuação acompanha a regra de descrição. Severidade, fonte, métrica, tipo e quantidade de palavras como “erro”, “falha”, “timeout” não promovem por si só um par a Forte.
@@ -95,9 +92,13 @@ Uma entidade específica deve ter chave com pelo menos 4 caracteres, texto menor
 
 Chaves identificadoras padrão: `application`, `app`, `application_name`, `app_name`, `service`, `service_name`, `system`, `sistema`, `aplicacao`. A igualdade é entre o valor normalizado da tag e a entidade identificada no INC. Chaves `environment`, `env`, `ambiente`, `company`, `empresa`, `team`, `equipe`, `no_ic`, `no_group` são ignoradas na regra de identidade por tag. O contexto de ambiente é lido dos campos de ambiente, não inferido dessas tags.
 
-**Componentes e aliases:** o motor contém dicionário de aliases de aplicações e prefixos técnicos. Os aliases usam limites de palavra; alias isolado permanece Média. Há proteção específica para não interpretar “alta” em criticidade/prioridade/severidade como a aplicação ALTA. Na identificação dinâmica, componentes precisam de formato técnico (hífens, números, `-srv-`, `-bff-`, `-api-` ou prefixo em maiúsculas conforme a expressão do código); elimina tokens como `service-now` e `post-mortem`. JOBs são comparados por identificador completo. A comparação fraca de família usa os componentes reconhecidos pela função `components`, não qualquer palavra com hífen.
+**Componentes sem cadastro:** a extração dinâmica reconhece identificadores técnicos completos por formato (hífens, números, `-srv-`, `-bff-`, `-api-` ou prefixo em maiúsculas conforme a expressão do código). Elimina tokens como `service-now` e `post-mortem`. JOBs são comparados por identificador completo.
 
-Os dicionários completos e os campos agregados estão em `PRB_CORRELATION_RULES`, `PRB_COMPONENT_PREFIXES`, `PRB_FRIENDLY_NAMES` e `PRB_SECONDARY_FIELDS` no código. A lista de aliases transportada nesta versão está no apêndice abaixo. Os nomes amigáveis são apresentação, não nova evidência de correlação.
+A única comparação fraca de família usa os componentes genéricos reconhecidos por `components`: padrões `-srv-`/`-bff-`, com o mesmo primeiro segmento. Não usa nomes de sistemas ou prefixos cadastrados previamente.
+
+Não há `PRB_CORRELATION_RULES`, `PRB_COMPONENT_PREFIXES`, `PRB_FRIENDLY_NAMES` nem função de aliases na v1.4. A aplicação candidata vem das entidades extraídas dos registros/variáveis; sem identificação suficiente, informa componente técnico, múltiplas aplicações/impacto generalizado quando explícito, ou “Não identificada com segurança”. Não traduz um código conhecido para nome de aplicação de negócio.
+
+O dicionário anterior poderia relacionar aliases isolados ou diferentes de uma mesma aplicação. Esse comportamento foi retirado deliberadamente; exemplos de perda esperada estão em [VALIDACAO.md](VALIDACAO.md).
 
 ## 6. Ordenação, exemplos e evidências
 
@@ -126,7 +127,7 @@ Origem ITOM não é uma regra de similaridade. Exige alerta **diretamente vincul
 
 “Alertas Similares” usa `EmAiInsight.getRelatedAlertQuery` nos alertas diretos. Essa consulta é nativa e tem critérios/período próprios, diferentes do motor descrito aqui. Indisponível não significa zero.
 
-Esta v1.3 não implementa o indicador separado de “vínculo com outros INC” do assessment Python/CSV anterior. No detalhe, o campo **INC vinculado** do alerta permite conferir eventual referência a outro incidente; essa referência não elimina a candidatura ao INC em análise.
+Esta v1.4 não implementa o indicador separado de “vínculo com outros INC” do assessment Python/CSV anterior. No detalhe, o campo **INC vinculado** do alerta permite conferir eventual referência a outro incidente; essa referência não elimina a candidatura ao INC em análise.
 
 ## 8. Exemplos de leitura
 
@@ -140,42 +141,3 @@ Esta v1.3 não implementa o indicador separado de “vínculo com outros INC” 
 | Mesmo host, caminho diferente | Mesmo host | Fraca, 32. |
 | “Sistema com erro” | “Sistema com erro”, na mesma hora | Sem evidência específica: não corresponde. |
 
-## Apêndice — dicionário de aliases transportado
-
-| Aplicação canônica | Aliases |
-|---|---|
-| Portal de Negócios | PDN, Portal de Negocios, BSPN |
-| Portal do Corretor | Portal do corretor |
-| Portal Institucional | Portal Institucional, Site Institucional |
-| Portal Proteção | Portal Protecao |
-| App Corretor | App Corretor, Aplicativo do Corretor |
-| App Bradesco Seguros | App Bradesco Seguros, Aplicativo Bradesco Seguros, MOBI-BradescoSegurosCelular |
-| App Bradesco Saúde | App Bradesco Saude, App Saude |
-| Sala de Seguros / App Banco | Sala de Seguros, Sala Seguros, App Banco Seguros, AppBanco |
-| PIX | PIX |
-| GCN | GCN |
-| SMB | SMB |
-| ICMClient | ICMClient |
-| Citrix | Citrix |
-| PEGA | PEGA |
-| SCAM | SCAM |
-| SISB | SISB |
-| SISE | SISE |
-| SISA | SISA |
-| SASE | SASE |
-| ALTA | ALTA |
-| CRVP | CRVP |
-| TCAP | TCAP |
-| SGRC | SGRC |
-| OPIN | OPIN |
-| FINCH | FINCH |
-| SAP Ariba | SAP Ariba |
-| SAP Logon | SAP Logon |
-| SAP GUI | SAP GUI |
-| EDW | EDW |
-| Simule e Contrate Previdência | simule e contrate, simule contrate, simulecontrate, mobilebvp_simulecontrate |
-| Previdência / PPRA | PPRA-Previdencia, PPRAD000 |
-| Portal de Negócios | PortalDeNegocios, PortalNegocios, BSPN-PortalNegocios |
-| SAP | SAP |
-
-Prefixos cadastrados: `BSBI`, `BSFP`, `BSMO`, `BSSI`, `BUCB`, `BVP`, `CADP`, `CRVP`, `CVCR`, `EEDI`, `EEEM`, `EEM`, `GSRE`, `GTAB`, `LEXW`, `MOBI`, `NASA`, `PDN`, `PPRA`, `RSAP`, `SCAM`, `SCBA`, `SEGU`, `SGSD`, `SIAW`, `SISB`, `TCAP`, `TDCC`, `VIDA`, `WSAF`, `WSBL`, `WSRE`. Além desses prefixos, a função de componentes aceita padrões `-srv-` e `-bff-`.

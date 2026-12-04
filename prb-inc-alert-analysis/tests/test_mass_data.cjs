@@ -52,6 +52,6 @@ for(const [h,n] of [[2,16],[4,18]]){
  for(const c of manualCases){assert(c[3].includes(h===2?'3 fortes / 2 medias / 0 fracas':'4 fortes / 2 medias / 0 fracas'),c[3]);}
  assert.equal((html.match(/ITOM: Yes/g)||[]).length,2);
  const manual=manualCases.map(c=>c[2]);for(const m of manual){const section=html.split('id="case-'+m+'"')[1].split('</summary>')[1];assert(section.includes('Nenhum alerta diretamente vinculado.'));}
- console.log('Motor v1.3: '+h+'h, '+n+' alertas, 2 ITOM, manuais com 3/4 fortes + 2 medias: OK');
+ console.log('Motor v1.4: '+h+'h, '+n+' alertas, 2 ITOM, manuais com 3/4 fortes + 2 medias: OK');
 }
 console.log('Massa: contagens, cronologia, fechamento, SI compartilhada, duplicacao e execucao no motor real com APIs simuladas: OK');

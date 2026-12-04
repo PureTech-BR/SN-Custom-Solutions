@@ -4,7 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-xml = ET.parse(ROOT / 'servicenow/AOOP_PRB_Analysis_v1_3.xml').getroot()
+xml = ET.parse(ROOT / 'servicenow/AOOP_PRB_Analysis_v1_4.xml').getroot()
 assert xml.tag == 'unload'
 checked = 0
 for record in xml:
