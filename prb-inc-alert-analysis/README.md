@@ -1,80 +1,99 @@
 # PRB — Autoavaliação de Incidentes x Alertas de TI
 
-Gera um relatório HTML de apoio à investigação de Problem a partir dos incidentes associados ao PRB. Apresenta os alertas diretamente vinculados e procura alertas potencialmente relacionados por Service Instance, aplicação, componente, URL, texto estruturado e tags.
+Solução ServiceNow **v1.4**, no escopo **Global**, para gerar um relatório HTML de investigação de Problem a partir dos incidentes associados ao PRB. Identifica vínculos diretos e correspondências por Service Instance, aplicação, componente, URL, texto estruturado e tags. O motor é dinâmico e não exige cadastro de aplicações ou aliases.
 
-| Item | Entrega |
+## Pacote único de instalação
+
+**[AOOP_PRB_Analysis_v1_4_COMPLETE.xml](servicenow/AOOP_PRB_Analysis_v1_4_COMPLETE.xml)**
+
+O XML é um **Update Set completo**, capturado dos componentes atuais da instância de origem. Inclui todos os **8 Customer Updates** necessários à solução; não depende de outro XML desta aplicação.
+
+| Item | Conteúdo |
 |---|---|
-| Versão da solução / motor | 1.4 / regras 0.3 |
+| Versão / motor | 1.4 / regras 0.3 |
 | Aplicação | Global |
-| Interface | Formulário clássico de Problem; Related Link |
-| Ação | **Create - INC and Alert Relationship Analysis** |
-| Saída | HTML anexado ao próprio PRB e acompanhamento em Work notes |
-| XML | [AOOP_PRB_Analysis_v1_4.xml](servicenow/AOOP_PRB_Analysis_v1_4.xml) |
-| Massa de testes | [JS](test-data/AOOP_PRB_Massa_Teste_v1.js) · [TXT para copiar no Background](test-data/AOOP_PRB_Massa_Teste_v1.txt) |
+| Formato do XML | Retrieved Update Set com 8 Customer Updates |
+| Interface | Related Link no formulário clássico de Problem salvo |
+| Saída | HTML em anexo no PRB e acompanhamento em Work notes |
+| Captura | AOOP - PRB INC Alert Analysis v1.4 - Complete |
+| Inventário | [components.json](components.json) |
+| Integridade | [SHA256SUMS](SHA256SUMS) |
 
-A análise apoia o post-mortem e a identificação de oportunidades de monitoração. Similaridade não comprova causa raiz, impacto ou que um alerta poderia criar automaticamente um incidente. O motor usa regras determinísticas, sem IA/ML, embeddings ou comparação semântica de frases livres.
+O pacote transporta definições e scripts. Não contém PRBs, incidentes, alertas, CIs, credenciais, relatórios operacionais ou massa de testes. A massa permanece disponível separadamente em [test-data](test-data/).
 
-## Documentação
+## Instalação resumida em uma nova instância
 
-- [Todas as regras de correlação, com exemplos e pontuações](docs/REGRAS_CORRELACAO.md)
-- [Instalação, arquitetura, configuração e operação](docs/OPERACAO.md)
-- [Massa de testes e tabela de alertas x incidentes](docs/MASSA_TESTE.md)
-- [Versões, evidências de validação e limites](docs/VALIDACAO.md)
-- [Fontes da solução](servicenow/)
+1. Confirme as dependências de Problem, Incident e Event Management e o acesso de administrador para importar Update Sets.
+2. Baixe somente o XML completo indicado acima.
+3. No destino, abra **System Update Sets → Retrieved Update Sets → Import Update Set from XML** e selecione o arquivo.
+4. Execute **Preview Update Set**, revise e resolva os problemas de preview conforme a governança do ambiente.
+5. Execute **Commit Update Set**.
+6. Confira os oito componentes e as configurações de relações SI, Caller técnico e role.
+7. Abra um Problem salvo no formulário clássico e execute o Related Link com uma amostra pequena.
+
+Este arquivo é importado como **Update Set**, com Preview/Commit. Não use a opção genérica Import XML de uma lista como procedimento de instalação da solução.
+
+Veja [OPERACAO.md](docs/OPERACAO.md) para as dependências, configurações e conferência pós-instalação. O pacote não instala os produtos/plugins nativos exigidos no destino.
+
+## Componentes incluídos
+
+| Tipo | Componente |
+|---|---|
+| Script Include | `AOOP_PRBAnalysisConfig` |
+| Script Include | `AOOP_PRBAnalysis` |
+| Script Include client callable | `AOOP_PRBAnalysisAjax` |
+| Event Registry | `aoop.prb.inc_alert.analysis` |
+| Script Action | `AOOP - PRB INC Alert Analysis Worker` |
+| UI Page | `aoop_prb_analysis_options` |
+| UI Action | `aoop_prb_inc_alert_analysis` |
+| Tradução en | Rótulo completo da UI Action |
+
+As fontes em [servicenow](servicenow/) correspondem aos payloads deste XML. A tradução é capturada do registro efetivamente utilizado na instância de origem; não altera o tamanho do campo nativo de nome da ação.
 
 ## Como utilizar
 
 1. Abra um **Problem já salvo** no formulário clássico.
 2. Em **Related Links**, clique em **Create - INC and Alert Relationship Analysis**.
-3. Selecione entre **2 e 8 horas antes** da abertura de cada INC; padrão **2h**. A janela posterior é sempre **1h**.
-4. Confirme **Iniciar análise**. A execução ocorre em segundo plano, por evento.
-5. Acompanhe as Work notes do PRB e baixe o HTML em anexo. Recarregue o registro se necessário.
+3. Escolha de **2 a 8 horas antes** da abertura de cada INC; padrão **2h**. A janela posterior é sempre **1h**.
+4. Confirme **Iniciar análise**. O processamento ocorre em segundo plano por evento.
+5. Acompanhe as Work notes e baixe o HTML nos anexos. Recarregue o registro se necessário.
 
-A ação considera dados já salvos. Ela não salva alterações pendentes do formulário. Fechar o modal antes da confirmação cancela a solicitação; fechar a aba depois do aceite não cancela o processamento. Não há ação específica para Service Operations Workspace (SOW) nesta versão, conforme escopo mantido.
+A ação considera dados persistidos e não salva alterações pendentes no formulário. A interface é clássica: esta solução não inclui ação para Service Operations Workspace (SOW).
 
-## Regras em linguagem simples
+## Documentação
 
-| Pergunta | Resposta do motor |
+- [Regras completas de correlação e exemplos](docs/REGRAS_CORRELACAO.md)
+- [Instalação, arquitetura, configuração e operação](docs/OPERACAO.md)
+- [Massa de testes e resultados esperados](docs/MASSA_TESTE.md)
+- [Validação do pacote e limites de verificação](docs/VALIDACAO.md)
+
+## Comportamento principal
+
+| Questão | Regra |
 |---|---|
-| Quais INC entram? | Os associados ao PRB por `problem_id` ou `parent`, conforme os campos existentes. Sem filtro de prioridade. |
-| Quais alertas entram? | Todos os alertas distintos nas janelas dos INC, usando `initial_remote_time`, sem filtrar fonte, tipo, severidade ou estado. |
-| O que é vínculo direto? | `em_alert.incident` referencia o INC; esse vínculo é consultado mesmo fora da janela. |
-| Como acha relação indireta? | Compara SI por ID, URL específica, nome completo de aplicação/componente, texto operacional, tags identificadoras, IC técnico e famílias técnicas genéricas de componentes. |
-| Como decide a força? | A evidência de maior pontuação vence: Forte ≥90, Média ≥60, Fraca <60. Não soma pontos. |
-| O que evita falso positivo? | Nomes genéricos são descartados; contexto secundário pesa menos; ambiente/SIs divergentes limitam inferências textuais a Média. Proximidade de horário sozinha não cria relação. |
-| Altera vínculos de INC/alerta? | Não. A solução lê esses registros e grava somente o relatório e notas no PRB. A massa de testes é um script separado que cria registros. |
+| INCs avaliados | Associados ao PRB por `problem_id` ou `parent`, conforme os campos existentes; sem filtro de prioridade. |
+| Alertas avaliados | União distinta das janelas dos INC, por `initial_remote_time`, sem filtro de fonte, tipo, severidade ou estado. |
+| Vínculo real | `em_alert.incident`; consultado inclusive fora da janela. |
+| Correspondência indireta | SI por sys_id direta/impactada, nome completo extraído, componente, URL, texto operacional, tags e IC técnico. |
+| Classificação | Maior evidência vence: Forte ≥90, Média ≥60, Fraca <60. Pontos não são probabilidade e não são somados. |
+| Proteções | Nomes genéricos descartados; evidências secundárias pesam menos; ambiente/SIs divergentes limitam inferências textuais a Média. |
+| Referência temporal | `incident.opened_at`; não é substituído por datas reais de sala de crise. |
 
-Consulte a tabela completa em [REGRAS_CORRELACAO.md](docs/REGRAS_CORRELACAO.md); ela distingue regras parecidas que têm pontuações diferentes.
+O relatório apresenta indicadores de incidentes e alertas, origem ITOM, vínculo real, evidências por par, destaques temporais e visão das SIs diretamente associadas aos alertas. A consulta nativa de Alertas Similares é apresentada separadamente da correlação própria.
 
-## Conteúdo do relatório
+Correspondência não comprova causa raiz, impacto nem abertura automática. O motor usa regras determinísticas, sem IA/ML ou comparação semântica de frases livres. Somente proximidade temporal não gera relação. Não há dicionário de aplicações, aliases, prefixos específicos ou nomes amigáveis predefinidos.
 
-- Metadados de execução e identificação do PRB.
-- Indicadores separados de incidentes e alertas.
-- Aplicação candidata, origem ITOM, vínculo real e primeiro alerta forte por INC.
-- Exemplos fortes/médios e fracos, com critério, chave e evidências de origem.
-- Destaque dos fortes anteriores e do primeiro forte posterior à abertura.
-- Consulta nativa de Alertas Similares para os alertas diretamente associados.
-- Visão de SIs diretamente informadas nos alertas, com três cards e TOP 20 por volume.
+## Testes locais
 
-Não confundir esta aplicação com o assessment anterior em Python/CSV do repositório SN-Assessment: aqui a consulta é feita na instância, por PRB, e a referência temporal é `incident.opened_at`. Esta v1.4 não substitui a abertura por datas reais de sala de crise.
-
-## Reprodução das verificações locais
-
-Requer Node.js com o parser Acorn interno disponível, como no ambiente usado na entrega. Os testes não se conectam à instância; usam APIs simuladas. A v1.4 não contém cadastro de aplicações, aliases ou prefixos específicos.
+Node.js com o parser Acorn interno disponível e Python 3 para validar o XML. Os testes usam APIs simuladas e não acessam a instância.
 
 ```bash
 python3 tests/validate_package.py
 node tests/test_components.cjs
-node tests/test_dictionary_removal.cjs
+node tests/test_dynamic_identity.cjs
 node tests/test_mass_data.cjs
 LINK_MODE=parent node tests/test_mass_data.cjs
 LINK_MODE=parent NATIVE_FAIL=1 node tests/test_mass_data.cjs
 LINK_MODE=none node tests/test_mass_data.cjs
 CLOSE_MODE=missing node tests/test_mass_data.cjs
 ```
-
-O XML é um **unload de registros para Import XML**, não um Update Set para Preview/Commit. Veja a instalação antes de promover. Não inclui incidentes, alertas, relatórios operacionais ou credenciais.
-
-## Atualização v1.4
-
-Removidos fisicamente os dicionários de aplicações/aliases, prefixos específicos e nomes amigáveis e as regras dependentes desses cadastros. Identificação dinâmica, SI direta/impactada, URLs, tags e controles de contexto permanecem. Aliases isolados/diferentes e famílias sustentadas somente por prefixo cadastrado deixam de gerar correspondência. Famílias genéricas `-srv-`/`-bff-` continuam como evidência fraca. Veja o [histórico e plano de retorno](CHANGELOG.md).

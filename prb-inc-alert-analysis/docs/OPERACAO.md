@@ -27,20 +27,34 @@ A transação interativa só valida a solicitação, registra uma nota e publica
 | UI Action | `aoop_prb_inc_alert_analysis` | Related Link Client no formulário clássico de Problem salvo. |
 | Tradução | Campo name da UI Action, idioma en | Exibir o rótulo completo da ação. |
 
-As fontes separadas em `servicenow/` correspondem ao conteúdo do XML. O pacote não inclui tabelas customizadas, Business Rules, relatórios de dados ou alterações nos motores nativos. O script de massa é separado e não é executado pela importação.
+As fontes separadas em `servicenow/` correspondem aos payloads capturados no XML completo. O pacote não inclui tabelas customizadas, Business Rules, relatórios de dados ou alterações nos motores nativos. O script de massa é separado e não é executado pela importação.
 
-## Instalação
+## Instalação em uma nova instância
 
-1. Em subprodução, confirme os módulos/tabelas de Problem, Incident e Event Management e privilégios de administrador para importar os componentes.
-2. Baixe `servicenow/AOOP_PRB_Analysis_v1_4.xml`.
-3. Importe o arquivo pela opção **Import XML** de uma lista administrativa apropriada.
-4. Confira os registros da tabela acima no escopo Global, principalmente a UI Page, a UI Action, o evento e a Script Action.
-5. Revise `AOOP_PRBAnalysisConfig`, especialmente relações/colunas de impacto, classes SI e marcadores de origem ITOM.
-6. Abra um PRB salvo no formulário clássico e confirme o Related Link. Execute uma análise pequena e confira notas e HTML anexado.
+O arquivo canônico é `servicenow/AOOP_PRB_Analysis_v1_4_COMPLETE.xml`. Ele contém um Retrieved Update Set e oito Customer Updates com os payloads completos dos registros capturados na instância de origem. É suficiente para instalar as definições da solução, sem outro XML desta aplicação.
 
-**Formato do pacote:** a raiz é `<unload>`, com registros `INSERT_OR_UPDATE`; não é um Retrieved Update Set. Não usar Preview/Commit de Update Set nesse arquivo como se fosse um pacote `sys_remote_update_set`. Para promoção regida por Update Sets, capture os componentes em um Update Set no ambiente de origem, conforme o processo local. Compare alterações locais antes de importar sobre componentes existentes com os mesmos sys_ids.
+### Dependências e conferências prévias
 
-Não é necessário criar/restaurar `incident.problem_id`: o motor usa `parent` quando esse for o vínculo disponível. O pacote mantém a interface clássica; não acrescenta ação no SOW/Configurable Workspace.
+- Produtos/tabelas de Problem, Incident e Event Management disponíveis no destino.
+- Permissão administrativa de importação, preview e commit de Update Sets.
+- Relações de SI revisadas para o schema do destino: `task_cmdb_ci_service(task, cmdb_ci_service)` e `sn_em_ai_alert_services(alert, business_service)` são os padrões configurados.
+- Classes SI e Caller técnico de Event Management conferidos no destino; a referência do Caller vem da configuração e pode precisar de ajuste por ambiente.
+- Se habilitada, consulta nativa de similares por `EmAiInsight`. Sua indisponibilidade é sinalizada no relatório e não representa zero similares.
+
+### Procedimento
+
+1. Baixe `AOOP_PRB_Analysis_v1_4_COMPLETE.xml`.
+2. No destino, acesse **System Update Sets → Retrieved Update Sets → Import Update Set from XML**.
+3. Importe o XML e confira o nome **AOOP - PRB INC Alert Analysis v1.4 - Complete**, escopo Global e **8 Customer Updates**.
+4. Execute **Preview Update Set**. Revise problemas de dependência/conflito; não ignore automaticamente os resultados.
+5. Execute **Commit Update Set**.
+6. Confira os oito componentes da tabela anterior, inclusive a tradução do rótulo, a UI Action ativa e o evento na fila padrão.
+7. Revise `AOOP_PRBAnalysisConfig` e execute um teste funcional em um PRB salvo no formulário clássico.
+8. Confirme a nota de conclusão, o HTML anexado e o rodapé **PRB Analysis v1.4 / Motor v0.3**.
+
+Não instalar pela opção genérica Import XML de uma lista. O pacote completo é um Update Set de transporte para Preview/Commit. Não é necessário criar `incident.problem_id`: o motor utiliza `parent` quando disponível. A importação não executa a massa de testes nem cria dados operacionais.
+
+A instalação em outro ambiente deve respeitar a governança local e os resultados do preview. As verificações executadas na origem e localmente estão em [VALIDACAO.md](VALIDACAO.md); não substituem o preview no destino.
 
 ## Acesso e contexto de execução
 

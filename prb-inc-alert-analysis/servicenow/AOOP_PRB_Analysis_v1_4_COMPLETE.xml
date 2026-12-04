@@ -1,61 +1,30 @@
-<?xml version='1.0' encoding='utf-8'?>
-<unload unload_date="2026-12-04 00:00:00">
-  <sys_script_include action="INSERT_OR_UPDATE">
-    <sys_id>e80ad77dc3f6d154b4003d8c4a2c7397</sys_id>
-    <name>AOOP_PRBAnalysisConfig</name>
-    <api_name>global.AOOP_PRBAnalysisConfig</api_name>
-    <active>true</active>
-    <client_callable>false</client_callable>
-    <access>package_private</access>
-    <script>var AOOP_PRBAnalysisConfig = Class.create();
-AOOP_PRBAnalysisConfig.prototype = {
-    initialize: function() {},
-    get: function() {
-        // CONFIGURACOES EDITAVEIS: manter a janela posterior fixa em 1h.
-        return {
-            EVENT_NAME: 'aoop.prb.inc_alert.analysis',
-            REQUIRED_ROLE: 'itil',
-            DEFAULT_BEFORE_HOURS: 2,
-            AFTER_HOURS: 1,
-            ITOM_CREATORS: ['system'],
-            ITOM_CALLER_SYS_IDS: ['9d5de9e5930022005bc5f179077ffb07'], // Caller Event Management confirmado no handler nativo.
-            ITOM_CONTACT_TYPES: ['alarm','alert'], // comparacao sem diferenciar maiusculas/minusculas.
-            ALERT_TIME_FIELD: 'initial_remote_time',
-            ENABLE_NATIVE_SIMILAR_ALERTS: true,
-            MAX_INCIDENTS: 100,
-            MAX_ALERTS: 50000,
-            MAX_NATIVE_ALERTS: 10000,
-            MAX_SECONDS: 240,
-            MAX_VARIABLE_ANSWERS: 10000,
-            MAX_IMPACTED_RELATIONS: 20000,
-            STRONG_MEDIUM_EXAMPLES: 10,
-            WEAK_EXAMPLES: 5,
-            MAX_SI_GROUPS: 30,
-            READ_APPLICATION_VARIABLES: true,
-            ALLOWED_VARIABLE_TYPES: ['6','16','8'], // texto simples, multilinha, referencia ao CMDB.
-            SI_CLASSES: ['cmdb_ci_service_auto','cmdb_ci_service_calculated','cmdb_ci_service_discovered','cmdb_ci_service_by_tags'],
-            INCIDENT_IMPACTED_RELATION: {table:'task_cmdb_ci_service',parent:'task',service:'cmdb_ci_service'},
-            // Relacao nativa validada no dicionario desta instancia.
-            ALERT_IMPACTED_RELATION: {table:'sn_em_ai_alert_services',parent:'alert',service:'business_service'},
-            TRUSTED_TAG_KEYS: ['application','app','application_name','app_name','service','service_name','system','sistema','aplicacao'],
-            FILE_PREFIX: 'Relatorio_PRB_INC_Alertas'
-        };
-    },
-    type: 'AOOP_PRBAnalysisConfig'
-};
-</script>
-    <description>AOOP PRB INC x Alertas v1.3 - componente isolado.</description>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sys_script_include>
-  <sys_script_include action="INSERT_OR_UPDATE">
-    <sys_id>917188d95cae90493f7c06457c9b3ad7</sys_id>
-    <name>AOOP_PRBAnalysis</name>
-    <api_name>global.AOOP_PRBAnalysis</api_name>
-    <active>true</active>
-    <client_callable>false</client_callable>
-    <access>package_private</access>
-    <script>var AOOP_PRBAnalysis = Class.create();
+<?xml version="1.0" encoding="UTF-8"?>
+<unload unload_date="2026-12-04 19:51:13">
+<sys_remote_update_set action="INSERT_OR_UPDATE"><application display_value="Global">global</application><application_name>Global</application_name><application_scope>global</application_scope><application_version/><collisions/><commit_date/><deleted/><description>Pacote completo e independente da solucao PRB INC x Alertas de TI v1.4. Motor dinamico sem dicionarios de aplicacoes. Inclui todos os 8 componentes; nao inclui massa nem dados operacionais.</description><inserted/><name>AOOP - PRB INC Alert Analysis v1.4 - Complete</name><origin_sys_id/><parent/><release_date/><remote_base_update_set/><remote_parent_id/><remote_sys_id>0f2fe700c301d7d0e079b13ed4013154</remote_sys_id><state>loaded</state><summary/><sys_class_name>sys_remote_update_set</sys_class_name><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:12</sys_created_on><sys_id>032f2f00c301d7d0e079b13ed4013197</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:12</sys_updated_on><update_set/><update_source/><updated/></sys_remote_update_set>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sysevent_register_4094480889871fb57a2daca6824c3b7c</name><payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register"><sysevent_register action="INSERT_OR_UPDATE"><caller_access/><derived_priority/><description>Analise assincrona de incidentes e alertas a partir do Problem.</description><event_name>aoop.prb.inc_alert.analysis</event_name><fired_by>AOOP_PRBAnalysisAjax</fired_by><priority/><queue/><suffix/><sys_class_name>sysevent_register</sys_class_name><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-02 21:24:52</sys_created_on><sys_id>4094480889871fb57a2daca6824c3b7c</sys_id><sys_mod_count>0</sys_mod_count><sys_name>aoop.prb.inc_alert.analysis</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sysevent_register_4094480889871fb57a2daca6824c3b7c</sys_update_name><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-02 21:24:52</sys_updated_on><table>problem</table></sysevent_register></record_update>]]></payload><payload_hash>-1565677042</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:12</sys_created_on><sys_id>cb2f2f00c301d7d0e079b13ed4013197</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5a990000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:12</sys_updated_on><table>problem</table><target_name>aoop.prb.inc_alert.analysis</target_name><type>Event Registration</type><update_domain>global</update_domain><update_guid>cf2f2f002a01d7d0c00b2a8eacabf21e</update_guid><update_guid_history>cf2f2f002a01d7d0c00b2a8eacabf21e:-1565677042,5f410a2381f45f902f66344e43a04b7b:-1565677042,b36135233ff05f90fc6ff7a169114c4e:854761101</update_guid_history><update_set/><view/></sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sysevent_script_action_fe8da097074326c06c46280b23830f0a</name><payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sysevent_script_action"&gt;&lt;sysevent_script_action action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;condition_script/&gt;&lt;description/&gt;&lt;event_name&gt;aoop.prb.inc_alert.analysis&lt;/event_name&gt;&lt;name&gt;AOOP - PRB INC Alert Analysis Worker&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;script&gt;&lt;![CDATA[(function processPRBAnalysis() {
+    var prefix='[Create - INC and Alert Relationship Analysis]',id=String(current.getUniqueValue()),payload;
+    try {
+        payload=JSON.parse(String(event.parm1));
+        if(!payload||typeof payload.beforeHours!=='number'||payload.beforeHours%1||payload.beforeHours&lt;2||payload.beforeHours&gt;8||payload.afterHours!==1)throw new Error('Janela de analise invalida no evento.');
+        var result=new AOOP_PRBAnalysis().run(id,payload.beforeHours,payload);
+        var p=new GlideRecord('problem');if(!p.get(id))throw new Error('Problem nao localizado apos a analise.');
+        p.work_notes=prefix+' - Conclu\u00eddo, anexo dispon\u00edvel neste registro. Por favor, baixar e avaliar.'+
+            '\nArquivo: '+result.file+'\nAcesso: '+gs.getProperty('glide.servlet.uri')+'sys_attachment.do?sys_id='+result.attachment+
+            '\nJanela: '+payload.beforeHours+'h antes ate 1h depois da abertura de cada INC.'+
+            '\nIncidentes: '+result.incidents+' | Alertas avaliados: '+result.alerts+' | Tempo de execucao: '+result.seconds+' s.'+
+            '\nSolicitado por: '+payload.requestedName;
+        if(!p.update())throw new Error('HTML anexado, mas nao foi possivel registrar a nota de conclusao.');
+    } catch(e) {
+        gs.error(prefix+' PRB='+id+' | '+String(e.message||e));
+        var failed=new GlideRecord('problem');if(failed.get(id)){
+            failed.work_notes=prefix+' - Falha na an\u00e1lise automatizada. '+String(e.message||e)+
+                '\nNenhum relatorio parcial deve ser considerado conclusivo. Consulte o log da execucao.';failed.update();
+        }
+    }
+})();
+]]&gt;&lt;/script&gt;&lt;synchronous&gt;false&lt;/synchronous&gt;&lt;sys_class_name&gt;sysevent_script_action&lt;/sys_class_name&gt;&lt;sys_created_by&gt;diego.peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-02 21:24:53&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;fe8da097074326c06c46280b23830f0a&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;AOOP - PRB INC Alert Analysis Worker&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sysevent_script_action_fe8da097074326c06c46280b23830f0a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;diego.peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-02 21:24:53&lt;/sys_updated_on&gt;&lt;/sysevent_script_action&gt;&lt;/record_update&gt;</payload><payload_hash>-322248976</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:13</sys_created_on><sys_id>cf2f2f00c301d7d0e079b13ed4013198</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5ab40000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:13</sys_updated_on><table>aoop.prb.inc_alert.analysis</table><target_name>AOOP - PRB INC Alert Analysis Worker</target_name><type>Script Action</type><update_domain>global</update_domain><update_guid>4b2f2f005101d7d03c100bf851ceab21</update_guid><update_guid_history>4b2f2f005101d7d03c100bf851ceab21:-322248976,17410a2373f45f90dbca87ffe6d22c80:-322248976,bb6135230bf05f904839c9ebe7b72452:101570402</update_guid_history><update_set/><view/></sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sys_script_include_917188d95cae90493f7c06457c9b3ad7</name><payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;global.AOOP_PRBAnalysis&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;description&gt;AOOP PRB INC x Alertas v1.4 - motor dinamico sem dicionarios de aplicacoes.&lt;/description&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;AOOP_PRBAnalysis&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var AOOP_PRBAnalysis = Class.create();
 AOOP_PRBAnalysis.prototype = {
  initialize: function() {},
  run: function(problemId,beforeHours,request) {
@@ -300,19 +269,8 @@ var PRB_REPORT_CSS="\nbody{margin:0;background:#f2f5f8;color:#263b4c;font:15px/1
  },
  type: 'AOOP_PRBAnalysis'
 };
-</script>
-    <description>AOOP PRB INC x Alertas v1.4 - motor dinamico sem dicionarios de aplicacoes.</description>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sys_script_include>
-  <sys_script_include action="INSERT_OR_UPDATE">
-    <sys_id>b15742970f951fc7c4e912c535127031</sys_id>
-    <name>AOOP_PRBAnalysisAjax</name>
-    <api_name>global.AOOP_PRBAnalysisAjax</api_name>
-    <active>true</active>
-    <client_callable>true</client_callable>
-    <access>package_private</access>
-    <script>var AOOP_PRBAnalysisAjax = Class.create();
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;diego.peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-02 21:24:50&lt;/sys_created_on&gt;&lt;sys_id&gt;917188d95cae90493f7c06457c9b3ad7&lt;/sys_id&gt;&lt;sys_mod_count&gt;5&lt;/sys_mod_count&gt;&lt;sys_name&gt;AOOP_PRBAnalysis&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_917188d95cae90493f7c06457c9b3ad7&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;diego.peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-04 19:36:43&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload><payload_hash>111135277</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:13</sys_created_on><sys_id>0b2f2f00c301d7d0e079b13ed4013199</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5a560000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:13</sys_updated_on><table/><target_name>AOOP_PRBAnalysis</target_name><type>Script Include</type><update_domain>global</update_domain><update_guid>cf2f2f00b501d7d032cd1dd6ba1f3d19</update_guid><update_guid_history>cf2f2f00b501d7d032cd1dd6ba1f3d19:111135277,8bdb2fc064cd97d0d7edee2813b02a56:111135277,617efd2720b45f904f441c2e6f367fad:1587199924,283db1233db45f90a04d8cfeb20ff246:1853714469,075abd27ca745f90466bd2c6ac5f900e:1135173267,7582f567a0f05f9049114877fc4b4c41:2036344193,5b61f12358f05f90b8950b88e7d2b303:363901562</update_guid_history><update_set/><view/></sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sys_script_include_b15742970f951fc7c4e912c535127031</name><payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;global.AOOP_PRBAnalysisAjax&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;true&lt;/client_callable&gt;&lt;description&gt;AOOP PRB INC x Alertas v1.0 - componente isolado.&lt;/description&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;AOOP_PRBAnalysisAjax&lt;/name&gt;&lt;sandbox_callable&gt;true&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var AOOP_PRBAnalysisAjax = Class.create();
 AOOP_PRBAnalysisAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
     requestAnalysis: function() {
         var C=new AOOP_PRBAnalysisConfig().get(),prefix='[Create - INC and Alert Relationship Analysis]';
@@ -336,76 +294,57 @@ AOOP_PRBAnalysisAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
     isPublic: function(){return false;},
     type: 'AOOP_PRBAnalysisAjax'
 });
-</script>
-    <description>AOOP PRB INC x Alertas v1.3 - componente isolado.</description>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sys_script_include>
-  <sysevent_register action="INSERT_OR_UPDATE">
-    <sys_id>4094480889871fb57a2daca6824c3b7c</sys_id>
-    <event_name>aoop.prb.inc_alert.analysis</event_name>
-    <table>problem</table>
-    <queue />
-    <description>Analise assincrona de incidentes e alertas a partir do Problem.</description>
-    <fired_by>AOOP_PRBAnalysisAjax</fired_by>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sysevent_register>
-  <sysevent_script_action action="INSERT_OR_UPDATE">
-    <sys_id>fe8da097074326c06c46280b23830f0a</sys_id>
-    <name>AOOP - PRB INC Alert Analysis Worker</name>
-    <active>true</active>
-    <event_name>aoop.prb.inc_alert.analysis</event_name>
-    <order>100</order>
-    <script>(function processPRBAnalysis() {
-    var prefix='[Create - INC and Alert Relationship Analysis]',id=String(current.getUniqueValue()),payload;
-    try {
-        payload=JSON.parse(String(event.parm1));
-        if(!payload||typeof payload.beforeHours!=='number'||payload.beforeHours%1||payload.beforeHours&lt;2||payload.beforeHours&gt;8||payload.afterHours!==1)throw new Error('Janela de analise invalida no evento.');
-        var result=new AOOP_PRBAnalysis().run(id,payload.beforeHours,payload);
-        var p=new GlideRecord('problem');if(!p.get(id))throw new Error('Problem nao localizado apos a analise.');
-        p.work_notes=prefix+' - Conclu\u00eddo, anexo dispon\u00edvel neste registro. Por favor, baixar e avaliar.'+
-            '\nArquivo: '+result.file+'\nAcesso: '+gs.getProperty('glide.servlet.uri')+'sys_attachment.do?sys_id='+result.attachment+
-            '\nJanela: '+payload.beforeHours+'h antes ate 1h depois da abertura de cada INC.'+
-            '\nIncidentes: '+result.incidents+' | Alertas avaliados: '+result.alerts+' | Tempo de execucao: '+result.seconds+' s.'+
-            '\nSolicitado por: '+payload.requestedName;
-        if(!p.update())throw new Error('HTML anexado, mas nao foi possivel registrar a nota de conclusao.');
-    } catch(e) {
-        gs.error(prefix+' PRB='+id+' | '+String(e.message||e));
-        var failed=new GlideRecord('problem');if(failed.get(id)){
-            failed.work_notes=prefix+' - Falha na an\u00e1lise automatizada. '+String(e.message||e)+
-                '\nNenhum relatorio parcial deve ser considerado conclusivo. Consulte o log da execucao.';failed.update();
-        }
-    }
-})();
-</script>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sysevent_script_action>
-  <sys_ui_page action="INSERT_OR_UPDATE">
-    <sys_id>0418f9cc2d456dca4a51e9906c8ac43d</sys_id>
-    <name>aoop_prb_analysis_options</name>
-    <direct>false</direct>
-    <html>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
-&lt;j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null"&gt;
-  &lt;div style="padding:20px"&gt;
-    &lt;p&gt;Selecionar a janela de busca de Alertas de TI para cada incidente associado ao Problem.&lt;/p&gt;
-    &lt;label for="aoop_before_hours"&gt;&lt;strong&gt;De: horas antes da abertura do INC&lt;/strong&gt;&lt;/label&gt;
-    &lt;select id="aoop_before_hours" class="form-control"&gt;
-      &lt;option value="2"&gt;2 horas&lt;/option&gt;&lt;option value="3"&gt;3 horas&lt;/option&gt;&lt;option value="4"&gt;4 horas&lt;/option&gt;
-      &lt;option value="5"&gt;5 horas&lt;/option&gt;&lt;option value="6"&gt;6 horas&lt;/option&gt;&lt;option value="7"&gt;7 horas&lt;/option&gt;&lt;option value="8"&gt;8 horas&lt;/option&gt;
-    &lt;/select&gt;
-    &lt;p style="margin-top:12px"&gt;&lt;strong&gt;Até: 1 hora depois da abertura do INC (fixo).&lt;/strong&gt;&lt;/p&gt;
-    &lt;p&gt;A análise é executada em segundo plano. Ao terminar, o HTML ficará nos anexos e uma nota será registrada no Problem.&lt;/p&gt;
-    &lt;p id="aoop_request_status" role="status" aria-live="polite"&gt;&lt;/p&gt;
-    &lt;div style="text-align:right;margin-top:16px"&gt;
-      &lt;button class="btn btn-default" onclick="aoopCancelAnalysis();return false;"&gt;Cancelar&lt;/button&gt;
-      &lt;button id="aoop_start_analysis" class="btn btn-primary" onclick="aoopSubmitAnalysis();return false;"&gt;Iniciar análise&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/j:jelly&gt;
-</html>
-    <client_script>var aoopPRBRequestPending=false;
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;diego.peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-02 21:24:52&lt;/sys_created_on&gt;&lt;sys_id&gt;b15742970f951fc7c4e912c535127031&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;AOOP_PRBAnalysisAjax&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_b15742970f951fc7c4e912c535127031&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;diego.peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-02 21:24:52&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload><payload_hash>-220513944</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:13</sys_created_on><sys_id>532f2f00c301d7d0e079b13ed401319a</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5a870000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:13</sys_updated_on><table/><target_name>AOOP_PRBAnalysisAjax</target_name><type>Script Include</type><update_domain>global</update_domain><update_guid>0b2f2f00b401d7d085277891c7556e1c</update_guid><update_guid_history>0b2f2f00b401d7d085277891c7556e1c:-220513944,5f410a2306f45f9074afa2fa5f10db73:-220513944,eb61f12374f05f90885b97e109cdaf06:-1121872298</update_guid_history><update_set/><view/></sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sys_script_include_e80ad77dc3f6d154b4003d8c4a2c7397</name><payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;&lt;sys_script_include action="INSERT_OR_UPDATE"&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;active&gt;true&lt;/active&gt;&lt;api_name&gt;global.AOOP_PRBAnalysisConfig&lt;/api_name&gt;&lt;caller_access/&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;description&gt;AOOP PRB INC x Alertas v1.0 - componente isolado.&lt;/description&gt;&lt;mobile_callable&gt;false&lt;/mobile_callable&gt;&lt;name&gt;AOOP_PRBAnalysisConfig&lt;/name&gt;&lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;&lt;script&gt;&lt;![CDATA[var AOOP_PRBAnalysisConfig = Class.create();
+AOOP_PRBAnalysisConfig.prototype = {
+    initialize: function() {},
+    get: function() {
+        // CONFIGURACOES EDITAVEIS: manter a janela posterior fixa em 1h.
+        return {
+            EVENT_NAME: 'aoop.prb.inc_alert.analysis',
+            REQUIRED_ROLE: 'itil',
+            DEFAULT_BEFORE_HOURS: 2,
+            AFTER_HOURS: 1,
+            ITOM_CREATORS: ['system'],
+            ITOM_CALLER_SYS_IDS: ['9d5de9e5930022005bc5f179077ffb07'], // Caller Event Management confirmado no handler nativo.
+            ITOM_CONTACT_TYPES: ['alarm','alert'], // comparacao sem diferenciar maiusculas/minusculas.
+            ALERT_TIME_FIELD: 'initial_remote_time',
+            ENABLE_NATIVE_SIMILAR_ALERTS: true,
+            MAX_INCIDENTS: 100,
+            MAX_ALERTS: 50000,
+            MAX_NATIVE_ALERTS: 10000,
+            MAX_SECONDS: 240,
+            MAX_VARIABLE_ANSWERS: 10000,
+            MAX_IMPACTED_RELATIONS: 20000,
+            STRONG_MEDIUM_EXAMPLES: 10,
+            WEAK_EXAMPLES: 5,
+            MAX_SI_GROUPS: 30,
+            READ_APPLICATION_VARIABLES: true,
+            ALLOWED_VARIABLE_TYPES: ['6','16','8'], // texto simples, multilinha, referencia ao CMDB.
+            SI_CLASSES: ['cmdb_ci_service_auto','cmdb_ci_service_calculated','cmdb_ci_service_discovered','cmdb_ci_service_by_tags'],
+            INCIDENT_IMPACTED_RELATION: {table:'task_cmdb_ci_service',parent:'task',service:'cmdb_ci_service'},
+            // Relacao nativa validada no dicionario desta instancia.
+            ALERT_IMPACTED_RELATION: {table:'sn_em_ai_alert_services',parent:'alert',service:'business_service'},
+            TRUSTED_TAG_KEYS: ['application','app','application_name','app_name','service','service_name','system','sistema','aplicacao'],
+            FILE_PREFIX: 'Relatorio_PRB_INC_Alertas'
+        };
+    },
+    type: 'AOOP_PRBAnalysisConfig'
+};
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;diego.peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-02 21:24:49&lt;/sys_created_on&gt;&lt;sys_id&gt;e80ad77dc3f6d154b4003d8c4a2c7397&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;AOOP_PRBAnalysisConfig&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_include_e80ad77dc3f6d154b4003d8c4a2c7397&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;diego.peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-02 22:14:52&lt;/sys_updated_on&gt;&lt;/sys_script_include&gt;&lt;/record_update&gt;</payload><payload_hash>-1759547427</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:13</sys_created_on><sys_id>9b2f2f00c301d7d0e079b13ed401319a</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5a290000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:13</sys_updated_on><table/><target_name>AOOP_PRBAnalysisConfig</target_name><type>Script Include</type><update_domain>global</update_domain><update_guid>072f2f00a801d7d082c533e90f2d1317</update_guid><update_guid_history>072f2f00a801d7d082c533e90f2d1317:-1759547427,48ec7dafb7745f90457b2acdf308fefa:-1759547427,8f62bd27b8f05f9043032378be7343a9:1382758532,c361f1236ef05f9015599c5bc1ccee00:-1898260052</update_guid_history><update_set/><view/></sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sys_translated_81c135a3c3f05f90e079b13ed4013173</name><payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_translated"><sys_translated action="INSERT_OR_UPDATE"><element>name</element><id/><label>Create - INC and Alert Relationship Analysis</label><language>en</language><name>sys_ui_action</name><sys_class_name>sys_translated</sys_class_name><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-02 21:26:51</sys_created_on><sys_id>81c135a3c3f05f90e079b13ed4013173</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Create - INC and Alert Relationship Analysis</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_translated_81c135a3c3f05f90e079b13ed4013173</sys_update_name><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-02 21:26:51</sys_updated_on><value>Create - INC and Alert Relationship Anal</value></sys_translated></record_update>]]></payload><payload_hash>534536149</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:13</sys_created_on><sys_id>d32f2f00c301d7d0e079b13ed401319b</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5b120000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:13</sys_updated_on><table>sys_ui_action</table><target_name>Create - INC and Alert Relationship Analysis</target_name><type>Translated Name / Field</type><update_domain>global</update_domain><update_guid>0b2f2f003401d7d0ee41bc81c4deaf67</update_guid><update_guid_history>0b2f2f003401d7d0ee41bc81c4deaf67:534536149,a0e135a3cef05f908ea56585d37f598f:534536149</update_guid_history><update_set/><view/></sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sys_ui_action_61e6965ce34c416b1901324a981ec856</name><payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_ui_action"&gt;&lt;sys_ui_action action="INSERT_OR_UPDATE"&gt;&lt;action_name&gt;aoop_prb_inc_alert_analysis&lt;/action_name&gt;&lt;active&gt;true&lt;/active&gt;&lt;client&gt;true&lt;/client&gt;&lt;client_script_v2&gt;&lt;![CDATA[function onClick(g_form) {
+
+}]]&gt;&lt;/client_script_v2&gt;&lt;comments/&gt;&lt;condition&gt;current.getTableName() == 'problem' &amp;amp;&amp;amp; !current.isNewRecord() &amp;amp;&amp;amp; current.canWrite() &amp;amp;&amp;amp; gs.hasRole(new AOOP_PRBAnalysisConfig().get().REQUIRED_ROLE)&lt;/condition&gt;&lt;form_action&gt;true&lt;/form_action&gt;&lt;form_button&gt;false&lt;/form_button&gt;&lt;form_button_icon/&gt;&lt;form_button_v2&gt;false&lt;/form_button_v2&gt;&lt;form_context_menu&gt;false&lt;/form_context_menu&gt;&lt;form_link&gt;true&lt;/form_link&gt;&lt;form_menu_button_v2&gt;false&lt;/form_menu_button_v2&gt;&lt;form_style/&gt;&lt;format_for_configurable_workspace&gt;false&lt;/format_for_configurable_workspace&gt;&lt;hint/&gt;&lt;isolate_script&gt;false&lt;/isolate_script&gt;&lt;list_action&gt;false&lt;/list_action&gt;&lt;list_banner_button&gt;false&lt;/list_banner_button&gt;&lt;list_button&gt;false&lt;/list_button&gt;&lt;list_button_icon/&gt;&lt;list_choice&gt;false&lt;/list_choice&gt;&lt;list_context_menu&gt;false&lt;/list_context_menu&gt;&lt;list_link&gt;false&lt;/list_link&gt;&lt;list_save_with_form_button&gt;false&lt;/list_save_with_form_button&gt;&lt;list_style/&gt;&lt;messages/&gt;&lt;name&gt;Create - INC and Alert Relationship Anal&lt;/name&gt;&lt;onclick&gt;aoopOpenPRBAnalysis();&lt;/onclick&gt;&lt;order&gt;500&lt;/order&gt;&lt;script&gt;&lt;![CDATA[function aoopOpenPRBAnalysis() {
+    if(g_form.getTableName()!=='problem'||g_form.isNewRecord())return false;
+    var modal=new GlideModal('aoop_prb_analysis_options',false,520);
+    modal.setTitle('Create - INC and Alert Relationship Analysis');
+    modal.setPreference('problem_id',g_form.getUniqueValue());
+    modal.render();
+    return false;
+}
+]]&gt;&lt;/script&gt;&lt;show_form_icon_only&gt;false&lt;/show_form_icon_only&gt;&lt;show_insert&gt;false&lt;/show_insert&gt;&lt;show_list_icon_only&gt;false&lt;/show_list_icon_only&gt;&lt;show_multiple_update&gt;false&lt;/show_multiple_update&gt;&lt;show_query&gt;false&lt;/show_query&gt;&lt;show_update&gt;true&lt;/show_update&gt;&lt;sys_class_name&gt;sys_ui_action&lt;/sys_class_name&gt;&lt;sys_created_by&gt;diego.peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-02 21:24:53&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;61e6965ce34c416b1901324a981ec856&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Create - INC and Alert Relationship Anal&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ui_action_61e6965ce34c416b1901324a981ec856&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;diego.peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-02 21:27:41&lt;/sys_updated_on&gt;&lt;table&gt;problem&lt;/table&gt;&lt;ui11_compatible&gt;false&lt;/ui11_compatible&gt;&lt;ui16_compatible&gt;false&lt;/ui16_compatible&gt;&lt;/sys_ui_action&gt;&lt;/record_update&gt;</payload><payload_hash>-408971329</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:13</sys_created_on><sys_id>1f2f2f00c301d7d0e079b13ed401319b</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5af10000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:13</sys_updated_on><table>problem</table><target_name>Create - INC and Alert Relationship Anal</target_name><type>UI Action</type><update_domain>global</update_domain><update_guid>032f2f008c01d7d0f8bb81a3ed917f65</update_guid><update_guid_history>032f2f008c01d7d0f8bb81a3ed917f65:-408971329,8912b9e3baf05f90e99da045903a4627:-408971329,f761352389f05f904402e0f3040889fe:-2041915210</update_guid_history><update_set/><view/></sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE"><action>INSERT_OR_UPDATE</action><application display_value="Global">global</application><category>customer</category><comments/><name>sys_ui_page_0418f9cc2d456dca4a51e9906c8ac43d</name><payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ui_page"&gt;&lt;sys_ui_page action="INSERT_OR_UPDATE"&gt;&lt;category/&gt;&lt;client_script&gt;&lt;![CDATA[var aoopPRBRequestPending=false;
 function aoopCancelAnalysis(){GlideModal.get().destroy();}
 function aoopSubmitAnalysis(){
     if(aoopPRBRequestPending)return;
@@ -424,50 +363,23 @@ function aoopSubmitAnalysis(){
         modal.destroy();
     });
 }
-</client_script>
-    <description>Janela 2 a 8h antes e 1h depois; solicitacao assincrona.</description>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sys_ui_page>
-  <sys_ui_action action="INSERT_OR_UPDATE">
-    <sys_id>61e6965ce34c416b1901324a981ec856</sys_id>
-    <name>Create - INC and Alert Relationship Analysis</name>
-    <action_name>aoop_prb_inc_alert_analysis</action_name>
-    <table>problem</table>
-    <active>true</active>
-    <client>true</client>
-    <form_action>true</form_action>
-    <list_action>false</list_action>
-    <form_link>true</form_link>
-    <form_button>false</form_button>
-    <form_context_menu>false</form_context_menu>
-    <list_link>false</list_link>
-    <list_button>false</list_button>
-    <show_insert>false</show_insert>
-    <show_update>true</show_update>
-    <onclick>aoopOpenPRBAnalysis();</onclick>
-    <condition>current.getTableName() == 'problem' &amp;&amp; !current.isNewRecord() &amp;&amp; current.canWrite() &amp;&amp; gs.hasRole(new AOOP_PRBAnalysisConfig().get().REQUIRED_ROLE)</condition>
-    <script>function aoopOpenPRBAnalysis() {
-    if(g_form.getTableName()!=='problem'||g_form.isNewRecord())return false;
-    var modal=new GlideModal('aoop_prb_analysis_options',false,520);
-    modal.setTitle('Create - INC and Alert Relationship Analysis');
-    modal.setPreference('problem_id',g_form.getUniqueValue());
-    modal.render();
-    return false;
-}
-</script>
-    <order>500</order>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sys_ui_action>
-  <sys_translated action="INSERT_OR_UPDATE">
-    <sys_id>5e66fa0523d458ded8f46c46f8039236</sys_id>
-    <name>sys_ui_action</name>
-    <element>name</element>
-    <value>Create - INC and Alert Relationship Anal</value>
-    <label>Create - INC and Alert Relationship Analysis</label>
-    <language>en</language>
-    <sys_scope>global</sys_scope>
-    <sys_package>global</sys_package>
-  </sys_translated>
+]]&gt;&lt;/client_script&gt;&lt;description&gt;Janela 2 a 8h antes e 1h depois; solicitacao assincrona.&lt;/description&gt;&lt;direct&gt;false&lt;/direct&gt;&lt;endpoint/&gt;&lt;html&gt;&lt;![CDATA[&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+&lt;j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null"&gt;
+  &lt;div style="padding:20px"&gt;
+    &lt;p&gt;Selecionar a janela de busca de Alertas de TI para cada incidente associado ao Problem.&lt;/p&gt;
+    &lt;label for="aoop_before_hours"&gt;&lt;strong&gt;De: horas antes da abertura do INC&lt;/strong&gt;&lt;/label&gt;
+    &lt;select id="aoop_before_hours" class="form-control"&gt;
+      &lt;option value="2"&gt;2 horas&lt;/option&gt;&lt;option value="3"&gt;3 horas&lt;/option&gt;&lt;option value="4"&gt;4 horas&lt;/option&gt;
+      &lt;option value="5"&gt;5 horas&lt;/option&gt;&lt;option value="6"&gt;6 horas&lt;/option&gt;&lt;option value="7"&gt;7 horas&lt;/option&gt;&lt;option value="8"&gt;8 horas&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p style="margin-top:12px"&gt;&lt;strong&gt;Até: 1 hora depois da abertura do INC (fixo).&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;A análise é executada em segundo plano. Ao terminar, o HTML ficará nos anexos e uma nota será registrada no Problem.&lt;/p&gt;
+    &lt;p id="aoop_request_status" role="status" aria-live="polite"&gt;&lt;/p&gt;
+    &lt;div style="text-align:right;margin-top:16px"&gt;
+      &lt;button class="btn btn-default" onclick="aoopCancelAnalysis();return false;"&gt;Cancelar&lt;/button&gt;
+      &lt;button id="aoop_start_analysis" class="btn btn-primary" onclick="aoopSubmitAnalysis();return false;"&gt;Iniciar análise&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/j:jelly&gt;
+]]&gt;&lt;/html&gt;&lt;name&gt;aoop_prb_analysis_options&lt;/name&gt;&lt;processing_script/&gt;&lt;sys_class_name&gt;sys_ui_page&lt;/sys_class_name&gt;&lt;sys_created_by&gt;diego.peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-02 21:24:53&lt;/sys_created_on&gt;&lt;sys_id&gt;0418f9cc2d456dca4a51e9906c8ac43d&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;aoop_prb_analysis_options&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ui_page_0418f9cc2d456dca4a51e9906c8ac43d&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;diego.peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-02 21:24:53&lt;/sys_updated_on&gt;&lt;/sys_ui_page&gt;&lt;/record_update&gt;</payload><payload_hash>1341232033</payload_hash><remote_update_set display_value="AOOP - PRB INC Alert Analysis v1.4 - Complete">032f2f00c301d7d0e079b13ed4013197</remote_update_set><replace_on_upgrade>false</replace_on_upgrade><sys_created_by>diego.peukert</sys_created_by><sys_created_on>2026-12-04 19:51:13</sys_created_on><sys_id>572f2f00c301d7d0e079b13ed401319c</sys_id><sys_mod_count>0</sys_mod_count><sys_recorded_at>1a2429c5ad40000001</sys_recorded_at><sys_updated_by>diego.peukert</sys_updated_by><sys_updated_on>2026-12-04 19:51:13</sys_updated_on><table/><target_name>aoop_prb_analysis_options</target_name><type>UI Page</type><update_domain>global</update_domain><update_guid>c32f2f002a01d7d024ffe7000ea50d24</update_guid><update_guid_history>c32f2f002a01d7d024ffe7000ea50d24:1341232033,db410a23c4f45f90b6acfe662fad8084:1341232033,fb6135238af05f90ddeb87e2fa6a1956:-756608439</update_guid_history><update_set/><view/></sys_update_xml>
 </unload>

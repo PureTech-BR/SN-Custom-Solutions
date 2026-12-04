@@ -98,7 +98,7 @@ A única comparação fraca de família usa os componentes genéricos reconhecid
 
 Não há `PRB_CORRELATION_RULES`, `PRB_COMPONENT_PREFIXES`, `PRB_FRIENDLY_NAMES` nem função de aliases na v1.4. A aplicação candidata vem das entidades extraídas dos registros/variáveis; sem identificação suficiente, informa componente técnico, múltiplas aplicações/impacto generalizado quando explícito, ou “Não identificada com segurança”. Não traduz um código conhecido para nome de aplicação de negócio.
 
-O dicionário anterior poderia relacionar aliases isolados ou diferentes de uma mesma aplicação. Esse comportamento foi retirado deliberadamente; exemplos de perda esperada estão em [VALIDACAO.md](VALIDACAO.md).
+Aliases diferentes ou nomes citados sem identidade estruturada não são considerados equivalentes por cadastro. A correlação depende das evidências extraídas dos registros.
 
 ## 6. Ordenação, exemplos e evidências
 
@@ -127,7 +127,7 @@ Origem ITOM não é uma regra de similaridade. Exige alerta **diretamente vincul
 
 “Alertas Similares” usa `EmAiInsight.getRelatedAlertQuery` nos alertas diretos. Essa consulta é nativa e tem critérios/período próprios, diferentes do motor descrito aqui. Indisponível não significa zero.
 
-Esta v1.4 não implementa o indicador separado de “vínculo com outros INC” do assessment Python/CSV anterior. No detalhe, o campo **INC vinculado** do alerta permite conferir eventual referência a outro incidente; essa referência não elimina a candidatura ao INC em análise.
+No detalhe, o campo **INC vinculado** do alerta permite conferir eventual referência a outro incidente; essa referência não elimina a candidatura ao INC em análise. Não há indicador separado de percentual de vínculo com outros INC nesta solução.
 
 ## 8. Exemplos de leitura
 

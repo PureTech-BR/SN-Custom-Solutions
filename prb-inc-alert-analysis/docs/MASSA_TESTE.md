@@ -83,7 +83,7 @@ Os INC manuais são resolvidos em abertura +1h50 e fechados em abertura +2h. Tod
 
 Os 10 candidatos A05–A09 e A12–A16 atendem ao teste principal dos dois INC manuais. A10 e A17 permitem ampliar o teste de 2h para 4h. A11 e A18 confirmam que proximidade temporal sozinha não gera relação.
 
-As TAGs são gravadas em `sn_alert_tags`, se disponível, e no bloco textual `TAGS:` que o motor v1.3 também lê. As URLs usam o domínio reservado `.invalid`.
+As TAGs são gravadas em `sn_alert_tags`, se disponível, e no bloco textual `TAGS:` que o motor também lê. As URLs usam o domínio reservado `.invalid`.
 
 ## Conferência do relatório
 
