@@ -67,3 +67,26 @@ Foram comparados oito casos direcionados no código v1.3 e no código final v1.4
 Na PDI, o código final v1.4 foi comparado antes da instalação com a versão instalada v1.3, usando uma única leitura dos dados do PRB0040001 e janela de 4h antes/1h depois: 4 INC, 18 alertas, 16 pares (12 fortes, 4 médios, 0 fracos), sem mudança de pares, classes, pontuações, evidências ou aplicações candidatas. Nenhum componente foi alterado durante essa comparação.
 
 O resumo da comparação usa uma massa sintética. Não garante preservação de correspondências que dependiam apenas de cadastros específicos em bases reais. Essas perdas são intencionais na v1.4, conforme os testes direcionados.
+
+
+## Instalação e teste final pelo botão — 04/12/2026
+
+Após o commit de release `3a2056e13dfe97c239e73ceecb9945bd00aa2aa8`, foi atualizado somente o Script Include `AOOP_PRBAnalysis` na PDI de desenvolvimento. A atualização verificou previamente que a fonte instalada correspondia à inspecionada; após gravar, releu o registro e confirmou igualdade com a fonte v1.4 publicada. O histórico nativo da plataforma registrou a alteração. UI Action, UI Page, Ajax, evento, worker e configurações não foram alterados.
+
+O Related Link foi acionado no PRB0040001, selecionando 4h antes e 1h depois. A solicitação Ajax foi aceita, o worker concluiu e anexou um novo HTML, preservando os anexos anteriores. A nota de conclusão registrou 4 INC, 18 alertas e 0,24s. O conteúdo do novo anexo foi lido e confirmou o rodapé **PRB Analysis v1.4 / Motor v0.3**.
+
+| Conferência no HTML final | Resultado |
+|---|---|
+| Incidentes avaliados | 4 |
+| Alertas avaliados | 18 |
+| Alertas com correspondência | 16 |
+| Classes dos pares | 12 fortes, 4 médias, 0 fracas |
+| INC manuais | Cada um com 4 fortes e 2 médias |
+| INC ITOM | Cada um com 2 fortes |
+| Origem ITOM | 50% dos INC |
+| INC sem vínculo direto e com potencial | 50% dos INC |
+| INC sem potencial forte/médio | 0% |
+| IC dos alertas | 4 com SI direta, 0 de outra classe, 14 sem IC |
+| Rodapé do relatório | v1.4 / Motor v0.3; 11 consultas; 0,17s até montagem do HTML |
+
+O XML v1.4 e as fontes foram conferidos por validação local de consistência. A massa de dados funcional não foi modificada ou recriada para este teste. Não houve alteração dos campos operacionais de INC/alertas; o acionamento normal acrescentou o HTML e as Work notes no PRB.
