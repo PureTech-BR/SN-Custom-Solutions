@@ -1,0 +1,31 @@
+# Outages — Criação Assistida — Employee Center v1.2.2
+
+Record Producer para apoiar os times de Gerenciamento de Incidentes e Disponibilidade na criação de múltiplos Outages, com janelas e composição de impacto independentes por objeto.
+
+## Uso
+
+1. Informar um INC e carregar seus serviços, ou buscar CIs manualmente. As duas ordens são aceitas; o INC é opcional e o CI não precisa estar previamente associado a ele.
+2. Selecionar Service Instance, Business Service ou Business Service Offering. Selecionar um agrupador bloqueia suas ofertas filhas; ofertas repetidas na árvore possuem uma única seleção.
+3. Configurar Begin/End por objeto. O Begin sugerido do INC zera os segundos sem alterar opened_at; horários já configurados são preservados ao carregar o incidente depois.
+4. Distribuir a janela em **Outage**, **Partial** e **Degradation**, por HH:MM:SS ou percentual. O primeiro trecho começa com 100% em Outage; adicionar trecho preenche o saldo exato. Há atalhos 25/50/25, 50% Degradation + 50% Partial e 50% Partial + 50% Total.
+5. Revisar sobreposições e Outages criados nos últimos sete dias e enviar pelo Submit nativo. Sobreposições exigem confirmação; o resultado lista os registros criados.
+
+A ajuda inicia recolhida. As barras mostram a distribuição real e a prévia após redução do Partial, incluindo **Não descontado X%**, sempre em relação à janela completa. Degradation permanece separado do indicador nativo de indisponibilidade.
+
+## Componentes e dependências
+
+[XML completo v1.2.2](outages-assisted-esc-v1.2.2.xml), 21 componentes. Update Set `21de58ed470dd7105f3752e1d16d43ca`.
+
+Inclui Record Producer, 2 variáveis, 2 Catalog Client Scripts, 2 Script Includes, UI Macro clássico, widget, página de resultado com seus elementos de layout, vínculos de catálogo/categoria, User Criteria e grupo Availability Service com as roles itil e service_viewer. Não transporta membros do grupo nem dados de teste.
+
+**Instalar [Partial Availability](../partial-availability/README.md) primeiro.** O catálogo valida a BR ativa pelo sys_id `8a04f38147cdd3105f3752e1d16d4325`. Service Portal/Employee Center, catálogo/categoria e as roles nativas devem existir no destino. Indicadores customizados de Degradação exigem a solução correspondente instalada e habilitada separadamente.
+
+O acesso exige **itil + service_viewer**, ou Admin para administração. Nenhuma ACL foi alterada. O produtor e GlideRecordSecure usam as permissões existentes; plano e revisão são validados no servidor, com token vinculado ao usuário/sessão e proteção contra reenvio.
+
+## Instalação e verificação
+
+Importar o XML, Preview e Commit, após a dependência. No Employee Center, acessar `/esc?id=sc_cat_item&sys_id=2b422a9547c197105f3752e1d16d43b3`. A experiência de janelas por objeto é a do /esc; o clássico mantém seu formato legado. A organização na taxonomia e a indexação de busca do portal não são configuradas pelo pacote.
+
+Homologado com Admin e usuário itil + service_viewer; itil sem service_viewer foi bloqueado. Foram testados CI manual com/sem INC, janelas independentes, trechos mistos, deduplicação da seleção, conflitos, gravação real, redução parcial única e preservação do horário do trecho seguinte. A suíte local teve 37 verificações aprovadas; a última revisão visual confirmou os percentuais da prévia.
+
+Limites: até 20 trechos por objeto e 100 Outages por envio. Revisão válida por 30 minutos. O lote não é uma transação atômica global; falhas por registro são apresentadas como pendências. Percentuais são arredondados ao segundo inteiro; o saldo fecha a janela. O motor nativo de disponibilidade e as regras de Partial Availability permanecem preservados.

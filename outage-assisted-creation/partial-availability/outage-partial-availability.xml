@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<unload unload_date="2026-12-08 21:00:00">
+  <sys_remote_update_set action="INSERT_OR_UPDATE">
+    <sys_id>1ca4a0e5478dd7105f3752e1d16d4390</sys_id>
+    <parent/>
+    <remote_base_update_set/>
+    <description>Partial Availability: boolean on Outage, English and Portuguese labels, default form. Custom before rule order 50 adjusts End to 50 percent of Begin/End interval on insert, false-to-true activation on update, or first close of an open partial Outage. Ordinary updates do not halve again. Native Outage Calculations before 100 computes Duration and native availability reads adjusted interval. Type outage only. Message short notice respects native 40-character limit; original message and full notice preserved in Details. Functional regression and UI update 15min to 7min30s passed. Native BR and calculator unchanged.</description>
+    <sys_updated_on>2026-12-08 20:57:09</sys_updated_on>
+    <update_source/>
+    <update_set/>
+    <sys_class_name>sys_remote_update_set</sys_class_name>
+    <application_name>Global</application_name>
+    <inserted/>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_created_on>2026-12-08 20:57:09</sys_created_on>
+    <state>loaded</state>
+    <sys_created_by>admin</sys_created_by>
+    <application_version/>
+    <commit_date></commit_date>
+    <summary/>
+    <origin_sys_id/>
+    <collisions/>
+    <sys_mod_count>0</sys_mod_count>
+    <remote_sys_id>60c3f34147cdd3105f3752e1d16d43fc</remote_sys_id>
+    <remote_parent_id/>
+    <deleted/>
+    <application>global</application>
+    <release_date></release_date>
+    <name>AOOP - Outage Partial - 50 percent on creation</name>
+    <application_scope>global</application_scope>
+    <updated/>
+  </sys_remote_update_set>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>58a4a0e5478dd7105f3752e1d16d4391</sys_id>
+    <target_name>Outage.Partial Availability</target_name>
+    <sys_updated_on>2026-12-08 20:57:09</sys_updated_on>
+    <type>Dictionary</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>7dbecc5d628117104fc9934a55088ddd:-2036204282,75becc5dcb8117108aa4a0711ad71cda:-2036204282,b0c3bf4120cdd3100f65fddef4485e32:-17021050</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_dictionary action="INSERT_OR_UPDATE" element="u_partial_availability" table="cmdb_ci_outage"><active>true</active><array>false</array><attributes/><audit>false</audit><calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]]]><![CDATA[></calculation><choice/><choice_field/><choice_table/><column_label>Partial Availability</column_label><comments/><create_roles/><default_value>false</default_value><defaultsort/><delete_roles/><dependent/><dependent_on_field/><display>false</display><dynamic_creation>false</dynamic_creation><dynamic_creation_script/><dynamic_default_value/><dynamic_ref_qual/><element>u_partial_availability</element><element_reference>false</element_reference><foreign_database/><formula/><function_definition/><function_field>false</function_field><internal_type display_value="">boolean</internal_type><mandatory>false</mandatory><max_length>40</max_length><name>cmdb_ci_outage</name><next_element/><primary>false</primary><read_only>false</read_only><read_only_option/><read_roles/><reference/><reference_cascade_rule/><reference_floats>false</reference_floats><reference_key/><reference_qual/><reference_qual_condition/><reference_type/><spell_check>false</spell_check><staged>false</staged><sys_class_name>sys_dictionary</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:45:09</sys_created_on><sys_id>7cc37f4147cdd3105f3752e1d16d43f9</sys_id><sys_name>Partial Availability</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_dictionary_cmdb_ci_outage_u_partial_availability</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 00:42:55</sys_updated_on><table_reference>false</table_reference><text_index>false</text_index><unique>false</unique><use_dependent_field>false</use_dependent_field><use_dynamic_default>false</use_dynamic_default><use_reference_qualifier>simple</use_reference_qualifier><virtual>false</virtual><virtual_type>script</virtual_type><widget/><write_roles/><xml_view>false</xml_view></sys_dictionary></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:57:09</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table>cmdb_ci_outage</table>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2531a81e60000001</sys_recorded_at>
+    <update_guid>7dbecc5d628117104fc9934a55088ddd</update_guid>
+    <application>global</application>
+    <name>sys_dictionary_cmdb_ci_outage_u_partial_availability</name>
+    <remote_update_set>1ca4a0e5478dd7105f3752e1d16d4390</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-2036204282</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>5ca4a0e5478dd7105f3752e1d16d4392</sys_id>
+    <target_name>Outage.Partial Availability</target_name>
+    <sys_updated_on>2026-12-08 20:57:09</sys_updated_on>
+    <type>Field Label</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>bdbecc5d0c81171052f65808b5fb35e9:-966397445,f9becc5db68117105a8608bfdf0a68e6:-966397445,31becc5daf811710b548944e34d08bbb:1350806437,01c3bf41ffcdd310a715ea977008455c:-1962429454,fcc3bf4192cdd3109ecea5c00ef07536:541880271</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_documentation element="u_partial_availability" label="Partial Availability" language="en" table="cmdb_ci_outage"><sys_documentation action="INSERT_OR_UPDATE"><element>u_partial_availability</element><help>Halves the Begin/End interval on creation, when this option is enabled on an existing Outage, or when an open partial Outage is first closed. Ordinary saves do not apply another reduction.</help><hint/><label>Partial Availability</label><language>en</language><name>cmdb_ci_outage</name><plural>Partial Availabilities</plural><sys_class_name>sys_documentation</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:45:10</sys_created_on><sys_id>30c3bf4147cdd3105f3752e1d16d4322</sys_id><sys_mod_count>3</sys_mod_count><sys_name>Partial Availability</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_documentation_cmdb_ci_outage_u_partial_availability_en</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 00:42:55</sys_updated_on><url/><url_target/></sys_documentation></sys_documentation></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:57:09</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table>cmdb_ci_outage</table>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2531a82350000001</sys_recorded_at>
+    <update_guid>bdbecc5d0c81171052f65808b5fb35e9</update_guid>
+    <application>global</application>
+    <name>sys_documentation_cmdb_ci_outage_u_partial_availability_en</name>
+    <remote_update_set>1ca4a0e5478dd7105f3752e1d16d4390</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-966397445</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>94a4a0e5478dd7105f3752e1d16d4393</sys_id>
+    <target_name>Outage.Partial Availability</target_name>
+    <sys_updated_on>2026-12-08 20:57:09</sys_updated_on>
+    <type>Field Label</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>3dbecc5de28117100365c66649b596f4:1372442400,b1becc5dac811710bd541fa80f677cf1:1372442400,8dc3bf4117cdd31027ba7ae4be784267:1475923407</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_documentation element="u_partial_availability" label="Disponibilidade Parcial" language="pb" table="cmdb_ci_outage"><sys_documentation action="INSERT_OR_UPDATE"><element>u_partial_availability</element><help>Reduz pela metade o intervalo Begin/End na criação, ao marcar a opção em Outage existente ou no primeiro fechamento de Outage parcial aberto. Salvamentos comuns não reaplicam a redução.</help><hint/><label>Disponibilidade Parcial</label><language>pb</language><name>cmdb_ci_outage</name><plural/><sys_class_name>sys_documentation</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:45:10</sys_created_on><sys_id>41c3bf4147cdd3105f3752e1d16d4361</sys_id><sys_mod_count>1</sys_mod_count><sys_name>Disponibilidade Parcial</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_documentation_cmdb_ci_outage_u_partial_availability_pb</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 00:42:55</sys_updated_on><url/><url_target/></sys_documentation></sys_documentation></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:57:09</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table>cmdb_ci_outage</table>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2531a829f0000001</sys_recorded_at>
+    <update_guid>3dbecc5de28117100365c66649b596f4</update_guid>
+    <application>global</application>
+    <name>sys_documentation_cmdb_ci_outage_u_partial_availability_pb</name>
+    <remote_update_set>1ca4a0e5478dd7105f3752e1d16d4390</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1372442400</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>dca4a0e5478dd7105f3752e1d16d4393</sys_id>
+    <target_name>AOOP - Outage Partial - Reduce window on</target_name>
+    <sys_updated_on>2026-12-08 20:57:09</sys_updated_on>
+    <type>Business Rule</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>f5be009d1d811710bba82739f2067303:-93798707,bdbecc5def811710784a966c76c058fe:-93798707,4a04f781a2cdd3107b48ef1ef5a8fa75:640624512</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script"><sys_script action="INSERT_OR_UPDATE"><abort_action>false</abort_action><access>package_private</access><action_delete>false</action_delete><action_insert>true</action_insert><action_query>false</action_query><action_update>true</action_update><active>true</active><add_message>false</add_message><advanced>true</advanced><change_fields>false</change_fields><client_callable>false</client_callable><collection>cmdb_ci_outage</collection><condition>current.getValue('type') === 'outage' &amp;&amp; current.getValue('u_partial_availability') === '1' &amp;&amp; (current.operation() === 'insert' || current.u_partial_availability.changesTo(true) || (previous &amp;&amp; previous.end.nil() &amp;&amp; current.end.changes()))</condition><description/><execute_function>false</execute_function><filter_condition/><is_rest>false</is_rest><message/><name>AOOP - Outage Partial - Reduce window on</name><order>50</order><priority>100</priority><rest_method/><rest_method_text/><rest_service/><rest_service_text/><rest_variables/><role_conditions/><script><![CDATA[(function executeRule(current, previous) {
+    if (current.isActionAborted() || current.getValue('type') !== 'outage' ||
+        current.getValue('u_partial_availability') !== '1') return;
+    var isInsert = current.operation() === 'insert';
+    var justMarked = current.operation() === 'update' && current.u_partial_availability.changesTo(true);
+    var closingPartial = current.operation() === 'update' && previous && previous.end.nil() && current.end.changes();
+    // Run on creation, when marking an existing Outage, or when supplying its first End.
+    // Ordinary updates must not halve an already adjusted interval again.
+    if (!isInsert && !justMarked && !closingPartial) return;
+    var beginValue = current.getValue('begin'), endValue = current.getValue('end');
+    if (!beginValue || !endValue) return;
+    var begin = new GlideDateTime(beginValue), end = new GlideDateTime(endValue);
+    if (!begin.isValid() || !end.isValid()) return;
+    var startMs = Number(begin.getNumericValue());
+    var delta = Number(end.getNumericValue()) - startMs;
+    if (!isFinite(delta) || delta <= 0) return;
+    var adjustedEnd = new GlideDateTime();
+    // Native date/time fields have second precision. Half seconds round down.
+    adjustedEnd.setNumericValue(startMs + Math.floor(delta / 2000) * 1000);
+    var shortNotice = '[OUTAGE-Partial] - Tempo reduzido em 50%';
+    var fullNotice = '[OUTAGE-Partial] - Reduzido 50% do tempo no momento da gravação do registro.';
+    function escapeHtml(value) {
+        return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    var originalMessage = current.getValue('message') || '';
+    var details = current.getValue('details') || '';
+    if (originalMessage && originalMessage !== shortNotice)
+        details += '<p>Mensagem original: ' + escapeHtml(originalMessage) + '</p>';
+    if (details.indexOf(fullNotice) < 0) details += '<p>' + escapeHtml(fullNotice) + '</p>';
+    current.setValue('details', details);
+    current.setValue('message', shortNotice);
+    current.setValue('end', adjustedEnd.getValue());
+    // Native before rule order 100 recalculates Duration from the adjusted End.
+})(current, previous);]]]]><![CDATA[></script><sys_class_name>sys_script</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:46:20</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>8a04f38147cdd3105f3752e1d16d4325</sys_id><sys_mod_count>1</sys_mod_count><sys_name>AOOP - Outage Partial - Reduce window on</sys_name><sys_overrides/><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_script_8a04f38147cdd3105f3752e1d16d4325</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 00:42:56</sys_updated_on><template/><when>before</when></sys_script><sys_translated_text action="delete_multiple" query="documentkey=8a04f38147cdd3105f3752e1d16d4325"/></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:57:09</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table>cmdb_ci_outage</table>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2531a83710000001</sys_recorded_at>
+    <update_guid>f5be009d1d811710bba82739f2067303</update_guid>
+    <application>global</application>
+    <name>sys_script_8a04f38147cdd3105f3752e1d16d4325</name>
+    <remote_update_set>1ca4a0e5478dd7105f3752e1d16d4390</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-93798707</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>18a4a0e5478dd7105f3752e1d16d4394</sys_id>
+    <target_name>Outage</target_name>
+    <sys_updated_on>2026-12-08 20:57:09</sys_updated_on>
+    <type>Form Layout</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>b9d4b30537cdd310db3618191b570940:-926806007,02e3f3817ecdd310340f65614f454a0a:-926806007,c5c3bf416bcdd3103c0229415c738278:-1191400959,3cc3bf41edcdd3104bd7a6efa0be1b1d:1715490641</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_section caption="" section_id="fe657c41c0a8016901e4d960ee659cfb" sys_domain="global" table="cmdb_ci_outage" version="3" view=""><sys_ui_element action="INSERT_OR_UPDATE"><element>number</element><position>0</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>bdd4b30547cdd3105f3752e1d16d4335</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>cmdb_ci</element><position>1</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>b1d4b30547cdd3105f3752e1d16d4337</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>type</element><position>2</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>7dd4b30547cdd3105f3752e1d16d4337</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>u_partial_availability</element><position>3</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>39d4b30547cdd3105f3752e1d16d4338</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>message</element><position>4</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>f1d4b30547cdd3105f3752e1d16d4339</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>begin</element><position>5</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>bdd4b30547cdd3105f3752e1d16d4339</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>end</element><position>6</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>79d4b30547cdd3105f3752e1d16d433a</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>duration</element><position>7</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>35d4b30547cdd3105f3752e1d16d433b</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>task_number</element><position>8</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>fdd4b30547cdd3105f3752e1d16d433b</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_element action="INSERT_OR_UPDATE"><element>short_description</element><position>9</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-07 22:49:53</sys_created_on><sys_id>b9d4b30547cdd3105f3752e1d16d433c</sys_id><sys_mod_count>0</sys_mod_count><sys_ui_formatter/><sys_ui_section caption="NULL" display_value="" name="cmdb_ci_outage" sys_domain="global" view="Default view">fe657c41c0a8016901e4d960ee659cfb</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-07 22:49:53</sys_updated_on><sys_user/><type/></sys_ui_element><sys_ui_section action="INSERT_OR_UPDATE"><caption/><header>false</header><name>cmdb_ci_outage</name><roles/><sys_class_name>sys_ui_section</sys_class_name><sys_created_by>glide.maint</sys_created_by><sys_created_on>2005-08-28 18:42:08</sys_created_on><sys_domain>global</sys_domain><sys_domain_path/><sys_id>fe657c41c0a8016901e4d960ee659cfb</sys_id><sys_mod_count>1</sys_mod_count><sys_name>cmdb_ci_outage</sys_name><sys_overrides/><sys_package display_value="Configuration Management (CMDB)" source="com.snc.cmdb">3002fe3b8c9103100a22deb6dd2b4e28</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_ui_section_fe657c41c0a8016901e4d960ee659cfb</sys_update_name><sys_updated_by>system</sys_updated_by><sys_updated_on>2016-01-15 18:56:56</sys_updated_on><sys_user/><title>true</title><view display_value="Default view" name="NULL">Default view</view><view_name/></sys_ui_section></sys_ui_section></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:57:09</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table>cmdb_ci_outage</table>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a252b303370000001</sys_recorded_at>
+    <update_guid>b9d4b30537cdd310db3618191b570940</update_guid>
+    <application>global</application>
+    <name>sys_ui_section_fe657c41c0a8016901e4d960ee659cfb</name>
+    <remote_update_set>1ca4a0e5478dd7105f3752e1d16d4390</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-926806007</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+</unload>

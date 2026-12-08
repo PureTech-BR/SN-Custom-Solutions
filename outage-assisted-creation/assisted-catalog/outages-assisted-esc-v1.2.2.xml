@@ -1,0 +1,1139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<unload unload_date="2026-12-08 17:49:00">
+  <sys_remote_update_set action="INSERT_OR_UPDATE">
+    <sys_id>c27fd865474dd7105f3752e1d16d43bb</sys_id>
+    <parent/>
+    <remote_base_update_set/>
+    <description>Percentuais da janela na barra de prévia. Pacote completo.</description>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <update_source/>
+    <update_set/>
+    <sys_class_name>sys_remote_update_set</sys_class_name>
+    <application_name>Global</application_name>
+    <inserted/>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <state>loaded</state>
+    <sys_created_by>admin</sys_created_by>
+    <application_version/>
+    <commit_date></commit_date>
+    <summary/>
+    <origin_sys_id/>
+    <collisions/>
+    <sys_mod_count>0</sys_mod_count>
+    <remote_sys_id>21de58ed470dd7105f3752e1d16d43ca</remote_sys_id>
+    <remote_parent_id/>
+    <deleted/>
+    <application>global</application>
+    <release_date></release_date>
+    <name>AOOP - Assisted Outage - Employee Center v1.2.2</name>
+    <application_scope>global</application_scope>
+    <updated/>
+  </sys_remote_update_set>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>027fd865474dd7105f3752e1d16d43bc</sys_id>
+    <target_name>AOOP Assisted Outage - Review required</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Catalog Client Scripts</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>69de58e1434dd710002d324125705292:-105548254,a8653b192105d7105d7b8772360bba19:-105548254,ded26a190bc19710c5bbe6d39cac0cfc:-1168642957,00526a951ac1971065fa5b14d9bbe567:1050459700</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="catalog_script_client"><catalog_script_client action="INSERT_OR_UPDATE"><active>true</active><applies_catalog>true</applies_catalog><applies_extended>false</applies_extended><applies_req_item>false</applies_req_item><applies_sc_task>false</applies_sc_task><applies_target_record>false</applies_target_record><applies_to>item</applies_to><cat_item display_value="Outages - Criação Assistida">2b422a9547c197105f3752e1d16d43b3</cat_item><cat_variable/><condition/><description/><field/><global>true</global><isolate_script>true</isolate_script><messages/><name>AOOP Assisted Outage - Review required</name><order/><published_ref/><script><![CDATA[function onSubmit() {
+    try {
+        var plan=JSON.parse(g_form.getValue('aoop_outage_plan')||'{}');
+        if(!/^[a-f0-9]{32}$/.test(String(plan.token||'')))throw new Error('Revise os Outages antes de enviar.');
+        if(plan.version===2&&(!plan.plans||!plan.plans.length))throw new Error('Configure a janela dos objetos selecionados.');
+        return true;
+    }catch(e){g_form.addErrorMessage(String(e.message||e));return false;}
+}
+]]]]><![CDATA[></script><sys_class_name>catalog_script_client</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:47</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>08526a9547c197105f3752e1d16d4359</sys_id><sys_mod_count>2</sys_mod_count><sys_name>AOOP Assisted Outage - Review required</sys_name><sys_overrides/><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>catalog_script_client_08526a9547c197105f3752e1d16d4359</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 17:30:44</sys_updated_on><table/><type>onSubmit</type><ui_type>10</ui_type><va_supported>false</va_supported><variable_set/><view/></catalog_script_client></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575afe400000001</sys_recorded_at>
+    <update_guid>69de58e1434dd710002d324125705292</update_guid>
+    <application>global</application>
+    <name>catalog_script_client_08526a9547c197105f3752e1d16d4359</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-105548254</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>067fd865474dd7105f3752e1d16d43bd</sys_id>
+    <target_name>AOOP Assisted Outage - Initialize</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Catalog Client Scripts</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>65de58e10a4dd7103d811fbc2c55b795:-364177642,e13d8069cf49d710218d8ae2e88d9bd8:-364177642,6f442a5d0ac197108644b2cc5b47d19d:852231019,5ed2aa19dfc197104d0d22ca59f7df1c:1363228294,c4526a9546c197105ed24ae1ed6e9a54:-1897120731</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="catalog_script_client"><catalog_script_client action="INSERT_OR_UPDATE"><active>true</active><applies_catalog>true</applies_catalog><applies_extended>false</applies_extended><applies_req_item>false</applies_req_item><applies_sc_task>false</applies_sc_task><applies_target_record>false</applies_target_record><applies_to>item</applies_to><cat_item display_value="Outages - Criação Assistida">2b422a9547c197105f3752e1d16d43b3</cat_item><cat_variable/><condition/><description/><field/><global>true</global><isolate_script>false</isolate_script><messages/><name>AOOP Assisted Outage - Initialize</name><order/><published_ref/><script><![CDATA[function onLoad() {
+    g_form.setDisplay('aoop_outage_plan',false);
+    var root=document.getElementById('aoop-assisted');
+    if(!root){g_form.addErrorMessage('Abra este item pelo catálogo na interface clássica.');return;}
+    var $=function(id){return document.getElementById('ao-'+id);}, model=null,manual=[],selected={},segments=[{begin:'',end:'',type:'outage',partial:false}],busy=false,token='',review=null,revision=0,submitting=false;
+    var labels={instance:'Service Instance',service:'Business Service',offering:'Business Service Offering'};
+    function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+    function message(text,error){$('message').textContent=text||'';$('message').className=error?'ao-error':'ao-status';}
+    function payload(){return {incident:model&&model.incident?model.incident.id:'',manual:manual.slice(),targets:Object.keys(selected).filter(function(id){return selected[id];}),segments:segments.map(function(s){return {begin:s.begin,end:s.end,type:s.type,partial:s.partial};}),token:token,acknowledged:!!($('ack')&&$('ack').checked)};}
+    function invalidate(){revision++;token='';review=null;g_form.setValue('aoop_outage_plan','');$('review-result').textContent='';$('submit-hint').textContent='Plano alterado. Revise antes de enviar.';}
+    function call(method,data,done){if(busy)return;busy=true;root.setAttribute('aria-busy','true');message('Processando…');var ga=new GlideAjax('AOOP_AssistedOutageAjax');ga.addParam('sysparm_name',method);ga.addParam('sysparm_payload',JSON.stringify(data));ga.getXMLAnswer(function(answer){busy=false;root.removeAttribute('aria-busy');try{var r=JSON.parse(answer||'{}');if(!r.ok)throw new Error(r.error||'Não foi possível concluir.');message('');done(r.data);}catch(e){message(e.message||String(e),true);}});}
+    function savePlan(){if(token)g_form.setValue('aoop_outage_plan',JSON.stringify(payload()));}
+    function applyModel(m,fillBegin){model=m;Object.keys(selected).forEach(function(id){if(!m.allowed[id])delete selected[id];});$('incident').textContent=m.incident?m.incident.number+' — '+m.incident.title:'Sem incidente de referência.';$('timezone').textContent='Fuso horário: '+m.timezone+'. Informe a data/hora local neste fuso.';if(fillBegin&&m.begin)segments[0].begin=m.begin.replace(' ','T');invalidate();renderTree();renderSegments();}
+    function loadModel(inc,fill){call('model',{incident:inc||'',manual:manual},function(m){applyModel(m,fill);if(m.ignored)message(m.ignored+' vínculo(s) fora das classes elegíveis foram desconsiderados.');});}
+    function blockers(){var map={};if(model)model.groups.forEach(function(g){if(selected[g.item.id])g.children.forEach(function(c){map[c.id]=g.item.name;});});return map;}
+    function renderTree(){var tree=$('tree');tree.textContent='';if(!model)return;var blocked=blockers();Object.keys(blocked).forEach(function(id){delete selected[id];});
+        function checkbox(item,child){var label=el('label',undefined,'ao-choice'),c=el('input');c.type='checkbox';c.checked=!!selected[item.id];c.disabled=!!blocked[item.id];c.setAttribute('aria-label','Selecionar '+item.name);if(c.disabled)label.title='Já abrangida por '+blocked[item.id];c.addEventListener('change',function(){selected[item.id]=c.checked;if(!c.checked)delete selected[item.id];invalidate();renderTree();localPreview();});label.appendChild(c);label.appendChild(el('span',item.name));label.appendChild(el('span',labels[item.kind],'ao-kind'));if(blocked[item.id])label.appendChild(el('span','Incluída por '+blocked[item.id],'ao-small'));if(child)label.classList.add('ao-child');return label;}
+        model.groups.forEach(function(g){var box=el('div',undefined,'ao-group');box.appendChild(checkbox(g.item,false));g.children.forEach(function(c){box.appendChild(checkbox(c,true));});tree.appendChild(box);});
+        if(!model.groups.length)tree.appendChild(el('p','Nenhum item elegível foi encontrado. Adicione um Configuration Item.','ao-help'));
+        $('selection').textContent=Object.keys(selected).length+' item(ns) selecionado(s).';
+    }
+    function field(label,type,value,change){var wrap=el('div',undefined,'ao-field'),lab=el('label',label),input=el('input');input.type=type;input.value=value||'';input.setAttribute('aria-label',label);if(type=='datetime-local')input.step='1';input.addEventListener('change',function(){change(input.value);invalidate();localPreview();});lab.appendChild(input);wrap.appendChild(lab);return wrap;}
+    function renderSegments(){var box=$('segments');box.textContent='';segments.forEach(function(s,index){var block=el('div',undefined,'ao-block');block.appendChild(el('h3','Intervalo '+(index+1)));var row=el('div',undefined,'ao-row');row.appendChild(field('Begin — intervalo '+(index+1),'datetime-local',s.begin,function(v){s.begin=v;}));row.appendChild(field('End — intervalo '+(index+1),'datetime-local',s.end,function(v){s.end=v;}));var typeWrap=el('label','Tipo de Outage'),type=el('select');type.setAttribute('aria-label','Tipo de Outage — intervalo '+(index+1));[['outage','Outage'],['degradation','Degradation']].forEach(function(o){var option=el('option',o[1]);option.value=o[0];type.appendChild(option);});type.value=s.type;type.addEventListener('change',function(){s.type=type.value;if(s.type!='outage')s.partial=false;invalidate();renderSegments();});typeWrap.appendChild(type);row.appendChild(typeWrap);var p=el('input');p.type='checkbox';p.checked=s.partial;p.disabled=s.type!='outage';p.setAttribute('aria-label','Partial Availability — intervalo '+(index+1));p.addEventListener('change',function(){s.partial=p.checked;invalidate();renderSegments();});var pl=el('label',undefined,'ao-choice');pl.appendChild(p);pl.appendChild(el('span','Partial Availability (50%)'));row.appendChild(pl);if(segments.length>1){var remove=el('button','Remover intervalo '+(index+1));remove.type='button';remove.addEventListener('click',function(){segments.splice(index,1);invalidate();renderSegments();});row.appendChild(remove);}block.appendChild(row);if(s.partial)block.appendChild(el('div','Informe o início e o fim de TODO o impacto real. Na gravação, o End será reduzido para a metade da janela; Begin permanece igual.','ao-warn'));box.appendChild(block);});localPreview();}
+    function parse(s){if(!s)return null;var n=new Date(s.replace(' ','T')).getTime();return isNaN(n)?null:n;}
+    function fmt(ms){var d=new Date(ms);function pad(n){return String(n).length<2?'0'+n:String(n);}return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+    function duration(seconds){if(seconds===null)return 'Em andamento';var h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return h+'h '+m+'min'+(s?' '+s+'s':'');}
+    function localPreview(){var box=$('local-preview');box.textContent='';box.appendChild(el('h3','Prévia visual da janela informada'));var valid=segments.filter(function(s){return parse(s.begin)!==null&&parse(s.end)>parse(s.begin);}),bar=el('div',undefined,'ao-timeline'),sum=valid.reduce(function(total,s){return total+(parse(s.end)-parse(s.begin));},0);valid.forEach(function(s){var piece=el('div',(s.partial?'Parcial':' '+(s.type=='outage'?'Total':s.type)),'ao-'+(s.partial?'part':s.type=='outage'?'total':'other'));piece.style.width=((parse(s.end)-parse(s.begin))/sum*100)+'%';piece.title=s.begin+' → '+s.end;bar.appendChild(piece);});if(valid.length)box.appendChild(bar);segments.forEach(function(s,i){var b=parse(s.begin),e=parse(s.end);if(b!==null&&e>b){var secs=Math.floor((e-b)/1000),effective=s.partial?Math.floor(secs/2):secs;box.appendChild(el('p','Intervalo '+(i+1)+': '+s.begin.replace('T',' ')+' → '+s.end.replace('T',' ')+' ('+duration(secs)+'). Será gravado: '+s.begin.replace('T',' ')+' → '+fmt(b+effective*1000).replace('T',' ')+' ('+duration(effective)+').','ao-help'));}});box.appendChild(el('p',Object.keys(selected).length*segments.length+' Outage(s) previsto(s). A revisão no servidor confirma os horários no fuso da sessão.','ao-selected'));}
+    function table(headers,rows){var scroll=el('div',undefined,'ao-scroll'),t=el('table'),head=el('tr');headers.forEach(function(h){head.appendChild(el('th',h));});t.appendChild(head);rows.forEach(function(row){var tr=el('tr');row.forEach(function(cell){var td=el('td');if(cell&&cell.nodeType)td.appendChild(cell);else td.textContent=cell;t.appendChild(tr);tr.appendChild(td);});});scroll.appendChild(t);return scroll;}
+    function outageLink(o){var a=el('a',o.number);a.href='cmdb_ci_outage.do?sys_id='+o.id;a.target='_blank';a.rel='noopener';return a;}
+    function renderReview(r){review=r;token=r.token;var box=$('review-result');box.textContent='';box.appendChild(el('h3',r.count+' Outage(s) para criar'));box.appendChild(table(['Item','Intervalo de impacto','Tipo','Janela que será gravada','Duração contabilizável'],r.rows.map(function(row){return [row.name,'#'+row.segment+' '+row.displayBegin+' → '+(row.displayEnd||'Em andamento'),row.type+(row.partial?' — Parcial 50%':''),row.displayBegin+' → '+(row.displaySavedEnd||'Em andamento'),duration(row.savedSeconds)];})));
+        box.appendChild(el('h3','Outages com sobreposição: '+r.conflicts.length));if(r.conflicts.length){box.appendChild(el('div','Foram encontrados Outages que intersectam a janela de impacto informada para os itens ou suas ofertas afetadas. Confira antes de criar novos registros.','ao-warn'));box.appendChild(table(['Outage','Item','Begin','End','Afeta a seleção'],r.conflicts.map(function(o){return [outageLink(o),o.ci,o.begin,o.end,o.hits.join('; ')];})));var label=el('label',undefined,'ao-choice'),ack=el('input');ack.type='checkbox';ack.id='ao-ack';ack.addEventListener('change',function(){savePlan();$('submit-hint').textContent=ack.checked?'Revisão confirmada. Use Submit para criar os Outages.':'Confirme a análise das sobreposições para enviar.';});label.appendChild(ack);label.appendChild(el('span','Revisei as sobreposições e confirmo a criação dos novos Outages.'));box.appendChild(label);}else box.appendChild(el('p','Nenhuma sobreposição encontrada.','ao-help'));
+        box.appendChild(el('h3','Outages criados nos últimos 7 dias: '+r.history.length));if(r.history.length)box.appendChild(table(['Outage','Item','Tipo','Begin','End'],r.history.map(function(o){return [outageLink(o),o.ci,o.type,o.begin,o.end];})));else box.appendChild(el('p','Nenhum Outage criado nos últimos 7 dias para os itens e ofertas afetadas.','ao-help'));$('submit-hint').textContent=r.conflicts.length?'Confirme a análise das sobreposições para enviar.':'Revisão concluída. Use Submit para criar os Outages.';savePlan();}
+    $('load').addEventListener('click',function(){loadModel($('task').value.trim(),true);});$('clear-task').addEventListener('click',function(){$('task').value='';loadModel('',false);});$('task').addEventListener('input',function(){invalidate();if(model&&model.incident)$('incident').textContent='Referência alterada. Clique em Carregar incidente para atualizar.';});
+    $('search-button').addEventListener('click',function(){call('search',{query:$('search').value},function(result){var box=$('results');box.textContent='';result.items.forEach(function(item){var row=el('div',undefined,'ao-row'),text=el('span',item.name+' — '+labels[item.kind]),add=el('button','Adicionar '+item.name);add.type='button';add.addEventListener('click',function(){if(manual.indexOf(item.id)<0)manual.push(item.id);loadModel(model&&model.incident?model.incident.id:'',false);box.textContent='';});row.appendChild(text);row.appendChild(add);box.appendChild(row);});if(!result.items.length)box.appendChild(el('p','Nenhum item elegível encontrado.'));if(result.more)box.appendChild(el('p','Há mais resultados. Refine a busca.'));});});
+    $('add-segment').addEventListener('click',function(){if(segments.length>=20){message('Limite de 20 intervalos.',true);return;}segments.push({begin:segments[segments.length-1].end||'',end:'',type:'outage',partial:false});invalidate();renderSegments();});
+    $('split').addEventListener('click',function(){var s=segments[0],b=parse(s.begin),e=parse(s.end);if(b===null||e===null||e<=b){message('Preencha Begin e End do primeiro intervalo antes de dividir.',true);return;}if(segments.length!=1){message('Use a divisão automática antes de adicionar outros intervalos.',true);return;}var mid=fmt(b+Math.floor((e-b)/2000)*1000);segments=[{begin:s.begin,end:mid,type:'outage',partial:true},{begin:mid,end:s.end,type:'outage',partial:false}];invalidate();renderSegments();});
+    $('review').addEventListener('click',function(){var before=revision;call('review',payload(),function(r){if(revision!=before){message('O plano mudou durante a revisão. Revise novamente.',true);return;}renderReview(r);});});
+    // Native submission remains the only write path. Ajax endpoints expose read/review operations only.
+    window.AOOPAssistedOutageCanSubmit=function(){if(submitting)return false;if(busy){g_form.addErrorMessage('Aguarde o processamento.');return false;}if(!token||!review){g_form.addErrorMessage('Clique em Revisar Outages antes de enviar.');return false;}if($('task').value.trim()&&(!model.incident||$('task').value.trim().toUpperCase()!=model.incident.number)){g_form.addErrorMessage('Carregue o incidente informado antes de enviar.');return false;}if(review.conflicts.length&&!($('ack')&&$('ack').checked)){g_form.addErrorMessage('Confirme a análise das sobreposições.');return false;}savePlan();submitting=true;return true;};
+    renderSegments();loadModel('',false);
+}
+]]]]><![CDATA[></script><sys_class_name>catalog_script_client</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:47</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>b7426a9547c197105f3752e1d16d4344</sys_id><sys_mod_count>3</sys_mod_count><sys_name>AOOP Assisted Outage - Initialize</sys_name><sys_overrides/><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>catalog_script_client_b7426a9547c197105f3752e1d16d4344</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 19:14:49</sys_updated_on><table/><type>onLoad</type><ui_type>0</ui_type><va_supported>true</va_supported><variable_set/><view/></catalog_script_client></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575afe5e0000001</sys_recorded_at>
+    <update_guid>65de58e10a4dd7103d811fbc2c55b795</update_guid>
+    <application>global</application>
+    <name>catalog_script_client_b7426a9547c197105f3752e1d16d4344</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-364177642</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>4e7fd865474dd7105f3752e1d16d43bd</sys_id>
+    <target_name>Criação Assistida</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Variable</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>e5de58e1bd4dd710d7c7dbe3cb70139b:-930406109,6865f7199905d710cd3d006280f64cfb:-930406109,bb426a95eec197101209f51e35d64628:-1646411838</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="item_option_new"><item_option_new action="INSERT_OR_UPDATE"><active>true</active><attributes/><cat_item display_value="Outages - Criação Assistida">2b422a9547c197105f3752e1d16d43b3</cat_item><category/><choice_direction>down</choice_direction><choice_field/><choice_table/><conversational_label/><create_roles/><default_html_value/><default_value/><delete_roles/><delivery_plan/><description/><disable_initial_slot_fill>false</disable_initial_slot_fill><display_title>false</display_title><do_not_select_first>false</do_not_select_first><dynamic_default_value/><dynamic_ref_qual/><dynamic_value_dot_walk_path/><dynamic_value_field/><enable_also_request_for>false</enable_also_request_for><example_text/><field/><global>false</global><help_tag>More information</help_tag><help_text/><hidden>false</hidden><hide_on_grid>false</hide_on_grid><include_none>false</include_none><instructions/><layout>normal</layout><list_table/><lookup_dependent_question/><lookup_label/><lookup_price/><lookup_source/><lookup_table/><lookup_unique>false</lookup_unique><lookup_value/><lux_widget/><macro display_value="aoop_assisted_outage">63422a9547c197105f3752e1d16d43a9</macro><macroponent/><mandatory>false</mandatory><map_to_field>false</map_to_field><mask_use_confirmation>false</mask_use_confirmation><mask_use_encryption>false</mask_use_encryption><name>aoop_assistant</name><no_auto_populate_also_request_for>false</no_auto_populate_also_request_for><not_available_conversation>false</not_available_conversation><order>100</order><post_insert_script/><price_if_checked>0</price_if_checked><pricing_implications>false</pricing_implications><published_ref/><question_text>Criação Assistida</question_text><read_only>false</read_only><read_roles/><read_script/><rec_lookup_price/><rec_price_if_checked>0</rec_price_if_checked><record/><record_producer_table>cmdb_ci_outage</record_producer_table><reference/><reference_qual/><reference_qual_condition/><rich_text/><roles_to_use_also_request_for/><save_script><![CDATA[/** This script is executed before the Record is generated
+* `current`- GlideRecord produced by Record Producer
+* Don't use `current.update()` or `current.insert()` as the record is generated by Record Producer
+* Don't use `current.setValue('sys_class_name', 'xxx')` as this will trigger reparent flow and can cause data loss
+* Avoid `current.setAbortAction()` and generate a separate record
+* Use `producer.var1` to access variables
+*/]]]]><![CDATA[></save_script><scale_max>5</scale_max><scale_min>0</scale_min><show_help>false</show_help><show_help_on_load>false</show_help_on_load><sp_widget display_value="AOOP - Outages - Criação Assistida">ce29352bf710440eae80d20b104dfb1d</sp_widget><summary_macro/><sys_class_name>item_option_new</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:46</sys_created_on><sys_id>7b426a9547c197105f3752e1d16d430c</sys_id><sys_mod_count>1</sys_mod_count><sys_name>Criação Assistida</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>item_option_new_7b426a9547c197105f3752e1d16d430c</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 17:30:43</sys_updated_on><table/><tooltip/><topic_block/><type>14</type><ui_page/><unique>false</unique><use_dynamic_default>false</use_dynamic_default><use_reference_qualifier>simple</use_reference_qualifier><validate_regex/><variable_name/><variable_set/><variable_width/><visibility>1</visibility><visible_bundle>true</visible_bundle><visible_guide>true</visible_guide><visible_standalone>true</visible_standalone><visible_summary>false</visible_summary><write_roles/></item_option_new><sys_translated_text action="delete_multiple" query="documentkey=7b426a9547c197105f3752e1d16d430c"/><fx_price action="delete_multiple" query="id=7b426a9547c197105f3752e1d16d430c"/><fx_price action="INSERT_OR_UPDATE"><amount>0</amount><currency display_value="BRL">BRL</currency><field>price_if_checked</field><id>7b426a9547c197105f3752e1d16d430c</id><parent/><reference_amount>0</reference_amount><reference_currency display_value="USD">USD</reference_currency><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:46</sys_created_on><sys_id>f3426a9547c197105f3752e1d16d4322</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:46</sys_updated_on><table>item_option_new</table><type>calculated</type></fx_price><fx_price action="INSERT_OR_UPDATE"><amount>0</amount><currency display_value="BRL">BRL</currency><field>rec_price_if_checked</field><id>7b426a9547c197105f3752e1d16d430c</id><parent/><reference_amount>0</reference_amount><reference_currency display_value="USD">USD</reference_currency><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:46</sys_created_on><sys_id>f3426a9547c197105f3752e1d16d4321</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:46</sys_updated_on><table>item_option_new</table><type>calculated</type></fx_price></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575afeb30000001</sys_recorded_at>
+    <update_guid>e5de58e1bd4dd710d7c7dbe3cb70139b</update_guid>
+    <application>global</application>
+    <name>item_option_new_7b426a9547c197105f3752e1d16d430c</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-930406109</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>867fd865474dd7105f3752e1d16d43be</sys_id>
+    <target_name>Plano de Outages</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Variable</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>a5de58e1484dd710be0febab655b9d9f:1760520160,f3426a9583c1971011ecb8406f0c963f:1760520160</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="item_option_new"><item_option_new action="INSERT_OR_UPDATE"><active>true</active><attributes>max_length=65000</attributes><cat_item display_value="Outages - Criação Assistida">2b422a9547c197105f3752e1d16d43b3</cat_item><category/><choice_direction>down</choice_direction><choice_field/><choice_table/><conversational_label/><create_roles/><default_html_value/><default_value/><delete_roles/><delivery_plan/><description/><disable_initial_slot_fill>false</disable_initial_slot_fill><display_title>false</display_title><do_not_select_first>false</do_not_select_first><dynamic_default_value/><dynamic_ref_qual/><dynamic_value_dot_walk_path/><dynamic_value_field/><enable_also_request_for>false</enable_also_request_for><example_text/><field/><global>false</global><help_tag>More information</help_tag><help_text/><hidden>true</hidden><hide_on_grid>false</hide_on_grid><include_none>false</include_none><instructions/><layout>normal</layout><list_table/><lookup_dependent_question/><lookup_label/><lookup_price/><lookup_source/><lookup_table/><lookup_unique>false</lookup_unique><lookup_value/><lux_widget/><macro/><macroponent/><mandatory>false</mandatory><map_to_field>false</map_to_field><mask_use_confirmation>false</mask_use_confirmation><mask_use_encryption>false</mask_use_encryption><name>aoop_outage_plan</name><no_auto_populate_also_request_for>false</no_auto_populate_also_request_for><not_available_conversation>false</not_available_conversation><order>9900</order><post_insert_script/><price_if_checked>0</price_if_checked><pricing_implications>false</pricing_implications><published_ref/><question_text>Plano de Outages</question_text><read_only>false</read_only><read_roles/><read_script/><rec_lookup_price/><rec_price_if_checked>0</rec_price_if_checked><record/><record_producer_table>cmdb_ci_outage</record_producer_table><reference/><reference_qual/><reference_qual_condition/><rich_text/><roles_to_use_also_request_for/><save_script><![CDATA[/** This script is executed before the Record is generated
+* `current`- GlideRecord produced by Record Producer
+* Don't use `current.update()` or `current.insert()` as the record is generated by Record Producer
+* Don't use `current.setValue('sys_class_name', 'xxx')` as this will trigger reparent flow and can cause data loss
+* Avoid `current.setAbortAction()` and generate a separate record
+* Use `producer.var1` to access variables
+*/]]]]><![CDATA[></save_script><scale_max>5</scale_max><scale_min>0</scale_min><show_help>false</show_help><show_help_on_load>false</show_help_on_load><sp_widget/><summary_macro/><sys_class_name>item_option_new</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:46</sys_created_on><sys_id>ff426a9547c197105f3752e1d16d432d</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Plano de Outages</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>item_option_new_ff426a9547c197105f3752e1d16d432d</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:46</sys_updated_on><table/><tooltip/><topic_block/><type>2</type><ui_page/><unique>false</unique><use_dynamic_default>false</use_dynamic_default><use_reference_qualifier>simple</use_reference_qualifier><validate_regex/><variable_name/><variable_set/><variable_width/><visibility>1</visibility><visible_bundle>true</visible_bundle><visible_guide>true</visible_guide><visible_standalone>true</visible_standalone><visible_summary>true</visible_summary><write_roles/></item_option_new><sys_translated_text action="delete_multiple" query="documentkey=ff426a9547c197105f3752e1d16d432d"/><fx_price action="delete_multiple" query="id=ff426a9547c197105f3752e1d16d432d"/><fx_price action="INSERT_OR_UPDATE"><amount>0</amount><currency display_value="BRL">BRL</currency><field>price_if_checked</field><id>ff426a9547c197105f3752e1d16d432d</id><parent/><reference_amount>0</reference_amount><reference_currency display_value="USD">USD</reference_currency><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:47</sys_created_on><sys_id>3f426a9547c197105f3752e1d16d433a</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:47</sys_updated_on><table>item_option_new</table><type>calculated</type></fx_price><fx_price action="INSERT_OR_UPDATE"><amount>0</amount><currency display_value="BRL">BRL</currency><field>rec_price_if_checked</field><id>ff426a9547c197105f3752e1d16d432d</id><parent/><reference_amount>0</reference_amount><reference_currency display_value="USD">USD</reference_currency><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:47</sys_created_on><sys_id>3f426a9547c197105f3752e1d16d4339</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:47</sys_updated_on><table>item_option_new</table><type>calculated</type></fx_price></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575afeed0000001</sys_recorded_at>
+    <update_guid>a5de58e1484dd710be0febab655b9d9f</update_guid>
+    <application>global</application>
+    <name>item_option_new_ff426a9547c197105f3752e1d16d432d</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1760520160</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>ce7fd865474dd7105f3752e1d16d43be</sys_id>
+    <target_name>Service Catalog.Outages - Criação Assistida</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Catalog Items Catalog</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>a5de58e1a24dd710a4f39658f12264a2:1706755999,63422a9587c19710edd9be41edce3cc9:1706755999</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_catalog"><sc_cat_item_catalog action="INSERT_OR_UPDATE"><sc_cat_item display_value="Outages - Criação Assistida">2b422a9547c197105f3752e1d16d43b3</sc_cat_item><sc_catalog display_value="Service Catalog">e0d08b13c3330100c8b837659bba8fb4</sc_catalog><sys_class_name>sc_cat_item_catalog</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:45</sys_created_on><sys_id>ef422a9547c197105f3752e1d16d43c0</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Service Catalog.Outages - Criação Assistida</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sc_cat_item_catalog_ef422a9547c197105f3752e1d16d43c0</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:45</sys_updated_on></sc_cat_item_catalog></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575aff3e0000001</sys_recorded_at>
+    <update_guid>a5de58e1a24dd710a4f39658f12264a2</update_guid>
+    <application>global</application>
+    <name>sc_cat_item_catalog_ef422a9547c197105f3752e1d16d43c0</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1706755999</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>0a7fd865474dd7105f3752e1d16d43bf</sys_id>
+    <target_name>Can We Help You?.Outages - Criação Assistida</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Catalog Item Category</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>e5de58e1594dd710706d17b2d2eb58a5:2133589941,6f422a9546c19710118eea3040f571d2:2133589941</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_category"><sc_cat_item_category action="INSERT_OR_UPDATE"><sc_cat_item display_value="Outages - Criação Assistida">2b422a9547c197105f3752e1d16d43b3</sc_cat_item><sc_category display_value="Can We Help You?">e15706fc0a0a0aa7007fc21e1ab70c2f</sc_category><sys_class_name>sc_cat_item_category</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:45</sys_created_on><sys_id>ab422a9547c197105f3752e1d16d43cb</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Can We Help You?.Outages - Criação Assistida</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sc_cat_item_category_ab422a9547c197105f3752e1d16d43cb</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:45</sys_updated_on></sc_cat_item_category></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575aff5c0000001</sys_recorded_at>
+    <update_guid>e5de58e1594dd710706d17b2d2eb58a5</update_guid>
+    <application>global</application>
+    <name>sc_cat_item_category_ab422a9547c197105f3752e1d16d43cb</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>2133589941</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>427fd865474dd7105f3752e1d16d43c0</sys_id>
+    <target_name>Outages - Criação Assistida</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Record Producer</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>adde58e1224dd7100d89dc0daf3caeb5:-818836058,efef80a1b389d710954a4f4c7aa8b5cb:-818836058,e93d80698e49d71079a49f9f07a045d3:839857251,5d3d80692f49d710d8631ace8dd92daa:-1640935676,8edccce5a549d7108521ce5a325a61f3:-1692635623,7c653b194605d710ac0295f6fdf46841:1063888660,20653b199b05d710efd2639503c5d415:764078334,2c65f7198c05d71049abf591d9721fe8:-1716714593,16d8ea1d70059710a9f8386f9e43b35d:97459776,1e54ea5da9c197105eda399f4de3aa47:994959060,6b442a5d92c1971069f98e7abe6b1599:-301298220,e3442a5df0c19710da1c1b90eb815f4f:1512876149,92d2aa1954c197105cc909650f75820c:-967916778,12d26a1969c19710cdd0b183e284d5f8:846257591,c0526a95fbc197101ee5547c234b8562:-1634535336,08526a95edc19710a273b10a83df1b4f:179639033,73426a95f5c19710858d33f53672ac37:1993813402,3b426a954ac19710bb3f708972e4b21e:-486979525,bb422a958cc19710a2cc1fdcce3d4ffb:1327194844,73426a95b7c19710892acd14d3e1cb07:-877419584</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_producer"><sc_cat_item_producer action="INSERT_OR_UPDATE"><access_type>restricted</access_type><active>true</active><allow_edit>false</allow_edit><availability>on_desktop</availability><billable>false</billable><can_cancel>false</can_cancel><category display_value="Can We Help You?">e15706fc0a0a0aa7007fc21e1ab70c2f</category><cc_render_type>system</cc_render_type><checked_out/><cost>0</cost><custom_cart/><delivery_plan display_value="DEFAULT">523da512c611228900811a37c97c2014</delivery_plan><delivery_plan_script/><delivery_time>1970-01-03 00:00:00</delivery_time><description><![CDATA[<p>Assistente de abertura de OUTAGE para Incidentes, destinado aos times operacionais de Gerenciamento de Incidentes e Gerenciamento de Disponibilidade.</p>]]]]><![CDATA[></description><display_price_property>non_zero</display_price_property><entitlement_script/><flow_designer_flow/><fulfillment_automation_level>unspecified</fulfillment_automation_level><group/><hide_sp>false</hide_sp><icon/><ignore_price>true</ignore_price><image/><legacy>false</legacy><location/><make_item_non_conversational>false</make_item_non_conversational><mandatory_attachment>false</mandatory_attachment><meta/><mobile_hide_price>false</mobile_hide_price><mobile_picture/><mobile_picture_type>use_desktop_picture</mobile_picture_type><model/><name>Outages - Criação Assistida</name><no_attachment_v2>false</no_attachment_v2><no_cart>false</no_cart><no_cart_v2>false</no_cart_v2><no_delivery_time_v2>false</no_delivery_time_v2><no_order>false</no_order><no_order_now>false</no_order_now><no_proceed_checkout>false</no_proceed_checkout><no_quantity>false</no_quantity><no_quantity_v2>false</no_quantity_v2><no_save_as_draft>false</no_save_as_draft><no_search>false</no_search><no_wishlist_v2>false</no_wishlist_v2><omit_price>false</omit_price><order>0</order><ordered_item_link/><owner display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</owner><picture/><post_insert_script><![CDATA[try {new AOOP_AssistedOutageService().finishProducer(current);}catch(e){gs.addErrorMessage('Outage principal criado, mas o lote requer revisão: '+String(e.message||e));gs.error('AOOP Assisted Outage: '+e);}]]]]><![CDATA[></post_insert_script><preview>JavaScript: popupOpenStandard("com.glideapp.servicecatalog_cat_item_view.do?v=1&amp;sysparm_id=2b422a9547c197105f3752e1d16d43b3&amp;sysparm_preview=true", "summary");</preview><price>0</price><published_ref/><recurring_frequency/><redirect_url>generated_record</redirect_url><request_method/><roles/><save_options/><save_script><![CDATA[/**
+* This script is executed at every step save in Catalog Builder. 
+* This script is executed before `Script` is executed.
+* `current` Is the GlideRecord produced by Record Producer. 
+* To access the variables, use `producer.var1` where var1 is the name of the variable
+* To access the Record Producer use `cat_item`
+*/]]]]><![CDATA[></save_script><sc_catalogs>e0d08b13c3330100c8b837659bba8fb4</sc_catalogs><sc_ic_item_staging/><sc_ic_version/><sc_template/><script><![CDATA[try {var service=new AOOP_AssistedOutageService();producer.redirect=service.prepareProducer(current,producer.aoop_outage_plan);var payload=JSON.parse(String(producer.aoop_outage_plan));producer.portal_redirect='?id=aoop_outage_result&sysparm_batch='+String(payload.token);}catch(e){gs.addErrorMessage(String(e.message||e));current.setAbortAction(true);}]]]]><![CDATA[></script><secondary_owners/><short_description>Criação assistida de Outages para os times de Gerenciamento de Incidentes e Disponibilidade.</short_description><show_variable_help_on_load>false</show_variable_help_on_load><start_closed>false</start_closed><state/><sys_class_name>sc_cat_item_producer</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:45</sys_created_on><sys_id>2b422a9547c197105f3752e1d16d43b3</sys_id><sys_mod_count>18</sys_mod_count><sys_name>Outages - Criação Assistida</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sc_cat_item_producer_2b422a9547c197105f3752e1d16d43b3</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 19:26:43</sys_updated_on><table_name>cmdb_ci_outage</table_name><taxonomy_topic/><template/><template_manager_roles/><type>item</type><use_sc_layout>true</use_sc_layout><vendor/><version>18</version><view/><visible_bundle>true</visible_bundle><visible_guide>true</visible_guide><visible_standalone>true</visible_standalone><workflow/></sc_cat_item_producer><sys_translated_text action="delete_multiple" query="documentkey=2b422a9547c197105f3752e1d16d43b3"/><fx_price action="delete_multiple" query="id=2b422a9547c197105f3752e1d16d43b3"/><fx_price action="INSERT_OR_UPDATE"><amount>0</amount><currency display_value="BRL">BRL</currency><field>price</field><id>2b422a9547c197105f3752e1d16d43b3</id><parent/><reference_amount>0</reference_amount><reference_currency display_value="USD">USD</reference_currency><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:45</sys_created_on><sys_id>ab422a9547c197105f3752e1d16d43bb</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:45</sys_updated_on><table>sc_cat_item_producer</table><type>calculated</type></fx_price></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table>cmdb_ci_outage</table>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575aff840000001</sys_recorded_at>
+    <update_guid>adde58e1224dd7100d89dc0daf3caeb5</update_guid>
+    <application>global</application>
+    <name>sc_cat_item_producer_2b422a9547c197105f3752e1d16d43b3</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-818836058</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>8a7fd865474dd7105f3752e1d16d43c0</sys_id>
+    <target_name>Outages - Criação Assistida.AOOP - Assisted Outage - ITIL and Service Viewer</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Catalog Item Available for</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>edde58e16b4dd710090b1b08d10d50b8:-1611929733,e2d8ea1d0d05971073175132613910da:-1611929733</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sc_cat_item_user_criteria_mtom"><sc_cat_item_user_criteria_mtom action="INSERT_OR_UPDATE"><sc_cat_item display_value="Outages - Criação Assistida">2b422a9547c197105f3752e1d16d43b3</sc_cat_item><sys_class_name>sc_cat_item_user_criteria_mtom</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:56:21</sys_created_on><sys_id>ead8ea1d470597105f3752e1d16d43d3</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Outages - Criação Assistida.AOOP - Assisted Outage - ITIL and Service Viewer</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sc_cat_item_user_criteria_mtom_ead8ea1d470597105f3752e1d16d43d3</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:56:21</sys_updated_on><user_criteria display_value="AOOP - Assisted Outage - ITIL and Service Viewer">92d8ea1d470597105f3752e1d16d43c8</user_criteria></sc_cat_item_user_criteria_mtom></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575affa70000001</sys_recorded_at>
+    <update_guid>edde58e16b4dd710090b1b08d10d50b8</update_guid>
+    <application>global</application>
+    <name>sc_cat_item_user_criteria_mtom_ead8ea1d470597105f3752e1d16d43d3</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-1611929733</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>c27fd865474dd7105f3752e1d16d43c1</sys_id>
+    <target_name>100</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Column</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>21de58e1ed4dd71067b529d71df08abc:354507880,1465f7196905d710f5b59ddfbc31ea79:354507880</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column"><sp_column action="INSERT_OR_UPDATE"><aria_label/><class_name/><order>100</order><semantic_tag/><size>12</size><size_lg/><size_sm/><size_xs/><sp_row display_value="100">8478a331b5e145979112479ab7a012f4</sp_row><sys_class_name>sp_column</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 17:30:42</sys_created_on><sys_id>ccff55a27b2941feaf63a867e0057869</sys_id><sys_mod_count>0</sys_mod_count><sys_name>100</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sp_column_ccff55a27b2941feaf63a867e0057869</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 17:30:42</sys_updated_on></sp_column></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575affbe0000001</sys_recorded_at>
+    <update_guid>21de58e1ed4dd71067b529d71df08abc</update_guid>
+    <application>global</application>
+    <name>sp_column_ccff55a27b2941feaf63a867e0057869</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>354507880</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>0e7fd865474dd7105f3752e1d16d43c1</sys_id>
+    <target_name>Outages - Resultado da Criação Assistida - Container 100</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Container</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>21de58e1344dd710decb521925363ebf:-2053858805,5865f7195805d710e2004be3a42beb59:-2053858805</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><aria_label/><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>Outages - Resultado da Criação Assistida - Container 100</name><order>100</order><semantic_tag/><sp_page display_value="aoop_outage_result">4ca2f14bbd814ee79ef7023d268cb02b</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 17:30:42</sys_created_on><sys_id>d1b6b142802d4dde9c45394108090a1e</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Outages - Resultado da Criação Assistida - Container 100</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sp_container_d1b6b142802d4dde9c45394108090a1e</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 17:30:42</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575affd60000001</sys_recorded_at>
+    <update_guid>21de58e1344dd710decb521925363ebf</update_guid>
+    <application>global</application>
+    <name>sp_container_d1b6b142802d4dde9c45394108090a1e</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-2053858805</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>467fd865474dd7105f3752e1d16d43c2</sys_id>
+    <target_name>Outages criados</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Instance</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>e5de58e1394dd7104ada06c5d01160c2:-721575275,dc65f7196e05d71066339c298903ac91:-721575275</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance"><sp_instance action="INSERT_OR_UPDATE"><active>true</active><advanced_placeholder_dimensions>false</advanced_placeholder_dimensions><async_load>false</async_load><async_load_device_type>desktop,tablet,mobile</async_load_device_type><async_load_trigger>viewport</async_load_trigger><class_name/><color>default</color><css/><glyph/><id/><order>100</order><placeholder_dimensions>{&#13;	"mobile": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	},&#13;	"desktop": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	},&#13;	"tablet": {&#13;		"height": "250px",&#13;		"width": "100%"&#13;	}&#13;}</placeholder_dimensions><placeholder_dimensions_script><![CDATA[function evaluateConfig(options) { return {	"mobile": {		"height": "250px",		"width": "100%"	},	"desktop": {		"height": "250px",		"width": "100%"	},	"tablet": {		"height": "250px",		"width": "100%"	}}; }]]]]><![CDATA[></placeholder_dimensions_script><placeholder_template>&lt;!-- 
+	AngularJS template with configurable options.
+	Use the `options` object to control dynamic behavior.
+	Example: Display an element when max row count is 10:
+	&lt;div ng-if="options.maxRowCount === 10"&gt;&lt;/div&gt;
+	The `skeleton-container` class is used for loading placeholders.
+--&gt;
+	&lt;div class="skeleton-container"&gt;
+	&lt;!-- Header Skeleton --&gt;
+	&lt;div class="skeleton-box skeleton-header"&gt;&lt;/div&gt;
+	&lt;!-- Body Skeleton --&gt;
+	&lt;div class="skeleton-box skeleton-line"&gt;&lt;/div&gt;
+	&lt;div class="skeleton-box skeleton-line small"&gt;&lt;/div&gt;
+	&lt;div class="skeleton-box skeleton-line medium"&gt;&lt;/div&gt;
+&lt;/div&gt;</placeholder_template><preserve_placeholder_size>false</preserve_placeholder_size><roles/><short_description/><size>md</size><sp_column display_value="100">ccff55a27b2941feaf63a867e0057869</sp_column><sp_widget display_value="AOOP - Outages - Criação Assistida">ce29352bf710440eae80d20b104dfb1d</sp_widget><sys_class_name>sp_instance</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 17:30:42</sys_created_on><sys_id>4fd7ae0b4b044b4a9f76c8f9e927a3c2</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Outages criados</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sp_instance_4fd7ae0b4b044b4a9f76c8f9e927a3c2</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 17:30:42</sys_updated_on><title>Outages criados</title><url/><widget_parameters/></sp_instance><sys_translated_text action="delete_multiple" query="documentkey=4fd7ae0b4b044b4a9f76c8f9e927a3c2"/></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575afff80000001</sys_recorded_at>
+    <update_guid>e5de58e1394dd7104ada06c5d01160c2</update_guid>
+    <application>global</application>
+    <name>sp_instance_4fd7ae0b4b044b4a9f76c8f9e927a3c2</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-721575275</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>8e7fd865474dd7105f3752e1d16d43c2</sys_id>
+    <target_name>aoop_outage_result</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Page</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>b5de58e1eb4dd71068b8677a7a6e3ac5:623950450,dc65f719fd05d71039afe9a131d7934e:623950450</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page"><sp_page action="INSERT_OR_UPDATE"><category>custom</category><css/><draft>false</draft><dynamic_title_structure/><human_readable_url_structure/><id>aoop_outage_result</id><internal>false</internal><omit_watcher>false</omit_watcher><public>false</public><roles>itil</roles><seo_script/><short_description/><sys_class_name>sp_page</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 17:30:42</sys_created_on><sys_id>4ca2f14bbd814ee79ef7023d268cb02b</sys_id><sys_mod_count>0</sys_mod_count><sys_name>aoop_outage_result</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sp_page_4ca2f14bbd814ee79ef7023d268cb02b</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 17:30:42</sys_updated_on><title>Outages - Resultado da Criação Assistida</title><use_seo_script>false</use_seo_script></sp_page><sys_translated_text action="delete_multiple" query="documentkey=4ca2f14bbd814ee79ef7023d268cb02b"/></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b000e0000001</sys_recorded_at>
+    <update_guid>b5de58e1eb4dd71068b8677a7a6e3ac5</update_guid>
+    <application>global</application>
+    <name>sp_page_4ca2f14bbd814ee79ef7023d268cb02b</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>623950450</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>c67fd865474dd7105f3752e1d16d43c3</sys_id>
+    <target_name>100</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Row</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>b1de58e1c04dd7102c90ed1b3d4ec8c8:892834281,d065f719fd05d710e785e97526b88e63:892834281</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_row"><sp_row action="INSERT_OR_UPDATE"><aria_label/><class_name/><order>100</order><semantic_tag/><sp_column/><sp_container display_value="Outages - Resultado da Criação Assistida - Container 100">d1b6b142802d4dde9c45394108090a1e</sp_container><sys_class_name>sp_row</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 17:30:42</sys_created_on><sys_id>8478a331b5e145979112479ab7a012f4</sys_id><sys_mod_count>0</sys_mod_count><sys_name>100</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sp_row_8478a331b5e145979112479ab7a012f4</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 17:30:42</sys_updated_on></sp_row></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b00210000001</sys_recorded_at>
+    <update_guid>b1de58e1c04dd7102c90ed1b3d4ec8c8</update_guid>
+    <application>global</application>
+    <name>sp_row_8478a331b5e145979112479ab7a012f4</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>892834281</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>027fd865474dd7105f3752e1d16d43c4</sys_id>
+    <target_name>AOOP - Outages - Criação Assistida</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Widget</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>b1de58e14b4dd7104c00c428103d1dcb:1409195547,adde58e18c4dd710b6511f09599a998d:1409195547,afef80a18489d710389e1cdd04d7058e:354314812,9c9e886d0849d710ffb892b033859db8:2119206548,c4fd48e90249d710940d22d19bc5769c:88255691,ff9d08a9f549d710a13ba0ddd39e6fe3:1342957786,593d8069bd49d710e51cc93165ecb39c:1869493729,0adccce5dc49d7109124d15e6a631ad6:1129504829,cb4c80a56349d710d774e4b85046f6c8:-1520773613,cc65b719be05d710ba8442b5084ff8f7:12744975</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget"><sp_widget action="INSERT_OR_UPDATE"><category>custom</category><client_script><![CDATA[api.controller=function($scope,$timeout) {
+    var c=this;
+    c.kindLabels={instance:'Service Instance',service:'Business Service',offering:'Business Service Offering'};
+    c.impactTypes=[{id:'outage',label:'Outage — Total'},{id:'partial',label:'Partial — 50%'},{id:'degradation',label:'Degradation'}];
+    c.labels={degradation:'Degradação',partial:'Parcial 50%',outage:'Total'};
+    c.model=c.data.initial||{groups:[],allowed:{}};c.manual=[];c.selected={};c.drafts={};c.cards=[];c.blocked={};c.query='';c.task='';c.results=[];c.busy=false;c.error=c.data.error||'';c.token='';c.reviewData=null;c.acknowledged=false;
+    function form(){var f=$scope.page&&$scope.page.g_form;return typeof f=='function'?f.call($scope.page):f;}
+    function clearPlan(){var f=form();if(f)f.setValue('aoop_outage_plan','');}
+    c.invalidate=function(){c.token='';c.reviewData=null;c.acknowledged=false;clearPlan();};
+    function request(action,payload){return c.server.get({action:action,payload:payload}).then(function(r){if(!r.data.ok)throw new Error(r.data.error||'Operação não concluída.');return r.data.response;});}
+    function fail(e){c.error=e.message||String(e);}
+    function pad(n){return n<10?'0'+n:String(n);}
+    function dateValue(d){if(!(d instanceof Date)||isNaN(d.getTime()))return '';return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+    function dateFromText(s){if(!s)return null;var parts=s.match(/\d+/g);if(!parts||parts.length<5)return null;return new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]),Number(parts[3]),Number(parts[4]),Number(parts[5]||0));}
+    function seconds(text){var match=String(text||'').match(/^(\d{2,5}):([0-5]\d):([0-5]\d)$/);return match?Number(match[1])*3600+Number(match[2])*60+Number(match[3]||0):null;}
+    function durationText(n){if(n===null||n===undefined)return '';var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return pad(h)+':'+pad(m)+':'+pad(s);}
+    c.duration=function(n){return n===null||n===undefined?'Em andamento':durationText(n);};
+    c.percent=function(n){return Math.round((n||0)*10)/10;};
+    function newDraft(item){return {ci:item.id,item:item,beginDate:dateFromText(c.model.begin),endDate:null,ongoing:false,totalSeconds:null,loadingWindow:false,windowError:'',segments:[{kind:'outage',time:'',inputMode:'full'}],revision:0};}
+    function rebuild(){
+        c.blocked={};(c.model.groups||[]).forEach(function(g){if(c.selected[g.item.id])g.children.forEach(function(child){c.blocked[child.id]=g.item.name;});});
+        Object.keys(c.blocked).forEach(function(id){delete c.selected[id];});
+        Object.keys(c.selected).forEach(function(id){if(!c.selected[id]||!c.model.allowed[id])delete c.selected[id];});
+        c.cards=Object.keys(c.selected).map(function(id){if(!c.drafts[id])c.drafts[id]=newDraft(c.model.allowed[id]);return c.drafts[id];});
+        c.cards.forEach(c.stats);
+    }
+    c.choose=function(){c.error='';c.invalidate();rebuild();};
+    c.removeObject=function(p){delete c.selected[p.ci];c.choose();};
+    function applyModel(m){c.model=m;var refresh=[];Object.keys(c.drafts).forEach(function(id){var p=c.drafts[id];if(!dateValue(p.beginDate)&&m.begin){p.beginDate=dateFromText(m.begin);if(p.endDate)refresh.push(p);}});c.invalidate();rebuild();refresh.forEach(c.windowChanged);}
+    c.loadIncident=function(){if(c.busy)return;c.busy=true;c.error='';c.invalidate();request('model',{incident:String(c.task||'').trim(),manual:c.manual}).then(applyModel).catch(fail).finally(function(){c.busy=false;});};
+    c.detachIncident=function(){c.task='';c.loadIncident();};
+    c.taskChanged=function(){c.invalidate();};
+    c.search=function(){if(c.busy)return;c.busy=true;c.error='';request('search',{query:c.query}).then(function(r){c.results=r.items;c.moreResults=r.more;}).catch(fail).finally(function(){c.busy=false;});};
+    c.addObject=function(item){if(c.busy)return;c.busy=true;c.error='';c.invalidate();var next=c.manual.slice();if(next.indexOf(item.id)<0)next.push(item.id);request('model',{incident:c.model.incident?c.model.incident.id:'',manual:next}).then(function(m){c.manual=next;c.results=[];applyModel(m);}).catch(fail).finally(function(){c.busy=false;});};
+    c.windowChanged=function(p){
+        c.invalidate();c.error='';p.valid=false;p.revision++;var revision=p.revision;p.totalSeconds=null;p.windowError='';
+        if(p.timer)$timeout.cancel(p.timer);
+        if(p.ongoing){p.endDate=null;p.loadingWindow=false;if(p.segments.length!=1||p.segments[0].kind=='partial')p.segments=[{kind:'outage',time:''}];c.stats(p);return;}
+        var begin=dateValue(p.beginDate),end=dateValue(p.endDate);if(!begin||!end){p.loadingWindow=false;c.stats(p);return;}
+        p.loadingWindow=true;
+        p.timer=$timeout(function(){request('windowInfo',{begin:begin,end:end}).then(function(r){if(p.revision!=revision)return;p.totalSeconds=r.seconds;p.loadingWindow=false;p.segments.forEach(function(s){if(s.inputMode=='percent')setPercentTime(p,s);else if(p.segments.length===1&&(!s.inputMode||s.inputMode=='full'))s.time=durationText(r.seconds);});c.stats(p);}).catch(function(e){if(p.revision!=revision)return;p.loadingWindow=false;p.windowError=e.message;c.stats(p);});},250);
+    };
+    c.stats=function(p){
+        var total=p.totalSeconds,sum=0,saved=0,outage=0,degradation=0,invalid=false;p.pieces=[];p.savedPieces=[];
+        p.segments.forEach(function(s){var n=seconds(s.time);s.seconds=n;s.percent=total&&n?n/total*100:0;s.savedSeconds=p.ongoing?null:n===null?null:s.kind=='partial'?Math.floor(n/2):n;if(s.inputMode!='percent')s.percentInput=total&&n!==null?Math.round(n/total*100000)/1000:null;s.invalid=!p.ongoing&&(s.percentInvalid||n===null||n<=0||(s.kind=='partial'&&n<2));if(s.invalid)invalid=true;
+            if(n!==null&&!p.ongoing){sum+=n;saved+=s.savedSeconds;if(s.kind=='degradation')degradation+=n;if(s.kind=='outage'||s.kind=='partial')outage+=s.savedSeconds;}
+            if(total&&n>0){p.pieces.push({kind:s.kind,percent:n/total*100,title:c.labels[s.kind]+' '+durationText(n)});p.savedPieces.push({kind:s.kind,percent:s.savedSeconds/total*100,title:c.labels[s.kind]+' '+durationText(s.savedSeconds)});if(s.kind=='partial')p.savedPieces.push({kind:'released',percent:(n-s.savedSeconds)/total*100,title:'Tempo não descontado: '+durationText(n-s.savedSeconds)});}
+        });
+        p.sumSeconds=sum;p.savedSeconds=saved;p.outageSeconds=outage;p.degradationSeconds=degradation;p.percent=total?sum/total*100:0;p.remaining=total?Math.max(0,total-sum):null;p.over=!!total&&sum>total;
+        if(total&&sum<total){p.pieces.push({kind:'unassigned',percent:(total-sum)/total*100,title:'Não distribuído: '+durationText(total-sum)});p.savedPieces.push({kind:'unassigned',percent:(total-sum)/total*100,title:'Não distribuído'});}
+        p.valid=!!dateValue(p.beginDate)&&!p.loadingWindow&&!p.windowError&&(p.ongoing?p.segments.length===1&&p.segments[0].kind!='partial':!!total&&!invalid&&sum==total);
+    };
+    function setPercentTime(p,s){var value=s.percentInput;s.percentInvalid=typeof value!='number'||!isFinite(value)||value<=0||value>100;s.time=!p.totalSeconds||s.percentInvalid?'':durationText(Math.round(p.totalSeconds*value/100));}
+    c.timeChanged=function(p,s){s.inputMode='duration';s.percentInvalid=false;c.segmentChanged(p);};
+    c.percentChanged=function(p,s){s.inputMode='percent';setPercentTime(p,s);c.segmentChanged(p);};
+    c.normalizeTime=function(s){var n=seconds(s.time);if(n!==null)s.time=durationText(n);};
+    c.segmentChanged=function(p){c.invalidate();c.stats(p);};
+    c.addSegment=function(p){if(p.segments.length>=20)return;p.segments.push({kind:'outage',time:durationText(p.remaining||0),inputMode:'duration'});c.segmentChanged(p);};
+    c.removeSegment=function(p,index){if(p.segments.length<2)return;p.segments.splice(index,1);c.segmentChanged(p);};
+    c.moveSegment=function(p,index,step){var next=index+step;if(next<0||next>=p.segments.length)return;var s=p.segments.splice(index,1)[0];p.segments.splice(next,0,s);c.segmentChanged(p);};
+    c.mixedPreset=function(p){if(!p.totalSeconds||p.totalSeconds<4)return;var first=Math.floor(p.totalSeconds/4),middle=Math.floor(p.totalSeconds/2);p.segments=[{kind:'degradation',time:durationText(first)},{kind:'partial',time:durationText(middle)},{kind:'outage',time:durationText(p.totalSeconds-first-middle)}];c.segmentChanged(p);};
+    c.halfPreset=function(p,first,second){if(!p.totalSeconds||p.totalSeconds<4)return;var n=Math.floor(p.totalSeconds/2);p.segments=[{kind:first,time:durationText(n),inputMode:'duration'},{kind:second,time:durationText(p.totalSeconds-n),inputMode:'duration'}];c.segmentChanged(p);};
+    c.count=function(){return c.cards.reduce(function(n,p){return n+p.segments.length;},0);};
+    c.canReview=function(){return !c.busy&&c.cards.length>0&&c.count()<=100&&c.cards.every(function(p){return p.valid&&!p.loadingWindow&&!p.windowError;});};
+    function payload(){return {version:2,incident:c.model.incident?c.model.incident.id:'',manual:c.manual.slice(),plans:c.cards.map(function(p){return {ci:p.ci,begin:dateValue(p.beginDate),end:p.ongoing?'':dateValue(p.endDate),ongoing:p.ongoing,segments:p.segments.map(function(s){return {kind:s.kind,seconds:p.ongoing?null:seconds(s.time)};})};}),token:c.token,acknowledged:c.acknowledged};}
+    c.saveReviewed=function(){if(!c.token)return;var f=form();if(!f){c.error='O formulário do catálogo ainda não está disponível. Recarregue o item.';return;}f.setValue('aoop_outage_plan',JSON.stringify(payload()));};
+    c.review=function(){if(!c.canReview())return;c.error='';c.invalidate();if(String(c.task||'').trim()&&(!c.model.incident||String(c.task).trim().toUpperCase()!=c.model.incident.number)){c.error='Carregue o incidente informado ou remova a referência antes de revisar.';return;}c.busy=true;request('review',payload()).then(function(r){c.token=r.token;c.reviewData=r;c.saveReviewed();}).catch(fail).finally(function(){c.busy=false;});};
+    if(c.data.mode!='result'){$timeout(clearPlan);rebuild();}
+};
+]]]]><![CDATA[></client_script><controller_as>c</controller_as><css>.aoop-portal-assistant {
+  .ao-help {border:1px solid #d6e0e5;border-radius:7px;background:#fff;margin:0 0 16px;}
+  .ao-help h2 {margin:0;font-size:15px;}
+  .ao-help-toggle {display:flex;gap:9px;align-items:center;width:100%;border:0;background:transparent;padding:13px 15px;text-align:left;color:#18384a;font:inherit;font-weight:600;}
+  .ao-help-toggle:hover {background:#f1f7fa;}
+  .ao-help-toggle:focus-visible {outline:2px solid #1683a7;outline-offset:2px;}
+  .ao-help-arrow {width:14px;flex-shrink:0;}
+  .ao-help-content {padding:0 18px 12px;}
+  .ao-help-content li {margin:7px 0;}
+
+  color:#18384a;
+  h2 {font-size:21px;margin:10px 0 18px;} h3 {font-size:18px;margin:0;} h4 {font-size:15px;margin:20px 0 9px;}
+  .ao-card {border:1px solid #d6e0e5;border-radius:10px;padding:20px;margin:18px 0;background:#fff;}
+  .ao-note {padding:13px 16px;background:#edf7fb;border-left:4px solid #1683a7;margin:14px 0;}
+  .ao-buttons {padding-top:24px;} .ao-buttons .btn {margin-bottom:5px;}
+  .ao-choice {display:flex;gap:10px;align-items:center;padding:7px 0;font-weight:400;}
+  .ao-choice input {flex-shrink:0;margin:0;} .ao-choice small {color:#607985;font-weight:400;font-size:12px;}
+  .ao-ci-text {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .ao-resource-row {display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .ao-resource-row .ao-choice {flex:1;min-width:0;margin:0;}
+  .ao-configure {font-size:12px;flex-shrink:0;padding:5px 0;}
+  .ao-group {border:1px solid #e0e7ec;border-radius:6px;margin:12px 0;padding:7px 13px;}
+  .ao-child {padding-left:22px;border-left:2px solid #dce6eb;margin-left:6px;}
+  .ao-selection {color:#087765;font-weight:600;margin-top:15px;}
+  .ao-search-result {display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #e5ebef;}
+  .ao-search-result small {display:block;color:#607985;}
+  .ao-card-heading,.ao-allocation-heading {display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;}
+  .ao-tag {color:#526c7a;font-size:12px;background:#edf3f6;border-radius:4px;padding:3px 7px;}
+  .ao-object-title {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .ao-card-heading {margin-bottom:18px;}
+  .ao-window {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .ao-window label {display:block;}
+  .ao-space {margin-top:12px;} .ao-allocation-heading {margin:18px 0 8px;}
+  .ao-presets {display:flex;gap:6px;flex-wrap:wrap;}
+  .ao-presets .btn {white-space:normal;text-align:left;}
+  .ao-segment {display:grid;grid-template-columns:24px minmax(145px,1.4fr) minmax(148px,1fr) 94px 120px;align-items:start;gap:10px;padding:14px 10px;background:#f5f8fa;margin:9px 0;border-radius:7px;}
+  .ao-segment label {display:block;white-space:nowrap;font-size:13px;margin:0 0 6px;line-height:20px;}
+  .ao-segment .form-control {width:100%;min-width:0;box-sizing:border-box;height:34px;}
+  .ao-segment-number {background:#dfebf1;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;margin-top:31px;}
+  .ao-type,.ao-duration,.ao-share {min-width:0;}
+  .ao-duration .form-control {font-variant-numeric:tabular-nums;}
+  .ao-order {display:flex;gap:3px;align-items:center;margin-top:26px;white-space:nowrap;}
+  .ao-order .btn {padding:5px 6px;line-height:22px;font-size:12px;}
+  .ao-partial-preview {grid-column:2/-1;margin:0;font-size:12px;color:#795600;}
+  .ao-segment .text-danger {display:block;font-size:12px;margin-top:5px;}
+  .ao-scale {display:flex;justify-content:space-between;margin:20px 0 5px;font-size:12px;}
+  .ao-bar {display:flex;height:38px;border-radius:6px;overflow:hidden;background:#edf0f2;}
+  .ao-piece {min-width:0;display:flex;justify-content:center;align-items:center;position:relative;}
+  .ao-piece span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 8px;font-size:12px;font-weight:600;}
+  .ao-impact-degradation {background:#77b7dd;color:#123953;} .ao-impact-partial {background:#f4c56b;color:#4b3100;} .ao-impact-outage {background:#ce5a62;color:#fff;}
+  .ao-impact-unassigned {background:#e4e9ed;color:#506575;} .ao-impact-released {background:repeating-linear-gradient(45deg,#fff,#fff 5px,#e4edf1 5px,#e4edf1 10px);color:#44616f;}
+  .ao-totals {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;}
+  .ao-totals&gt;div {flex:1;min-width:150px;padding:13px;background:#f4f8fa;border-radius:5px;}
+  .ao-totals span {font-size:12px;display:block;color:#526e7e;} .ao-totals strong {font-size:21px;display:block;margin-top:4px;}
+  .table&gt;tbody&gt;tr&gt;td {vertical-align:middle;} caption {font-weight:600;color:#476676;}
+  @media(max-width:700px) {
+    .ao-segment {grid-template-columns:24px minmax(140px,1fr) minmax(140px,1fr);}
+    .ao-share {grid-column:2;} .ao-order {grid-column:3;align-self:end;margin-top:0;min-height:34px;}
+    .ao-partial-preview {grid-column:2/-1;}
+    .ao-resource-row {flex-wrap:wrap;gap:0;} .ao-configure {margin-left:24px;}
+  }
+  @media(max-width:480px) {
+    .ao-card{padding:14px;}.ao-buttons{padding-top:10px;}.ao-window{grid-template-columns:1fr;}
+    .ao-segment {grid-template-columns:24px minmax(0,1fr);gap:10px;}
+    .ao-type,.ao-duration,.ao-share,.ao-order {grid-column:2;}
+    .ao-segment-number {grid-column:1;grid-row:1;margin-top:31px;}
+    .ao-order {margin-top:0;} .ao-partial-preview {grid-column:2;}
+    .ao-piece span{font-size:10px;padding:0 3px;}
+  }
+}
+</css><data_table>sp_instance</data_table><demo_data/><description/><docs/><field_list/><has_preview>false</has_preview><id>aoop-assisted-outages</id><internal>false</internal><link><![CDATA[function link(scope, element, attrs, controller) {  }]]]]><![CDATA[></link><name>AOOP - Outages - Criação Assistida</name><option_schema>[]</option_schema><public>false</public><roles>itil</roles><script><![CDATA[(function() {
+    data.producerId='2b422a9547c197105f3752e1d16d43b3';
+    data.mode='form';
+    try {
+        var engine=new global.AOOP_AssistedOutageService();
+        var batch=String($sp.getParameter('sysparm_batch')||'');
+        if(!input&&batch){data.mode='result';data.result=engine.getResult({token:batch});data.ok=true;return;}
+        if(input){
+            var action=String(input.action||'');
+            if(['model','search','review','windowInfo'].indexOf(action)<0)throw new Error('Operação inválida.');
+            data.response=engine[action](input.payload||{});data.ok=true;return;
+        }
+        data.initial=engine.model({});data.ok=true;
+    }catch(e){data.ok=false;data.error=String(e.message||e);}
+})();
+]]]]><![CDATA[></script><servicenow>false</servicenow><sys_class_name>sp_widget</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 17:30:42</sys_created_on><sys_id>ce29352bf710440eae80d20b104dfb1d</sys_id><sys_mod_count>8</sys_mod_count><sys_name>AOOP - Outages - Criação Assistida</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sp_widget_ce29352bf710440eae80d20b104dfb1d</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 20:31:50</sys_updated_on><template><![CDATA[<div class="aoop-portal-assistant">
+  <div class="alert alert-danger" role="alert" ng-if="c.error || c.data.error" ng-bind="c.error || c.data.error"></div>
+  <div ng-if="c.data.mode == 'result' && c.data.ok">
+    <h2>Outages criados</h2>
+    <p class="alert alert-success">{{c.data.result.created.length}} registro(s) criado(s).</p>
+    <div class="alert alert-warning" ng-if="c.data.result.errors.length"><p ng-repeat="error in c.data.result.errors track by $index" ng-bind="error"></p></div>
+    <div class="table-responsive"><table class="table"><caption>Resultado da criação assistida</caption><thead><tr><th>Outage</th><th>Item</th><th>Tipo</th><th>Início</th><th>Fim gravado</th><th>Duração gravada</th></tr></thead><tbody><tr ng-repeat="o in c.data.result.created track by o.id"><td><a ng-href="/cmdb_ci_outage.do?sys_id={{o.id}}" target="_blank" rel="noopener">{{o.number}}</a></td><td ng-bind="o.ci"></td><td>{{o.type}}{{o.partial == '1' ? ' — Parcial 50%' : ''}}</td><td ng-bind="o.displayBegin"></td><td>{{o.displayEnd || 'Em andamento'}}</td><td>{{c.duration(o.savedSeconds)}}</td></tr></tbody></table></div>
+    <a class="btn btn-primary" ng-href="?id=sc_cat_item&amp;sys_id={{c.data.producerId}}">Nova criação assistida</a>
+  </div>
+  <div ng-if="c.data.mode == 'form' && c.data.ok">
+    <section class="ao-help">
+      <h2><button type="button" class="ao-help-toggle" ng-click="c.helpExpanded = !c.helpExpanded" aria-controls="aoop-help-content" ng-attr-aria-expanded="{{!!c.helpExpanded}}"><span class="ao-help-arrow" aria-hidden="true">{{c.helpExpanded ? '▾' : '▸'}}</span>Como funciona e tipos de impacto</button></h2>
+      <div id="aoop-help-content" class="ao-help-content" ng-if="c.helpExpanded"><p>Este Item de Catálogo permite resgatar serviços impactados diretamente de Incidentes, incluindo os serviços identificados pelo recurso nativo <strong>Refresh Impacted Services</strong>, e auxilia o operador na criação de múltiplos registros de Outage para um período de impacto.</p><p>Para cada objeto — <strong>Service Instance, Business Service ou Business Service Offering</strong> — é possível distribuir a janela de impacto entre diferentes Outages, informando a duração ou o percentual de cada trecho.</p><p><strong>Tipos de impacto</strong></p><ul><li><strong>Outage:</strong> indisponibilidade total; considera 100% da duração informada.</li><li><strong>Partial:</strong> indisponibilidade parcial; informe a janela real completa. Na gravação, o tempo é reduzido em 50% pela regra de Partial Availability.</li><li><strong>Degradation:</strong> degradação do serviço; registrada separadamente, sem reduzir o indicador nativo de disponibilidade. Os indicadores customizados dependem da solução de Degradação habilitada.</li></ul></div>
+    </section>
+    <div class="ao-note">Selecione os objetos impactados. Cada objeto terá sua própria janela e divisão de impacto. Revise antes de enviar.</div>
+    <section class="ao-card" id="aoop-targets"><h2>1. Objetos impactados</h2>
+      <div class="row"><div class="col-sm-8"><label for="aoop-task">Task Number — incidente opcional</label><input id="aoop-task" class="form-control" ng-model="c.task" ng-change="c.taskChanged()" ng-disabled="c.busy" placeholder="INC..." maxlength="40"></div><div class="col-sm-4 ao-buttons"><button type="button" class="btn btn-default" ng-click="c.loadIncident()" ng-disabled="c.busy">Carregar incidente</button><button type="button" class="btn btn-link" ng-click="c.detachIncident()" ng-disabled="c.busy">Sem incidente</button></div></div>
+      <p class="help-block" ng-if="c.model.incident">{{c.model.incident.number}} — {{c.model.incident.title}}</p><p class="help-block">O incidente pode ser apenas uma referência. Você pode adicionar outros CIs mesmo quando não há serviços ou ofertas declarados nele.</p>
+      <div class="row"><div class="col-sm-9"><label for="aoop-query">Adicionar Configuration Item</label><input id="aoop-query" class="form-control" ng-model="c.query" ng-disabled="c.busy" placeholder="Nome de SI, Business Service ou Business Service Offering" maxlength="100"></div><div class="col-sm-3 ao-buttons"><button type="button" class="btn btn-default" ng-click="c.search()" ng-disabled="c.busy">Buscar itens</button></div></div>
+      <div class="ao-search-result" ng-repeat="item in c.results track by item.id"><span>{{item.name}} <small>{{c.kindLabels[item.kind]}}</small></span><button type="button" class="btn btn-link" ng-click="c.addObject(item)" ng-disabled="c.busy" aria-label="Adicionar {{item.name}}">Adicionar</button></div><p class="help-block" ng-if="c.moreResults">Há mais resultados. Refine a busca.</p>
+      <p class="help-block">Selecione o agrupador ou ofertas específicas. Ao selecionar uma SI ou um BS, suas ofertas ficam abrangidas e não podem ser selecionadas separadamente.</p>
+      <div class="ao-group" ng-repeat="g in c.model.groups track by g.item.id"><div class="ao-resource-row"><label class="ao-choice"><input type="checkbox" ng-model="c.selected[g.item.id]" ng-change="c.choose()" ng-disabled="c.busy || c.blocked[g.item.id]" aria-label="Selecionar {{g.item.name}}"><span class="ao-ci-text"><span>{{g.item.name}}</span> <small>{{c.kindLabels[g.item.kind]}}</small></span></label><a class="ao-configure" ng-if="c.selected[g.item.id]" ng-href="#aoop-plan-{{g.item.id}}">Configurar janela deste objeto</a></div>
+        <div class="ao-child" ng-repeat="child in g.children track by child.id"><div class="ao-resource-row"><label class="ao-choice"><input type="checkbox" ng-model="c.selected[child.id]" ng-change="c.choose()" ng-disabled="c.busy || c.blocked[child.id]" aria-label="Selecionar {{child.name}}"><span class="ao-ci-text"><span>{{child.name}}</span> <small ng-if="c.blocked[child.id]">Incluída por {{c.blocked[child.id]}}</small></span></label><a class="ao-configure" ng-if="c.selected[child.id]" ng-href="#aoop-plan-{{child.id}}">Configurar janela desta oferta</a></div></div>
+      </div><p class="help-block" ng-if="!c.model.groups.length">Carregue um incidente ou adicione itens manualmente para começar.</p>
+      <p class="ao-selection">{{c.cards.length}} objeto(s) selecionado(s) — {{c.count()}} Outage(s) previsto(s).</p>
+    </section>
+    <section><h2>2. Janela e composição de cada objeto</h2><p class="help-block">Horários no fuso {{c.model.timezone}}. A ordem dos trechos representa a sequência real do impacto.</p><p class="ao-note">Ao informar um incidente, Begin é sugerido a partir da sua abertura, com os segundos zerados. Revise o início e o fim do impacto conforme o período real identificado durante a condução do Gerenciamento de Crise / Disponibilidade.</p>
+      <article class="ao-card" id="aoop-plan-{{p.ci}}" ng-repeat="p in c.cards track by p.ci"><div class="ao-card-heading"><div class="ao-object-title"><h3 ng-bind="p.item.name"></h3><span class="ao-tag">{{c.kindLabels[p.item.kind]}}</span></div><button type="button" class="btn btn-link" ng-click="c.removeObject(p)" ng-disabled="c.busy" aria-label="Remover {{p.item.name}}">Remover objeto</button></div>
+        <div class="ao-window"><div><label for="aoop-begin-{{p.ci}}">Begin — início do impacto</label><input id="aoop-begin-{{p.ci}}" class="form-control" type="datetime-local" step="1" ng-model="p.beginDate" ng-change="c.windowChanged(p)" ng-disabled="c.busy" aria-label="Begin de {{p.item.name}}"></div><div><label for="aoop-end-{{p.ci}}">End — fim completo do impacto</label><input id="aoop-end-{{p.ci}}" class="form-control" type="datetime-local" step="1" ng-model="p.endDate" ng-change="c.windowChanged(p)" ng-disabled="c.busy || p.ongoing" aria-label="End de {{p.item.name}}"></div></div>
+        <label class="ao-choice ao-space"><input type="checkbox" ng-model="p.ongoing" ng-change="c.windowChanged(p)" ng-disabled="c.busy" aria-label="Impacto em andamento de {{p.item.name}}">Em andamento, sem End</label>
+        <p class="help-block" ng-if="p.loadingWindow">Conferindo a duração da janela no fuso da sessão…</p><p class="text-danger" ng-if="p.windowError" ng-bind="p.windowError"></p>
+        <div ng-if="!p.ongoing"><div class="ao-allocation-heading"><strong>Janela completa: {{p.totalSeconds === null ? 'Informe Begin e End' : c.duration(p.totalSeconds)}}</strong><div class="ao-presets" role="group" aria-label="Divisões rápidas da janela"><button type="button" class="btn btn-default btn-sm" ng-click="c.mixedPreset(p)" ng-disabled="c.busy || !p.totalSeconds || p.totalSeconds < 4">25% Degradation · 50% Partial · 25% Total</button><button type="button" class="btn btn-default btn-sm" ng-click="c.halfPreset(p,'degradation','partial')" ng-disabled="c.busy || !p.totalSeconds || p.totalSeconds < 4">50% Degradation · 50% Partial</button><button type="button" class="btn btn-default btn-sm" ng-click="c.halfPreset(p,'partial','outage')" ng-disabled="c.busy || !p.totalSeconds || p.totalSeconds < 4">50% Partial · 50% Total</button></div></div>
+          <p class="help-block">Edite a duração em HH:MM:SS ou o percentual (%): os campos são sincronizados. O primeiro trecho começa com 100% em Outage Total. Ao adicionar um trecho, o saldo exato da janela é preenchido automaticamente. Percentuais são convertidos em segundos inteiros.</p></div>
+        <div class="ao-segment" ng-repeat="s in p.segments track by $index"><strong class="ao-segment-number">{{$index + 1}}</strong><div class="ao-type"><label for="aoop-kind-{{p.ci}}-{{$index}}">Tipo de impacto</label><select id="aoop-kind-{{p.ci}}-{{$index}}" class="form-control" ng-model="s.kind" ng-options="kind.id as kind.label for kind in c.impactTypes" ng-change="c.segmentChanged(p)" ng-disabled="c.busy" aria-label="Tipo do trecho {{$index + 1}} de {{p.item.name}}"></select></div><div class="ao-duration" ng-if="!p.ongoing"><label for="aoop-time-{{p.ci}}-{{$index}}">Duração (HH:MM:SS)</label><input id="aoop-time-{{p.ci}}-{{$index}}" class="form-control" ng-model="s.time" ng-change="c.timeChanged(p,s)" ng-blur="c.normalizeTime(s)" ng-disabled="c.busy || p.loadingWindow" placeholder="00:00:00" maxlength="11" autocomplete="off" aria-label="Duração do trecho {{$index + 1}} de {{p.item.name}}"><span class="text-danger" ng-if="s.invalid">Use HH:MM:SS com duração maior que zero.</span></div><div class="ao-share" ng-if="!p.ongoing"><label for="aoop-percent-{{p.ci}}-{{$index}}">Percentual (%)</label><input id="aoop-percent-{{p.ci}}-{{$index}}" class="form-control" type="number" min="0" max="100" step="any" ng-model="s.percentInput" ng-change="c.percentChanged(p,s)" ng-disabled="c.busy || p.loadingWindow || !p.totalSeconds" aria-label="Percentual do trecho {{$index + 1}} de {{p.item.name}}"><span class="text-danger" ng-if="s.percentInvalid">Informe um percentual maior que 0 e até 100.</span></div><div class="ao-order"><button type="button" class="btn btn-default btn-sm" ng-click="c.moveSegment(p,$index,-1)" ng-disabled="c.busy || $first || p.ongoing" aria-label="Mover trecho {{$index + 1}} para cima">↑</button><button type="button" class="btn btn-default btn-sm" ng-click="c.moveSegment(p,$index,1)" ng-disabled="c.busy || $last || p.ongoing" aria-label="Mover trecho {{$index + 1}} para baixo">↓</button><button type="button" class="btn btn-link" ng-click="c.removeSegment(p,$index)" ng-disabled="c.busy || p.segments.length < 2" aria-label="Remover trecho {{$index + 1}}">Remover</button></div><p class="ao-partial-preview" ng-if="!p.ongoing && s.kind == 'partial' && s.seconds">Parcial: {{c.duration(s.seconds)}} informado → {{c.duration(s.savedSeconds)}} gravado (redução de 50%).</p></div>
+        <p class="alert alert-warning" ng-if="p.ongoing && p.segments[0].kind == 'partial'">O impacto parcial exige End para permitir a redução da janela.</p>
+        <button type="button" class="btn btn-default btn-sm ao-space" ng-click="c.addSegment(p)" ng-disabled="c.busy || p.ongoing || p.segments.length >= 20">Adicionar trecho</button>
+        <div ng-if="!p.ongoing && p.totalSeconds"><div class="ao-scale"><span>0%</span><strong>{{c.percent(p.percent)}}% distribuído</strong><span>100%</span></div><div class="ao-bar" ng-if="!p.over" aria-label="Distribuição do impacto informado"><div ng-repeat="piece in p.pieces track by $index" class="ao-piece ao-impact-{{piece.kind}}" ng-style="{width:piece.percent + '%'}" title="{{piece.title}}"><span>{{c.labels[piece.kind] || 'Não distribuído'}} {{c.percent(piece.percent)}}%</span></div></div>
+          <div class="alert alert-warning" ng-if="p.over">A distribuição excede a janela completa. Reduza as durações dos trechos.</div><p class="help-block" ng-if="p.remaining">Falta distribuir {{c.duration(p.remaining)}} da janela.</p>
+          <div ng-if="!p.over"><h4>Prévia após a redução do parcial</h4><div class="ao-bar" aria-label="Prévia de gravação após redução do parcial"><div ng-repeat="piece in p.savedPieces track by $index" class="ao-piece ao-impact-{{piece.kind}}" ng-style="{width:piece.percent + '%'}" title="{{piece.title}}"><span>{{piece.kind == 'released' ? 'Não descontado' : piece.kind == 'partial' ? 'Parcial' : c.labels[piece.kind] || 'Não distribuído'}} {{c.percent(piece.percent)}}%</span></div></div><p class="ao-note">O trecho parcial será enviado com sua duração real completa. A BR existente reduz sua janela em 50% na gravação; o desconto não é aplicado duas vezes.</p><div class="ao-totals"><div><span>Impacto informado</span><strong>{{c.duration(p.totalSeconds)}}</strong></div><div><span>Soma das janelas gravadas</span><strong>{{c.duration(p.savedSeconds)}}</strong></div><div><span>Outage total + parcial</span><strong>{{c.duration(p.outageSeconds)}}</strong></div><div><span>Degradação separada</span><strong>{{c.duration(p.degradationSeconds)}}</strong></div></div><p class="help-block">Degradação permanece separada do indicador nativo de indisponibilidade. Os resultados de disponibilidade seguem os compromissos e regras do motor nativo.</p></div>
+        </div>
+      </article><p class="help-block" ng-if="!c.cards.length">Selecione um objeto acima para abrir a configuração de sua janela.</p>
+    </section>
+    <section class="ao-card"><h2>3. Revisão antes da criação</h2><p class="help-block">A revisão confere os horários no servidor, procura sobreposições nas janelas de impacto completas e apresenta os Outages criados nos últimos sete dias para os objetos e ofertas afetadas.</p><button type="button" class="btn btn-primary" ng-click="c.review()" ng-disabled="!c.canReview()">{{c.busy ? 'Processando…' : 'Revisar Outages'}}</button><p class="text-danger" ng-if="c.count() > 100">Limite de 100 Outages por envio.</p>
+      <div ng-if="c.reviewData"><h3>{{c.reviewData.count}} Outage(s) para criar</h3><div class="table-responsive"><table class="table"><caption>Janelas informadas e janelas que serão gravadas</caption><thead><tr><th>Objeto</th><th>Trecho</th><th>Impacto informado</th><th>Tipo</th><th>Fim gravado</th><th>Duração gravada</th></tr></thead><tbody><tr ng-repeat="r in c.reviewData.rows track by $index"><td ng-bind="r.name"></td><td>{{r.segment}}</td><td>{{r.displayBegin}} → {{r.displayEnd || 'Em andamento'}}</td><td>{{r.type}}{{r.partial ? ' — Parcial 50%' : ''}}</td><td>{{r.displaySavedEnd || 'Em andamento'}}</td><td>{{c.duration(r.savedSeconds)}}</td></tr></tbody></table></div>
+        <h3>Sobreposições: {{c.reviewData.conflicts.length}}</h3><p class="alert alert-warning" ng-if="c.reviewData.conflicts.length">Confira os registros existentes antes de confirmar novos impactos para a mesma janela.</p><div class="table-responsive" ng-if="c.reviewData.conflicts.length"><table class="table"><thead><tr><th>Outage</th><th>Objeto</th><th>Begin</th><th>End</th></tr></thead><tbody><tr ng-repeat="o in c.reviewData.conflicts track by o.id"><td><a ng-href="/cmdb_ci_outage.do?sys_id={{o.id}}" target="_blank" rel="noopener">{{o.number}}</a></td><td ng-bind="o.ci"></td><td ng-bind="o.begin"></td><td ng-bind="o.end"></td></tr></tbody></table></div><label class="ao-choice" ng-if="c.reviewData.conflicts.length"><input type="checkbox" ng-model="c.acknowledged" ng-change="c.saveReviewed()">Revisei as sobreposições e confirmo a criação dos novos Outages.</label>
+        <h3>Outages criados nos últimos sete dias: {{c.reviewData.history.length}}</h3><div class="table-responsive" ng-if="c.reviewData.history.length"><table class="table"><thead><tr><th>Outage</th><th>Objeto</th><th>Begin</th><th>End</th></tr></thead><tbody><tr ng-repeat="o in c.reviewData.history track by o.id"><td><a ng-href="/cmdb_ci_outage.do?sys_id={{o.id}}" target="_blank" rel="noopener">{{o.number}}</a></td><td ng-bind="o.ci"></td><td ng-bind="o.begin"></td><td ng-bind="o.end"></td></tr></tbody></table></div>
+        <p class="alert alert-success" ng-if="!c.reviewData.conflicts.length || c.acknowledged">Revisão concluída. Use o botão Enviar / Submit do item para criar os Outages.</p>
+      </div>
+    </section>
+  </div>
+</div>
+]]]]><![CDATA[></template></sp_widget></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b00560000001</sys_recorded_at>
+    <update_guid>b1de58e14b4dd7104c00c428103d1dcb</update_guid>
+    <application>global</application>
+    <name>sp_widget_ce29352bf710440eae80d20b104dfb1d</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1409195547</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>4a7fd865474dd7105f3752e1d16d43c4</sys_id>
+    <target_name>itil.Availability Service</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Group Role</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>39de58e1c14dd71093e36b63dd754cce:231520549,e2d8ea1d660597103d380963a2d4fde4:231520549</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_group_has_role"><sys_group_has_role action="INSERT_OR_UPDATE"><granted_by display_value="">not-applicable</granted_by><group display_value="Availability Service" name="Availability Service">e1d6a295470597105f3752e1d16d43dc</group><inherits>true</inherits><role display_value="itil" name="itil">282bf1fac6112285017366cb5f867469</role><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:48:57</sys_created_on><sys_id>8227e2d5470597105f3752e1d16d439a</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:48:57</sys_updated_on></sys_group_has_role></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b008a0000001</sys_recorded_at>
+    <update_guid>39de58e1c14dd71093e36b63dd754cce</update_guid>
+    <application>global</application>
+    <name>sys_group_has_role_8227e2d5470597105f3752e1d16d439a</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>231520549</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>827fd865474dd7105f3752e1d16d43c5</sys_id>
+    <target_name>service_viewer.Availability Service</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Group Role</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>bdde58e1944dd710e055f4458a375fd1:868962083,66d8ea1d6e059710deac815cb724c6e8:868962083</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_group_has_role"><sys_group_has_role action="INSERT_OR_UPDATE"><granted_by display_value="">not-applicable</granted_by><group display_value="Availability Service" name="Availability Service">e1d6a295470597105f3752e1d16d43dc</group><inherits>true</inherits><role display_value="service_viewer" name="service_viewer">e70eac1d3be31300bc1e832b44efc47c</role><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:48:57</sys_created_on><sys_id>8227e2d5470597105f3752e1d16d43f9</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:48:57</sys_updated_on></sys_group_has_role></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b00a40000001</sys_recorded_at>
+    <update_guid>bdde58e1944dd710e055f4458a375fd1</update_guid>
+    <application>global</application>
+    <name>sys_group_has_role_8227e2d5470597105f3752e1d16d43f9</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>868962083</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>ca7fd865474dd7105f3752e1d16d43c5</sys_id>
+    <target_name>AOOP_AssistedOutageAjax</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Script Include</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>7dde58e1fc4dd71007d6e871959743d4:1235098973,63422a95aec1971036b8449d953884a4:1235098973</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include"><sys_script_include action="INSERT_OR_UPDATE"><access>package_private</access><active>true</active><api_name>global.AOOP_AssistedOutageAjax</api_name><caller_access/><client_callable>true</client_callable><description>API de leitura e revisão, com validação de acesso no servidor.</description><mobile_callable>false</mobile_callable><name>AOOP_AssistedOutageAjax</name><sandbox_callable>false</sandbox_callable><script><![CDATA[var AOOP_AssistedOutageAjax = Class.create();
+AOOP_AssistedOutageAjax.prototype = Object.extendsObject(AbstractAjaxProcessor, {
+    isPublic:function(){return false;},
+    model:function(){return this._call('model');},
+    search:function(){return this._call('search');},
+    review:function(){return this._call('review');},
+    _call:function(method){try{var data=JSON.parse(String(this.getParameter('sysparm_payload')||'{}'));return JSON.stringify({ok:true,data:new AOOP_AssistedOutageService()[method](data)});}catch(e){return JSON.stringify({ok:false,error:String(e.message||e)});}},
+    type:'AOOP_AssistedOutageAjax'
+});
+]]]]><![CDATA[></script><sys_class_name>sys_script_include</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:45</sys_created_on><sys_id>27422a9547c197105f3752e1d16d433d</sys_id><sys_mod_count>0</sys_mod_count><sys_name>AOOP_AssistedOutageAjax</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_script_include_27422a9547c197105f3752e1d16d433d</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:45</sys_updated_on></sys_script_include></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b00c00000001</sys_recorded_at>
+    <update_guid>7dde58e1fc4dd71007d6e871959743d4</update_guid>
+    <application>global</application>
+    <name>sys_script_include_27422a9547c197105f3752e1d16d433d</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1235098973</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>067fd865474dd7105f3752e1d16d43c6</sys_id>
+    <target_name>AOOP_AssistedOutageService</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Script Include</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>79de58e18b4dd710cc41724c2a3e39d7:1894592480,5bbe4469d449d710b350d90f00e446e8:1894592480,c09e886da449d7103b6f17b474343caf:-689464280,993d80693249d710c4bff02e7f1fa6c2:-1076672955,5065f7191705d710a28247532fc3399e:1680439559,d6d8ea1d59059710cfd1d6c11023c746:-1740990162,da54ea5d46c19710bcbb96ca65b90632:908447324,13442a5da3c197105c9e028a9bac561a:1523739871,1b422a95c0c19710acffd896a36f2b37:971070403</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include"><sys_script_include action="INSERT_OR_UPDATE"><access>package_private</access><active>true</active><api_name>global.AOOP_AssistedOutageService</api_name><caller_access/><client_callable>false</client_callable><description>Motor isolado do Record Producer. Valida, revisa e cria lotes usando as BRs nativas.</description><mobile_callable>false</mobile_callable><name>AOOP_AssistedOutageService</name><sandbox_callable>false</sandbox_callable><script><![CDATA[var AOOP_AssistedOutageService = Class.create();
+AOOP_AssistedOutageService.prototype = {
+    initialize: function() {},
+    _auth: function() {
+        if (!(gs.hasRole('admin') || (gs.hasRole('itil') && gs.hasRole('service_viewer')))) throw new Error('Acesso restrito a usuários com itil e service_viewer.');
+        var out = new GlideRecordSecure('cmdb_ci_outage'); out.initialize();
+        if (!out.canCreate()) throw new Error('Sem permissão para criar Outages.');
+    },
+    _ci: function(id) {
+        if (!/^[a-f0-9]{32}$/.test(String(id || ''))) return null;
+        var ci = new GlideRecordSecure('cmdb_ci');
+        return ci.get(id) ? ci : null;
+    },
+    _kind: function(ci) {
+        if (!ci || ci.getValue('operational_status') == '6') return '';
+        var cls = ci.getValue('sys_class_name');
+        if (ci.instanceOf('service_offering')) {
+            var off = new GlideRecordSecure('service_offering');
+            return off.get(ci.getUniqueValue()) && off.getValue('service_classification') == 'Business Service' ? 'offering' : '';
+        }
+        if (ci.instanceOf('cmdb_ci_service_auto') || cls == 'cmdb_ci_service_instance') return 'instance';
+        if (ci.instanceOf('cmdb_ci_service')) {
+            var s = new GlideRecordSecure('cmdb_ci_service');
+            if (s.get(ci.getUniqueValue()) && (s.getValue('service_classification') == 'Business Service' || (cls == 'cmdb_ci_service' && !s.getValue('service_classification')))) return 'service';
+        }
+        return '';
+    },
+    _item: function(ci) {return {id:ci.getUniqueValue(),name:ci.getDisplayValue(),kind:this._kind(ci),className:ci.getValue('sys_class_name')};},
+    _incident: function(value) {
+        if (!value) return null;
+        var inc = new GlideRecordSecure('incident');
+        var found = /^[a-f0-9]{32}$/.test(String(value)) ? inc.get(value) : inc.get('number',String(value).toUpperCase().trim());
+        if (!found) throw new Error('Incidente não encontrado ou sem acesso.');
+        return inc;
+    },
+    search: function(data) {
+        this._auth(); var q=String(data.query||'').trim();
+        if(q.length<2 || q.length>100) throw new Error('Digite entre 2 e 100 caracteres para buscar.');
+        var ci=new GlideRecordSecure('cmdb_ci_service');ci.addQuery('name','CONTAINS',q);ci.addQuery('operational_status','!=','6');ci.orderBy('name');ci.setLimit(201);ci.query();
+        var items=[];while(ci.next()){if(this._kind(ci))items.push(this._item(ci));if(items.length>=51)break;}
+        return {items:items.slice(0,50),more:items.length>50 || ci.getRowCount()>200};
+    },
+    model: function(data) {
+        this._auth();var roots={},inc=this._incident(data.incident),self=this,ignored=0;
+        function add(id){var ci=self._ci(id);if(ci && self._kind(ci))roots[String(id)]=self._item(ci);else if(id)ignored++;}
+        if(inc){['cmdb_ci','business_service','service_offering'].forEach(function(f){add(inc.getValue(f));});
+            var imp=new GlideRecordSecure('task_cmdb_ci_service');imp.addQuery('task',inc.getUniqueValue());imp.setLimit(201);imp.query();
+            if(imp.getRowCount()>200)throw new Error('O incidente possui mais de 200 vínculos. Restrinja os alvos manualmente.');
+            while(imp.next())add(imp.getValue('cmdb_ci_service'));
+        }
+        var manual=data.manual||[];if(!Array.isArray(manual)||manual.length>100)throw new Error('Limite de 100 itens adicionados.');
+        for(var i=0;i<manual.length;i++){var ci=this._ci(manual[i]);if(!this._kind(ci))throw new Error('Um item manual não é mais elegível.');add(manual[i]);}
+        // Offerings from the incident expose their Business Service and all its offerings.
+        var rootIds=Object.keys(roots);
+        for(i=0;i<rootIds.length;i++)if(roots[rootIds[i]].kind=='offering'){
+            var off=new GlideRecordSecure('service_offering');off.get(rootIds[i]);var parent=this._ci(off.getValue('parent'));
+            if(this._kind(parent)=='service')roots[parent.getUniqueValue()]=this._item(parent);
+        }
+        var groups=[],allowed={},count=0;
+        Object.keys(roots).forEach(function(id){var item=roots[id];if(item.kind=='offering')return;
+            var children=[],seen={};
+            function child(cid){if(seen[cid])return;var c=self._ci(cid);if(self._kind(c)!='offering')return;seen[cid]=true;var it=self._item(c);children.push(it);allowed[cid]=it;count++;if(count>1000)throw new Error('Mais de 1.000 ofertas vinculadas. Restrinja a seleção.');}
+            if(item.kind=='instance'){var rel=new GlideRecordSecure('cmdb_rel_ci');rel.addQuery('child',id);rel.addQuery('parent.sys_class_name','INSTANCEOF','service_offering');rel.query();while(rel.next())child(rel.getValue('parent'));}
+            else {var so=new GlideRecordSecure('service_offering');so.addQuery('parent',id);so.addQuery('service_classification','Business Service');so.addQuery('operational_status','!=','6');so.query();while(so.next())child(so.getUniqueValue());}
+            children.sort(function(a,b){return a.name.localeCompare(b.name);});groups.push({item:item,children:children});allowed[id]=item;
+        });
+        Object.keys(roots).forEach(function(id){if(roots[id].kind=='offering'&&!allowed[id]){groups.push({item:roots[id],children:[]});allowed[id]=roots[id];}});
+        var rank={instance:0,service:1,offering:2};groups.sort(function(a,b){return rank[a.item.kind]-rank[b.item.kind]||a.item.name.localeCompare(b.item.name);});
+        return {groups:groups,allowed:allowed,ignored:ignored,incident:inc?{id:inc.getUniqueValue(),number:inc.getValue('number'),title:inc.getValue('short_description')}:null,begin:inc?String(new GlideDateTime(inc.getValue('opened_at')).getDisplayValueInternal()).replace(/:\d{2}$/,':00'):'',timezone:gs.getSession().getTimeZoneName()};
+    },
+    _date: function(value,required) {
+        value=String(value||'').replace('T',' ');if(!value&&!required)return null;if(value.length==16)value+=':00';
+        if(!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value))throw new Error('Informe data e hora válidas.');
+        var d=new GlideDateTime();d.setDisplayValueInternal(value);
+        if(!d.isValid()||d.getDisplayValueInternal()!=value)throw new Error('Data/hora inválida no fuso da sessão.');return d;
+    },
+    windowInfo: function(data) {
+        this._auth();var b=this._date(data.begin,true),e=this._date(data.end,true);
+        var seconds=(e.getNumericValue()-b.getNumericValue())/1000;
+        if(seconds<=0)throw new Error('O fim precisa ser posterior ao início.');
+        return {seconds:seconds,begin:b.getDisplayValueInternal(),end:e.getDisplayValueInternal(),timezone:gs.getSession().getTimeZoneName()};
+    },
+    _request: function(data) {
+        if(data&&data.plans)return this._requestPlans(data);
+        return this._requestLegacy(data);
+    },
+    _requestPlans: function(data) {
+        this._auth();var model=this.model(data),plans=data.plans,seen={},rows=[],scope={},now=new GlideDateTime().getNumericValue(),partialChecked=false;
+        if(!Array.isArray(plans)||!plans.length||plans.length>100)throw new Error('Selecione de 1 a 100 itens e configure suas janelas.');
+        var canonical={version:2,incident:model.incident?model.incident.id:'',manual:(data.manual||[]).slice().sort(),targets:[],plans:[]};
+        for(var i=0;i<plans.length;i++){
+            var ci=String(plans[i].ci||'');
+            if(!model.allowed[ci])throw new Error('Um item deixou de ser elegível. Recarregue a seleção.');
+            if(seen[ci])throw new Error('Cada objeto deve ter um único plano com seus trechos de impacto.');
+            seen[ci]=true;canonical.targets.push(ci);
+        }
+        for(i=0;i<model.groups.length;i++){
+            var group=model.groups[i];if(!seen[group.item.id])continue;
+            for(var j=0;j<group.children.length;j++)if(seen[group.children[j].id])throw new Error('Selecione o agrupador ou suas ofertas filhas.');
+        }
+        for(i=0;i<plans.length;i++){
+            var plan=plans[i],id=String(plan.ci),item=model.allowed[id],b=this._date(plan.begin,true),ongoing=plan.ongoing===true,e=this._date(plan.end,!ongoing),segments=plan.segments;
+            if(ongoing&&e)throw new Error('O plano em andamento não pode informar End.');
+            if(!Array.isArray(segments)||!segments.length||segments.length>20)throw new Error('Informe de 1 a 20 trechos para '+item.name+'.');
+            if(ongoing&&segments.length!=1)throw new Error('O impacto em andamento precisa ter um único trecho.');
+            var total=e?(e.getNumericValue()-b.getNumericValue())/1000:null;
+            if(e&&total<=0)throw new Error('End precisa ser posterior a Begin para '+item.name+'.');
+            var affected=[id];
+            for(j=0;j<model.groups.length;j++)if(model.groups[j].item.id==id)model.groups[j].children.forEach(function(child){affected.push(child.id);});
+            affected.forEach(function(cid){scope[cid]=true;});
+            var normalized={ci:id,begin:b.getDisplayValueInternal(),end:e?e.getDisplayValueInternal():'',ongoing:ongoing,segments:[]},cursor=b.getNumericValue(),sum=0;
+            for(j=0;j<segments.length;j++){
+                var segment=segments[j],kind=String(segment.kind||''),partial=kind=='partial',seconds=ongoing?null:segment.seconds;
+                if(['outage','partial','degradation'].indexOf(kind)<0)throw new Error('Tipo de impacto inválido.');
+                if(ongoing&&partial)throw new Error('Partial Availability exige uma janela encerrada.');
+                if(!ongoing&&(typeof seconds!='number'||!isFinite(seconds)||seconds<=0||Math.floor(seconds)!=seconds))throw new Error('A duração dos trechos precisa ser um número inteiro positivo de segundos.');
+                if(partial&&seconds<2)throw new Error('Um trecho parcial precisa ter pelo menos 2 segundos.');
+                if(partial&&!partialChecked){var br=new GlideRecord('sys_script');if(!br.get('8a04f38147cdd3105f3752e1d16d4325')||!(/^(1|true)$/.test(br.getValue('active'))))throw new Error('A BR de Partial Availability precisa estar instalada e ativa.');partialChecked=true;}
+                var type=partial?'outage':kind;
+                if(cursor>now)throw new Error('Outage e Degradation não aceitam início futuro.');
+                var start=new GlideDateTime();start.setNumericValue(cursor);var finish=null,saved=null;
+                if(!ongoing){finish=new GlideDateTime();finish.setNumericValue(cursor+seconds*1000);saved=new GlideDateTime();saved.setNumericValue(cursor+(partial?Math.floor(seconds/2):seconds)*1000);sum+=seconds;cursor=finish.getNumericValue();}
+                normalized.segments.push({kind:kind,seconds:seconds});
+                rows.push({ci:id,name:item.name,kind:item.kind,type:type,partial:partial,begin:start.getValue(),end:finish?finish.getValue():'',savedEnd:saved?saved.getValue():'',displayBegin:start.getDisplayValueInternal(),displayEnd:finish?finish.getDisplayValueInternal():'',displaySavedEnd:saved?saved.getDisplayValueInternal():'',durationSeconds:seconds,savedSeconds:saved?(partial?Math.floor(seconds/2):seconds):null,affected:affected.slice(),segment:j+1,percent:total?seconds/total*100:null});
+                if(rows.length>100)throw new Error('Limite de 100 Outages por envio. Reduza os itens ou trechos.');
+            }
+            if(!ongoing&&sum!=total)throw new Error('Distribua exatamente 100% da janela de '+item.name+'. A janela possui '+total+' segundos e os trechos somam '+sum+'.');
+            canonical.plans.push(normalized);
+        }
+        canonical.targets.sort();canonical.plans.sort(function(a,z){return a.ci.localeCompare(z.ci);});
+        return {model:model,rows:rows,canonical:canonical,scope:Object.keys(scope)};
+    },
+    getResult: function(data) {
+        this._auth();var token=String(data.token||'');if(!/^[a-f0-9]{32}$/.test(token))throw new Error('Identificador do lote inválido.');
+        var state=JSON.parse(gs.getSession().getClientData('aoop_assisted_review_'+token)||'null');
+        if(!state||state.actor!=gs.getUserID()||state.state!='done'||!state.result)throw new Error('O resultado não está disponível para este usuário nesta sessão.');
+        return state.result;
+    },
+    _requestLegacy: function(data) {
+        this._auth();var model=this.model(data),selected=[],seen={},targets=data.targets||[],segments=data.segments||[];
+        if(!Array.isArray(targets)||!targets.length||targets.length>100)throw new Error('Selecione de 1 a 100 itens.');
+        for(var i=0;i<targets.length;i++){var id=String(targets[i]);if(!model.allowed[id])throw new Error('Um alvo não pertence mais aos itens disponíveis. Recarregue a seleção.');if(!seen[id]){selected.push(model.allowed[id]);seen[id]=true;}}
+        for(i=0;i<model.groups.length;i++){var g=model.groups[i];if(seen[g.item.id])for(var j=0;j<g.children.length;j++)if(seen[g.children[j].id])throw new Error('Selecione o agrupador ou suas ofertas, evitando dupla contabilização.');}
+        if(!Array.isArray(segments)||!segments.length||segments.length>20||segments.length*selected.length>100)throw new Error('Informe até 20 intervalos e no máximo 100 Outages por envio.');
+        var rows=[],scope={},canonical={incident:model.incident?model.incident.id:'',manual:(data.manual||[]).slice().sort(),targets:Object.keys(seen).sort(),segments:[]};
+        for(i=0;i<segments.length;i++){
+            var s=segments[i],b=this._date(s.begin,true),e=this._date(s.end,false),type=String(s.type||''),partial=s.partial===true;
+            if(['outage','degradation'].indexOf(type)<0)throw new Error('Tipo de Outage inválido.');
+            if(partial){var partialBR=new GlideRecord('sys_script');if(!partialBR.get('8a04f38147cdd3105f3752e1d16d4325')||!(/^(1|true)$/.test(partialBR.getValue('active'))))throw new Error('A regra de Partial Availability precisa estar instalada e ativa.');}
+            if(partial&&type!='outage')throw new Error('Partial Availability se aplica somente ao tipo Outage.');
+            if(b.getNumericValue()>new GlideDateTime().getNumericValue())throw new Error('Outage/Degradation não aceita início futuro.');
+            if(e&&e.getNumericValue()<=b.getNumericValue())throw new Error('O fim precisa ser posterior ao início.');
+            if(partial&&!e)throw new Error('Informe o fim do impacto completo para calcular Partial Availability.');
+            if(partial&&e.getNumericValue()-b.getNumericValue()<2000)throw new Error('O intervalo parcial precisa ter pelo menos 2 segundos.');
+            canonical.segments.push({begin:b.getDisplayValueInternal(),end:e?e.getDisplayValueInternal():'',type:type,partial:partial});
+            var adjusted=e?new GlideDateTime(e.getValue()):null;
+            if(partial)adjusted.setNumericValue(b.getNumericValue()+Math.floor((e.getNumericValue()-b.getNumericValue())/2000)*1000);
+            for(j=0;j<selected.length;j++){
+                var affected=[selected[j].id];
+                for(var k=0;k<model.groups.length;k++)if(model.groups[k].item.id==selected[j].id)model.groups[k].children.forEach(function(c){affected.push(c.id);});
+                affected.forEach(function(id){scope[id]=true;});
+                rows.push({ci:selected[j].id,name:selected[j].name,kind:selected[j].kind,type:type,partial:partial,begin:b.getValue(),end:e?e.getValue():'',savedEnd:adjusted?adjusted.getValue():'',displayBegin:b.getDisplayValueInternal(),displayEnd:e?e.getDisplayValueInternal():'',displaySavedEnd:adjusted?adjusted.getDisplayValueInternal():'',durationSeconds:e?Math.floor((e.getNumericValue()-b.getNumericValue())/1000):null,savedSeconds:adjusted?Math.floor((adjusted.getNumericValue()-b.getNumericValue())/1000):null,affected:affected,segment:i+1});
+            }
+        }
+        // Multiple intervals apply to every selected CI; forbid ambiguous overlaps in the submitted plan.
+        for(i=0;i<canonical.segments.length;i++)for(j=i+1;j<canonical.segments.length;j++){
+            var a=canonical.segments[i],z=canonical.segments[j];
+            if((!a.end||a.end>z.begin)&&(!z.end||z.end>a.begin))throw new Error('Os intervalos informados se sobrepõem. Divida a janela em trechos sem sobreposição.');
+        }
+        return {model:model,rows:rows,canonical:canonical,scope:Object.keys(scope)};
+    },
+    _existing: function(r) {
+        var related=[],link=new GlideRecordSecure('cmdb_outage_ci_mtom');link.addQuery('ci_item','IN',r.scope.join(','));link.query();while(link.next())related.push(link.getValue('outage'));
+        var earliest=r.rows[0].begin,latest=r.rows[0].end,open=false;
+        for(var i=0;i<r.rows.length;i++){if(r.rows[i].begin<earliest)earliest=r.rows[i].begin;if(!r.rows[i].end)open=true;else if(r.rows[i].end>latest)latest=r.rows[i].end;}
+        var seven=new GlideDateTime();seven.addDaysUTC(-7);var candidates={};
+        function candidateQuery(recent){var qgr=new GlideRecordSecure('cmdb_ci_outage');var q=qgr.addQuery('cmdb_ci','IN',r.scope.join(','));if(related.length)q.addOrCondition('sys_id','IN',related.join(','));
+            if(recent)qgr.addQuery('sys_created_on','>=',seven.getValue());
+            else {if(!open)qgr.addQuery('begin','<',latest);var eq=qgr.addNullQuery('end');eq.addOrCondition('end','>',earliest);}
+            qgr.setLimit(501);qgr.query();if(qgr.getRowCount()>500)throw new Error('Mais de 500 Outages candidatos. Reduza os itens ou a janela.');
+            while(qgr.next())candidates[qgr.getUniqueValue()]=true;
+        }
+        candidateQuery(false);candidateQuery(true);
+        var ids=Object.keys(candidates);if(!ids.length)return {conflicts:[],history:[],signature:''};
+        var gr=new GlideRecordSecure('cmdb_ci_outage');gr.addQuery('sys_id','IN',ids.join(','));gr.orderByDesc('sys_created_on');gr.query();
+        var conflicts=[],history=[],signature=[];
+        while(gr.next()){
+            var id=gr.getUniqueValue(),begin=gr.getValue('begin'),end=gr.getValue('end'),hits=[],affected={};affected[gr.getValue('cmdb_ci')]=true;
+            var m=new GlideRecordSecure('cmdb_outage_ci_mtom');m.addQuery('outage',id);m.addQuery('ci_item','IN',r.scope.join(','));m.query();while(m.next())affected[m.getValue('ci_item')]=true;
+            for(i=0;i<r.rows.length;i++){var row=r.rows[i],same=false;for(var j=0;j<row.affected.length;j++)if(affected[row.affected[j]])same=true;
+                if(same&&(!row.end||begin<row.end)&&(!end||end>row.begin))hits.push(row.segment+': '+row.name);
+            }
+            var item={id:id,number:gr.getValue('number'),ci:gr.cmdb_ci.getDisplayValue(),type:gr.type.getDisplayValue(),begin:new GlideDateTime(begin).getDisplayValueInternal(),end:end?new GlideDateTime(end).getDisplayValueInternal():'Em andamento',partial:gr.getValue('u_partial_availability')=='1',hits:hits};
+            if(hits.length){conflicts.push(item);signature.push(id+':'+gr.getValue('sys_mod_count')+':'+hits.join('|'));}
+            if(gr.getValue('sys_created_on')>=seven.getValue())history.push(item);
+        }
+        return {conflicts:conflicts,history:history,signature:signature.sort().join(',')};
+    },
+    review: function(data) {
+        var r=this._request(data),existing=this._existing(r),token=gs.generateGUID();
+        gs.getSession().putClientData('aoop_assisted_review_'+token,JSON.stringify({at:new GlideDateTime().getNumericValue(),actor:gs.getUserID(),canonical:JSON.stringify(r.canonical),scope:r.rows.map(function(x){return x.ci+':'+x.affected.slice().sort().join(',');}).sort().join('|'),signature:existing.signature,state:'reviewed'}));
+        return {token:token,rows:r.rows,conflicts:existing.conflicts,history:existing.history,count:r.rows.length,timezone:r.model.timezone};
+    },
+    _fill: function(out,row,incident,token) {
+        out.setValue('cmdb_ci',row.ci);out.setValue('type',row.type);out.setValue('begin',row.begin);out.setValue('end',row.end);out.setValue('u_partial_availability',row.partial);
+        if(incident)out.setValue('task_number',incident);
+        out.setValue('short_description','Criação Assistida - '+row.name);
+        out.setValue('message','[OUTAGE - Assistido]');
+        // Supply the full input interval. Only the existing Partial BR adjusts the persisted End.
+        out.setValue('details','[AOOP-Assisted:'+token+']\nIntervalo de impacto informado: '+row.displayBegin+' a '+(row.displayEnd||'em andamento')+'.\nPartial Availability: '+row.partial+'.');
+    },
+    prepareProducer: function(current,raw) {
+        var data=JSON.parse(String(raw||'{}')),token=String(data.token||'');
+        if(!/^[a-f0-9]{32}$/.test(token))throw new Error('Revise os Outages antes de enviar.');
+        var key='aoop_assisted_review_'+token,state=JSON.parse(gs.getSession().getClientData(key)||'null');
+        if(!state||state.actor!=gs.getUserID()||new GlideDateTime().getNumericValue()-state.at>1800000)throw new Error('Revisão expirada. Revise novamente.');
+        if(state.state!='reviewed')throw new Error('Esta solicitação já foi enviada. Consulte os Outages criados.');
+        var r=this._request(data),existing=this._existing(r);
+        if(state.canonical!=JSON.stringify(r.canonical)||state.scope!=r.rows.map(function(x){return x.ci+':'+x.affected.slice().sort().join(',');}).sort().join('|')||state.signature!=existing.signature)throw new Error('Os dados ou conflitos mudaram. Revise novamente antes de criar.');
+        if(existing.conflicts.length&&!data.acknowledged)throw new Error('Confirme a revisão dos Outages existentes para continuar.');
+        var ids=[];for(var i=0;i<r.rows.length;i++)ids.push(gs.generateGUID());
+        current.setNewGuidValue(ids[0]);this._fill(current,r.rows[0],r.canonical.incident,token);
+        state.state='processing';state.ids=ids;gs.getSession().putClientData(key,JSON.stringify(state));
+        gs.getSession().putClientData('aoop_assisted_batch_'+ids[0],JSON.stringify({token:token,rows:r.rows,ids:ids,incident:r.canonical.incident}));
+        return 'cmdb_ci_outage_list.do?sysparm_query=sys_idIN'+ids.join(',');
+    },
+    _links: function(out,row,incident) {
+        var errs=[];
+        for(var i=0;i<row.affected.length;i++){
+            var l=new GlideRecordSecure('cmdb_outage_ci_mtom');l.addQuery('outage',out.getUniqueValue());l.addQuery('ci_item',row.affected[i]);l.query();
+            if(!l.hasNext()){l.initialize();if(l.canCreate()){l.setValue('outage',out.getUniqueValue());l.setValue('ci_item',row.affected[i]);if(!l.insert())errs.push('Falha ao vincular oferta afetada.');}else errs.push('Sem permissão para vincular oferta afetada.');}
+        }
+        if(incident){var t=new GlideRecordSecure('task_outage');t.addQuery('task',incident);t.addQuery('outage',out.getUniqueValue());t.query();if(!t.hasNext()){t.initialize();if(t.canCreate()){t.setValue('task',incident);t.setValue('outage',out.getUniqueValue());if(!t.insert())errs.push('Falha no vínculo do incidente.');}else errs.push('Sem permissão para vincular incidente.');}}
+        return errs;
+    },
+    finishProducer: function(current) {
+        this._auth();var session=gs.getSession(),key='aoop_assisted_batch_'+current.getUniqueValue(),raw=session.getClientData(key);
+        if(!raw)return {created:[],errors:['Lote não encontrado.']};
+        var batch=JSON.parse(raw),result={created:[],errors:[]};session.putClientData(key,'');
+        for(var i=0;i<batch.rows.length;i++){
+            try{
+                var out;
+                if(i===0){out=new GlideRecordSecure('cmdb_ci_outage');if(!out.get(batch.ids[0]))throw new Error('Registro principal não foi gravado.');}
+                else {out=new GlideRecordSecure('cmdb_ci_outage');out.initialize();if(!out.canCreate())throw new Error('Sem permissão para criar.');out.setNewGuidValue(batch.ids[i]);this._fill(out,batch.rows[i],batch.incident,batch.token);if(!out.insert())throw new Error('Gravação recusada para '+batch.rows[i].name);out.get(batch.ids[i]);}
+                result.created.push({id:out.getUniqueValue(),number:out.getValue('number'),ci:batch.rows[i].name,begin:out.getValue('begin'),end:out.getValue('end'),partial:out.getValue('u_partial_availability'),duration:out.getValue('duration'),type:out.getValue('type'),displayBegin:new GlideDateTime(out.getValue('begin')).getDisplayValueInternal(),displayEnd:out.getValue('end')?new GlideDateTime(out.getValue('end')).getDisplayValueInternal():'',inputEnd:batch.rows[i].displayEnd,savedSeconds:batch.rows[i].savedSeconds});
+                var errs=this._links(out,batch.rows[i],batch.incident);for(var j=0;j<errs.length;j++)result.errors.push(out.getValue('number')+': '+errs[j]);
+            }catch(e){result.errors.push(String(e.message||e));}
+        }
+        var reviewKey='aoop_assisted_review_'+batch.token,state=JSON.parse(session.getClientData(reviewKey)||'{}');state.state='done';state.result=result;session.putClientData(reviewKey,JSON.stringify(state));
+        gs.addInfoMessage(result.created.length+' Outage(s) criado(s): '+result.created.map(function(x){return x.number;}).join(', '));
+        if(result.errors.length)gs.addErrorMessage('Criação concluída com pendências: '+result.errors.join(' | '));
+        return result;
+    },
+    type:'AOOP_AssistedOutageService'
+};
+]]]]><![CDATA[></script><sys_class_name>sys_script_include</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:44</sys_created_on><sys_id>5742a69547c197105f3752e1d16d4301</sys_id><sys_mod_count>7</sys_mod_count><sys_name>AOOP_AssistedOutageService</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_script_include_5742a69547c197105f3752e1d16d4301</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 19:21:31</sys_updated_on></sys_script_include></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b00e50000001</sys_recorded_at>
+    <update_guid>79de58e18b4dd710cc41724c2a3e39d7</update_guid>
+    <application>global</application>
+    <name>sys_script_include_5742a69547c197105f3752e1d16d4301</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1894592480</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>4e7fd865474dd7105f3752e1d16d43c6</sys_id>
+    <target_name>aoop_assisted_outage</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Macro</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>35de58e1b84dd7100dd0f05fcb2a46da:1709040547,a7422a9535c1971024e83b47eba71eae:1709040547</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_macro"><sys_ui_macro action="INSERT_OR_UPDATE"><active>true</active><category>general</category><description>Assistente do catálogo clássico para criação de Outages.</description><media_type/><name>aoop_assisted_outage</name><scoped_name/><sys_class_name>sys_ui_macro</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:27:45</sys_created_on><sys_id>63422a9547c197105f3752e1d16d43a9</sys_id><sys_mod_count>0</sys_mod_count><sys_name>aoop_assisted_outage</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_ui_macro_63422a9547c197105f3752e1d16d43a9</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:27:45</sys_updated_on><xml><![CDATA[<j:jelly xmlns:j="jelly:core" xmlns:g="glide"><div id="aoop-assisted" style="width:100%;max-width:1200px;margin:auto">
+<style>
+#aoop-assisted{font:14px Arial,sans-serif;color:#19364a}#aoop-assisted *{box-sizing:border-box}#aoop-assisted h2{font-size:21px;margin:18px 0 12px}#aoop-assisted h3{font-size:17px;margin:14px 0 10px}#aoop-assisted .ao-card{border:1px solid #cad8df;border-radius:8px;padding:18px;margin-bottom:16px;background:#fff}#aoop-assisted .ao-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}#aoop-assisted label{font-weight:600;display:block}#aoop-assisted input:not([type=checkbox]),#aoop-assisted select{border:1px solid #879da9;border-radius:4px;padding:8px;min-height:36px;color:#19364a;background:white}#aoop-assisted button{border:1px solid #007e87;border-radius:4px;background:#fff;color:#00656c;padding:8px 14px;margin:2px;cursor:pointer}#aoop-assisted button.ao-primary{background:#007e87;color:white}#aoop-assisted button:disabled{opacity:.5;cursor:wait}#aoop-assisted .ao-help{color:#526774;font-size:13px;margin:8px 0}#aoop-assisted .ao-note{background:#eaf6fa;border-left:4px solid #009ac3;padding:12px;margin:10px 0}#aoop-assisted .ao-warn{background:#fff4dc;border-left:4px solid #bc7a00;padding:12px;margin:10px 0}#aoop-assisted .ao-error{color:#a52921;background:#fff0ef;padding:12px}#aoop-assisted .ao-group{border:1px solid #dce5ea;border-radius:5px;margin:10px 0;padding:10px}#aoop-assisted .ao-child{margin:6px 0 6px 26px;padding-left:12px;border-left:2px solid #dce5ea}#aoop-assisted .ao-choice{display:flex;align-items:center;gap:8px;font-weight:400;padding:6px}#aoop-assisted .ao-choice input{margin:0}#aoop-assisted .ao-kind{font-size:11px;color:#536f80;background:#f0f4f7;border-radius:4px;padding:3px 7px}#aoop-assisted .ao-block{padding:12px;background:#f6f9fb;border-radius:5px;margin:10px 0}#aoop-assisted .ao-timeline{display:flex;height:26px;background:#e8edf0;border-radius:4px;overflow:hidden;margin:6px 0}#aoop-assisted .ao-total{background:#c14444;color:#fff;text-align:center;min-width:2px}#aoop-assisted .ao-part{background:#cb8b18;color:#fff;text-align:center;min-width:2px}#aoop-assisted .ao-other{background:#477e9f;color:#fff;text-align:center}#aoop-assisted table{border-collapse:collapse;width:100%;font-size:13px}#aoop-assisted th,#aoop-assisted td{text-align:left;padding:9px;border-bottom:1px solid #dce5ea;vertical-align:top}#aoop-assisted .ao-scroll{overflow:auto}#aoop-assisted .ao-status{padding:8px 0;font-weight:600}#aoop-assisted .ao-selected{color:#006d5b}#aoop-assisted [hidden]{display:none!important}#aoop-assisted .ao-small{font-size:12px;color:#526774}#aoop-assisted .ao-field{display:flex;flex-direction:column;gap:5px}
+</style>
+<div class="ao-note">Selecione os itens impactados, informe os intervalos e revise os Outages antes de criar. Cada combinação de item e intervalo gera um registro. O cálculo nativo de disponibilidade permanece responsável pelos resultados.</div>
+<div id="ao-message" role="status" aria-live="polite"></div>
+<section class="ao-card"><h2>1. Identificar os itens impactados</h2><div class="ao-row"><div class="ao-field"><label for="ao-task">Task Number (opcional)</label><input id="ao-task" placeholder="Número do incidente — INC..." maxlength="40" /></div><button id="ao-load" type="button" class="ao-primary">Carregar incidente</button><button id="ao-clear-task" type="button">Sem incidente</button></div><p id="ao-incident" class="ao-help">Você também pode adicionar os itens manualmente.</p><div class="ao-row"><div class="ao-field" style="flex:1"><label for="ao-search">Adicionar Configuration Item</label><input id="ao-search" placeholder="Busque uma Service Instance, Business Service ou Business Service Offering" maxlength="100" /></div><button id="ao-search-button" type="button">Buscar itens</button></div><div id="ao-results"></div><p class="ao-help">Selecione o agrupador para impactar suas ofertas relacionadas, ou escolha ofertas individualmente. A mesma oferta pode aparecer em mais de um grupo; sua seleção será única.</p><div id="ao-tree"><p class="ao-help">Carregue um incidente ou adicione itens para iniciar.</p></div><p id="ao-selection" class="ao-selected"></p></section>
+<section class="ao-card"><h2>2. Descrever o impacto no tempo</h2><p id="ao-timezone" class="ao-help"></p><p class="ao-help">Cada intervalo abaixo será aplicado a todos os itens selecionados. Para impactos mistos, use intervalos consecutivos sem sobreposição. O fim pode ficar vazio para um Outage total em andamento.</p><div id="ao-segments"></div><button id="ao-add-segment" type="button">Adicionar intervalo</button><button id="ao-split" type="button">Dividir primeiro intervalo: 50% parcial + 50% total</button><div id="ao-local-preview"></div></section>
+<section class="ao-card"><h2>3. Revisar e criar</h2><button id="ao-review" type="button" class="ao-primary">Revisar Outages</button><p class="ao-help">A revisão verifica a janela completa informada, inclusive as ofertas afetadas, e apresenta os Outages criados nos últimos 7 dias. Alterar o plano exige nova revisão.</p><div id="ao-review-result"></div><div id="ao-submit-hint" class="ao-status">Revise a seleção para liberar o envio pelo botão Submit do catálogo.</div></section>
+</div>
+</j:jelly>]]]]><![CDATA[></xml></sys_ui_macro></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b010b0000001</sys_recorded_at>
+    <update_guid>35de58e1b84dd7100dd0f05fcb2a46da</update_guid>
+    <application>global</application>
+    <name>sys_ui_macro_63422a9547c197105f3752e1d16d43a9</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1709040547</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>867fd865474dd7105f3752e1d16d43c7</sys_id>
+    <target_name>Availability Service</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>Group</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>fdde58e1764dd7107602b7cec00c73dc:-1767773996,eed8ea1db905971050e267b9e4ca68df:-1767773996</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_group"><sys_user_group action="INSERT_OR_UPDATE"><active>true</active><cost_center/><default_assignee/><description>Grupo operacional para Gerenciamento de Disponibilidade e criação assistida de Outages. Permissões previstas: itil e service_viewer.</description><email/><exclude_manager>false</exclude_manager><include_members>false</include_members><manager/><name>Availability Service</name><parent/><roles/><source/><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:47:41</sys_created_on><sys_id>e1d6a295470597105f3752e1d16d43dc</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 11:47:41</sys_updated_on><type/></sys_user_group></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b012d0000001</sys_recorded_at>
+    <update_guid>fdde58e1764dd7107602b7cec00c73dc</update_guid>
+    <application>global</application>
+    <name>sys_user_group_e1d6a295470597105f3752e1d16d43dc</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>-1767773996</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <sys_id>ce7fd865474dd7105f3752e1d16d43c7</sys_id>
+    <target_name>AOOP - Assisted Outage - ITIL and Service Viewer</target_name>
+    <sys_updated_on>2026-12-08 20:34:36</sys_updated_on>
+    <type>User Criteria</type>
+    <update_set/>
+    <view/>
+    <update_guid_history>fdde58e1be4dd710fb9e1e3e0a47eddf:1224132185,53da2ed1e945971018f95507a47421c7:1224132185,12d8ea1da705971045403288400e76ce:1901584225</update_guid_history>
+    <sys_updated_by>admin</sys_updated_by>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="user_criteria"><user_criteria action="INSERT_OR_UPDATE"><active>true</active><advanced>true</advanced><company/><department/><group/><location/><match_all>true</match_all><name>AOOP - Assisted Outage - ITIL and Service Viewer</name><role/><script><![CDATA[var accessUser=GlideUser.getUserByID(user_id);var answer=accessUser.hasRole('admin')||(accessUser.hasRole('itil')&&accessUser.hasRole('service_viewer'));answer;]]]]><![CDATA[></script><script_result_type>dynamic</script_result_type><short_description>Acesso ao assistente: itil E service_viewer. Admin mantém acesso administrativo.</short_description><sys_class_name>user_criteria</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 11:56:21</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>92d8ea1d470597105f3752e1d16d43c8</sys_id><sys_mod_count>1</sys_mod_count><sys_name>AOOP - Assisted Outage - ITIL and Service Viewer</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>user_criteria_92d8ea1d470597105f3752e1d16d43c8</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 12:05:09</sys_updated_on><user/></user_criteria><sys_translated_text action="delete_multiple" query="documentkey=92d8ea1d470597105f3752e1d16d43c8"/></record_update>]]></payload>
+    <sys_created_on>2026-12-08 20:34:36</sys_created_on>
+    <action>INSERT_OR_UPDATE</action>
+    <table/>
+    <sys_created_by>admin</sys_created_by>
+    <comments/>
+    <sys_mod_count>0</sys_mod_count>
+    <replace_on_upgrade>0</replace_on_upgrade>
+    <sys_recorded_at>1a2575b014b0000001</sys_recorded_at>
+    <update_guid>fdde58e1be4dd710fb9e1e3e0a47eddf</update_guid>
+    <application>global</application>
+    <name>user_criteria_92d8ea1d470597105f3752e1d16d43c8</name>
+    <remote_update_set>c27fd865474dd7105f3752e1d16d43bb</remote_update_set>
+    <update_domain>global</update_domain>
+    <payload_hash>1224132185</payload_hash>
+    <category>customer</category>
+  </sys_update_xml>
+</unload>
