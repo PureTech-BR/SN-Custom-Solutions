@@ -1,4 +1,4 @@
-# Outages — Criação Assistida — Employee Center v1.2.2
+# Outages — Criação Assistida — Employee Center v1.3.0
 
 Record Producer para apoiar os times de Gerenciamento de Incidentes e Disponibilidade na criação de múltiplos Outages, com janelas e composição de impacto independentes por objeto.
 
@@ -14,9 +14,9 @@ A ajuda inicia recolhida. As barras mostram a distribuição real e a prévia ap
 
 ## Componentes e dependências
 
-[XML completo v1.2.2](outages-assisted-esc-v1.2.2.xml), 21 componentes. Update Set `21de58ed470dd7105f3752e1d16d43ca`.
+[XML completo v1.3.0](outages-assisted-esc-v1.3.0.xml), 18 componentes. Update Set `6299a86947411b105f3752e1d16d4386`.
 
-Inclui Record Producer, 2 variáveis, 2 Catalog Client Scripts, 2 Script Includes, UI Macro clássico, widget, página de resultado com seus elementos de layout, vínculos de catálogo/categoria, User Criteria e grupo Availability Service com as roles itil e service_viewer. Não transporta membros do grupo nem dados de teste.
+Inclui Record Producer, 2 variáveis, 1 Catalog Client Script para Mobile / Service Portal, 1 Script Include, widget, página de resultado com seus elementos de layout, vínculos de catálogo/categoria, User Criteria e grupo Availability Service com as roles itil e service_viewer. Não transporta membros do grupo nem dados de teste.
 
 **Instalar [Partial Availability](../partial-availability/README.md) primeiro.** O catálogo valida a BR ativa pelo sys_id `8a04f38147cdd3105f3752e1d16d4325`. Service Portal/Employee Center, catálogo/categoria e as roles nativas devem existir no destino. Indicadores customizados de Degradação exigem a solução correspondente instalada e habilitada separadamente.
 
@@ -24,8 +24,12 @@ O acesso exige **itil + service_viewer**, ou Admin para administração. Nenhuma
 
 ## Instalação e verificação
 
-Importar o XML, Preview e Commit, após a dependência. No Employee Center, acessar `/esc?id=sc_cat_item&sys_id=2b422a9547c197105f3752e1d16d43b3`. A experiência de janelas por objeto é a do /esc; o clássico mantém seu formato legado. A organização na taxonomia e a indexação de busca do portal não são configuradas pelo pacote.
+Importar o XML, Preview e Commit, após a dependência. No Employee Center, acessar `/esc?id=sc_cat_item&sys_id=2b422a9547c197105f3752e1d16d43b3`. O catálogo é exclusivo do Employee Center (/esc). Não inclui UI Macro, inicialização Desktop ou adaptador GlideAjax. A variável usa somente o widget; o serviço aceita apenas o plano do Employee Center. A organização na taxonomia e a indexação de busca do portal não são configuradas pelo pacote.
 
-Homologado com Admin e usuário itil + service_viewer; itil sem service_viewer foi bloqueado. Foram testados CI manual com/sem INC, janelas independentes, trechos mistos, deduplicação da seleção, conflitos, gravação real, redução parcial única e preservação do horário do trecho seguinte. A suíte local teve 37 verificações aprovadas; a última revisão visual confirmou os percentuais da prévia.
+Homologado com Admin e usuário itil + service_viewer; itil sem service_viewer foi bloqueado. Foram testados CI manual com/sem INC, janelas independentes, trechos mistos, deduplicação da seleção, conflitos, gravação real, redução parcial única e preservação do horário do trecho seguinte. A suíte local teve 38 verificações aprovadas, incluindo recusa do formato legado. Após remover os componentes clássicos, um envio real pelo /esc criou dois Outages (Partial de 1h → 30min; Total de 1h), com redirecionamento e vínculos corretos. A massa temporária foi removida.
 
 Limites: até 20 trechos por objeto e 100 Outages por envio. Revisão válida por 30 minutos. O lote não é uma transação atômica global; falhas por registro são apresentadas como pendências. Percentuais são arredondados ao segundo inteiro; o saldo fecha a janela. O motor nativo de disponibilidade e as regras de Partial Availability permanecem preservados.
+
+## Atualização de instâncias que usavam a interface clássica
+
+O XML contém somente os 18 componentes vigentes, sem componentes inativos nem payloads de exclusão. Na instância de desenvolvimento, foram removidos: UI Macro `63422a9547c197105f3752e1d16d43a9`, Client Script Desktop `b7426a9547c197105f3752e1d16d4344` e Script Include `AOOP_AssistedOutageAjax` (`27422a9547c197105f3752e1d16d433d`). Caso uma instância de destino já tenha instalado a versão anterior, remover esses três componentes customizados após aplicar a versão atual. A solução de Partial Availability permanece igual.
