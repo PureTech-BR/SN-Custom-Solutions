@@ -5,7 +5,7 @@ Dois Update Sets completos e independentes, com os XMLs incluídos nesta pasta. 
 | Ordem | Solução | XML | Componentes |
 |---|---|---|---:|
 | 1 | [Partial Availability](partial-availability/README.md) | [outage-partial-availability.xml](partial-availability/outage-partial-availability.xml) | 5 |
-| 2 | [Outages — Criação Assistida no Employee Center](assisted-catalog/README.md) | [outages-assisted-esc-v1.3.1.xml](assisted-catalog/outages-assisted-esc-v1.3.1.xml) | 18 |
+| 2 | [Outages — Criação Assistida no Employee Center](assisted-catalog/README.md) | [outages-assisted-esc-v1.3.2.xml](assisted-catalog/outages-assisted-esc-v1.3.2.xml) | 19 |
 
 Importar cada XML em **Retrieved Update Sets**, executar **Preview**, resolver eventuais conflitos/referências e aplicar **Commit**, nesta ordem. O catálogo é um pacote completo: não é necessário instalar suas versões anteriores. Conferir catálogo, categoria e roles no destino.
 
