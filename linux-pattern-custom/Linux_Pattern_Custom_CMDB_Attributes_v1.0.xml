@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><unload unload_date="2026-12-24 14:24:31">
+<sys_remote_update_set action="INSERT_OR_UPDATE">
+<application display_value="Global">global</application>
+<application_name>Global</application_name>
+<application_scope>global</application_scope>
+<application_version />
+<collisions />
+<commit_date />
+<deleted />
+<description>Custom dictionary fields for Linux Discovery: cmdb_ci_server.u_local_accounts (String), cmdb_ci_server.u_uptime_days (Decimal). Install before Linux Pattern Custom export.</description>
+<inserted />
+<name>Linux Pattern Custom - CMDB Attributes v1.0</name>
+<origin_sys_id />
+<parent display_value="" />
+<release_date />
+<remote_base_update_set display_value="" />
+<remote_parent_id />
+<remote_sys_id>08e3216647d113545f3752e1d16d43ed</remote_sys_id>
+<state>loaded</state>
+<summary />
+<sys_class_name>sys_remote_update_set</sys_class_name>
+<sys_created_by>peukert</sys_created_by>
+<sys_created_on>2026-12-24 14:24:31</sys_created_on>
+<sys_id>fa92fcc2221a5111b58b2afb75ddd8f5</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>peukert</sys_updated_by>
+<sys_updated_on>2026-12-24 14:24:31</sys_updated_on>
+<update_set display_value="" />
+<update_source display_value="" />
+<updated />
+</sys_remote_update_set>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments />
+<name>sys_dictionary_cmdb_ci_server_u_local_accounts</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update&gt;&lt;sys_dictionary action="INSERT_OR_UPDATE" element="u_local_accounts" table="cmdb_ci_server"&gt;&lt;active&gt;true&lt;/active&gt;&lt;array&gt;false&lt;/array&gt;&lt;attributes/&gt;&lt;audit&gt;false&lt;/audit&gt;&lt;calculation&gt;&lt;![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]&gt;&lt;/calculation&gt;&lt;choice/&gt;&lt;choice_field/&gt;&lt;choice_table/&gt;&lt;column_label&gt;Local Accounts&lt;/column_label&gt;&lt;comments/&gt;&lt;create_roles/&gt;&lt;default_value/&gt;&lt;defaultsort/&gt;&lt;delete_roles/&gt;&lt;dependent/&gt;&lt;dependent_on_field/&gt;&lt;display&gt;false&lt;/display&gt;&lt;dynamic_creation&gt;false&lt;/dynamic_creation&gt;&lt;dynamic_creation_script/&gt;&lt;dynamic_default_value/&gt;&lt;dynamic_ref_qual/&gt;&lt;element&gt;u_local_accounts&lt;/element&gt;&lt;element_reference&gt;false&lt;/element_reference&gt;&lt;foreign_database/&gt;&lt;formula/&gt;&lt;function_definition/&gt;&lt;function_field&gt;false&lt;/function_field&gt;&lt;internal_type display_value="String"&gt;string&lt;/internal_type&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;max_length&gt;120&lt;/max_length&gt;&lt;name&gt;cmdb_ci_server&lt;/name&gt;&lt;next_element/&gt;&lt;primary&gt;false&lt;/primary&gt;&lt;read_only&gt;false&lt;/read_only&gt;&lt;read_only_option/&gt;&lt;read_roles/&gt;&lt;reference/&gt;&lt;reference_cascade_rule/&gt;&lt;reference_floats&gt;false&lt;/reference_floats&gt;&lt;reference_key/&gt;&lt;reference_qual/&gt;&lt;reference_qual_condition/&gt;&lt;reference_type/&gt;&lt;spell_check&gt;false&lt;/spell_check&gt;&lt;staged&gt;false&lt;/staged&gt;&lt;sys_class_name&gt;sys_dictionary&lt;/sys_class_name&gt;&lt;sys_created_by&gt;peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-24 12:59:54&lt;/sys_created_on&gt;&lt;sys_id&gt;25d05166475ddf145f3752e1d16d4343&lt;/sys_id&gt;&lt;sys_name&gt;Local Accounts&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_dictionary_cmdb_ci_server_u_local_accounts&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-24 12:59:54&lt;/sys_updated_on&gt;&lt;table_reference&gt;false&lt;/table_reference&gt;&lt;text_index&gt;false&lt;/text_index&gt;&lt;unique&gt;false&lt;/unique&gt;&lt;use_dependent_field&gt;false&lt;/use_dependent_field&gt;&lt;use_dynamic_default&gt;false&lt;/use_dynamic_default&gt;&lt;use_reference_qualifier&gt;simple&lt;/use_reference_qualifier&gt;&lt;virtual&gt;false&lt;/virtual&gt;&lt;virtual_type&gt;script&lt;/virtual_type&gt;&lt;widget/&gt;&lt;write_roles/&gt;&lt;xml_view&gt;false&lt;/xml_view&gt;&lt;/sys_dictionary&gt;&lt;/record_update&gt;</payload>
+<payload_hash>40390107</payload_hash>
+<remote_update_set display_value="Linux Pattern Custom - CMDB Attributes v1.0">fa92fcc2221a5111b58b2afb75ddd8f5</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>peukert</sys_created_by>
+<sys_created_on>2026-12-24 14:24:12</sys_created_on>
+<sys_id>c9427557ef0e51499c8b27827c7326b6</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2a87029500000001</sys_recorded_at>
+<sys_updated_by>peukert</sys_updated_by>
+<sys_updated_on>2026-12-24 14:24:12</sys_updated_on>
+<table>cmdb_ci_server</table>
+<target_name>Server.Local Accounts</target_name>
+<type>Dictionary</type>
+<update_domain>global</update_domain>
+<update_guid>582465a608d11354abf1c2510fc45025</update_guid>
+<update_guid_history>582465a608d11354abf1c2510fc45025:40390107,a4e019661a5ddf14397b59e9f533577a:40390107</update_guid_history>
+<update_set display_value="" />
+<view />
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments />
+<name>sys_dictionary_cmdb_ci_server_u_uptime_days</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update&gt;&lt;sys_dictionary action="INSERT_OR_UPDATE" element="u_uptime_days" table="cmdb_ci_server"&gt;&lt;active&gt;true&lt;/active&gt;&lt;array&gt;false&lt;/array&gt;&lt;attributes/&gt;&lt;audit&gt;false&lt;/audit&gt;&lt;calculation&gt;&lt;![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]&gt;&lt;/calculation&gt;&lt;choice/&gt;&lt;choice_field/&gt;&lt;choice_table/&gt;&lt;column_label&gt;Uptime Days&lt;/column_label&gt;&lt;comments/&gt;&lt;create_roles/&gt;&lt;default_value/&gt;&lt;defaultsort/&gt;&lt;delete_roles/&gt;&lt;dependent/&gt;&lt;dependent_on_field/&gt;&lt;display&gt;false&lt;/display&gt;&lt;dynamic_creation&gt;false&lt;/dynamic_creation&gt;&lt;dynamic_creation_script/&gt;&lt;dynamic_default_value/&gt;&lt;dynamic_ref_qual/&gt;&lt;element&gt;u_uptime_days&lt;/element&gt;&lt;element_reference&gt;false&lt;/element_reference&gt;&lt;foreign_database/&gt;&lt;formula/&gt;&lt;function_definition/&gt;&lt;function_field&gt;false&lt;/function_field&gt;&lt;internal_type display_value="Decimal"&gt;decimal&lt;/internal_type&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;max_length&gt;40&lt;/max_length&gt;&lt;name&gt;cmdb_ci_server&lt;/name&gt;&lt;next_element/&gt;&lt;primary&gt;false&lt;/primary&gt;&lt;read_only&gt;false&lt;/read_only&gt;&lt;read_only_option/&gt;&lt;read_roles/&gt;&lt;reference/&gt;&lt;reference_cascade_rule/&gt;&lt;reference_floats&gt;false&lt;/reference_floats&gt;&lt;reference_key/&gt;&lt;reference_qual/&gt;&lt;reference_qual_condition/&gt;&lt;reference_type/&gt;&lt;spell_check&gt;false&lt;/spell_check&gt;&lt;staged&gt;false&lt;/staged&gt;&lt;sys_class_name&gt;sys_dictionary&lt;/sys_class_name&gt;&lt;sys_created_by&gt;peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-24 12:59:40&lt;/sys_created_on&gt;&lt;sys_id&gt;79c09de2475ddf145f3752e1d16d4395&lt;/sys_id&gt;&lt;sys_name&gt;Uptime Days&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_dictionary_cmdb_ci_server_u_uptime_days&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-24 12:59:40&lt;/sys_updated_on&gt;&lt;table_reference&gt;false&lt;/table_reference&gt;&lt;text_index&gt;false&lt;/text_index&gt;&lt;unique&gt;false&lt;/unique&gt;&lt;use_dependent_field&gt;false&lt;/use_dependent_field&gt;&lt;use_dynamic_default&gt;false&lt;/use_dynamic_default&gt;&lt;use_reference_qualifier&gt;simple&lt;/use_reference_qualifier&gt;&lt;virtual&gt;false&lt;/virtual&gt;&lt;virtual_type&gt;script&lt;/virtual_type&gt;&lt;widget/&gt;&lt;write_roles/&gt;&lt;xml_view&gt;false&lt;/xml_view&gt;&lt;/sys_dictionary&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1876430934</payload_hash>
+<remote_update_set display_value="Linux Pattern Custom - CMDB Attributes v1.0">fa92fcc2221a5111b58b2afb75ddd8f5</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>peukert</sys_created_by>
+<sys_created_on>2026-12-24 14:24:12</sys_created_on>
+<sys_id>48ad368deb6a56899f15102e2c564e09</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2a87029b20000001</sys_recorded_at>
+<sys_updated_by>peukert</sys_updated_by>
+<sys_updated_on>2026-12-24 14:24:12</sys_updated_on>
+<table>cmdb_ci_server</table>
+<target_name>Server.Uptime Days</target_name>
+<type>Dictionary</type>
+<update_domain>global</update_domain>
+<update_guid>582465a6d6d11354e2eb1f38c0c2952e</update_guid>
+<update_guid_history>582465a6d6d11354e2eb1f38c0c2952e:-1876430934,55d05166d35ddf14a403edbe48ace35a:-1876430934</update_guid_history>
+<update_set display_value="" />
+<view />
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments />
+<name>sys_documentation_cmdb_ci_server_u_local_accounts_en</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update&gt;&lt;sys_documentation element="u_local_accounts" label="Local Accounts" language="en" table="cmdb_ci_server"&gt;&lt;sys_documentation action="INSERT_OR_UPDATE"&gt;&lt;element&gt;u_local_accounts&lt;/element&gt;&lt;help/&gt;&lt;hint/&gt;&lt;label&gt;Local Accounts&lt;/label&gt;&lt;language&gt;en&lt;/language&gt;&lt;name&gt;cmdb_ci_server&lt;/name&gt;&lt;plural&gt;Local Accounts&lt;/plural&gt;&lt;sys_class_name&gt;sys_documentation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-24 12:59:56&lt;/sys_created_on&gt;&lt;sys_id&gt;f5d09166475ddf145f3752e1d16d43f7&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Local Accounts&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_documentation_cmdb_ci_server_u_local_accounts_en&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-24 12:59:56&lt;/sys_updated_on&gt;&lt;url/&gt;&lt;url_target/&gt;&lt;/sys_documentation&gt;&lt;/sys_documentation&gt;&lt;/record_update&gt;</payload>
+<payload_hash>313044000</payload_hash>
+<remote_update_set display_value="Linux Pattern Custom - CMDB Attributes v1.0">fa92fcc2221a5111b58b2afb75ddd8f5</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>peukert</sys_created_by>
+<sys_created_on>2026-12-24 14:24:12</sys_created_on>
+<sys_id>99c2c93bb753572286b9498238277b3f</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2a87029770000001</sys_recorded_at>
+<sys_updated_by>peukert</sys_updated_by>
+<sys_updated_on>2026-12-24 14:24:12</sys_updated_on>
+<table>cmdb_ci_server</table>
+<target_name>Server.Local Accounts</target_name>
+<type>Field Label</type>
+<update_domain>global</update_domain>
+<update_guid>5c2465a6dad113543c8b73e3696d3c29</update_guid>
+<update_guid_history>5c2465a6dad113543c8b73e3696d3c29:313044000,ace01966bc5ddf147946d1b65d764889:313044000</update_guid_history>
+<update_set display_value="" />
+<view />
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments />
+<name>sys_documentation_cmdb_ci_server_u_uptime_days_en</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update&gt;&lt;sys_documentation element="u_uptime_days" label="Uptime Days" language="en" table="cmdb_ci_server"&gt;&lt;sys_documentation action="INSERT_OR_UPDATE"&gt;&lt;element&gt;u_uptime_days&lt;/element&gt;&lt;help/&gt;&lt;hint/&gt;&lt;label&gt;Uptime Days&lt;/label&gt;&lt;language&gt;en&lt;/language&gt;&lt;name&gt;cmdb_ci_server&lt;/name&gt;&lt;plural&gt;Uptime Days&lt;/plural&gt;&lt;sys_class_name&gt;sys_documentation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;peukert&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-24 12:59:42&lt;/sys_created_on&gt;&lt;sys_id&gt;96c0d926475ddf145f3752e1d16d43ff&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Uptime Days&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_documentation_cmdb_ci_server_u_uptime_days_en&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;peukert&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-24 12:59:42&lt;/sys_updated_on&gt;&lt;url/&gt;&lt;url_target/&gt;&lt;/sys_documentation&gt;&lt;/sys_documentation&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-797999360</payload_hash>
+<remote_update_set display_value="Linux Pattern Custom - CMDB Attributes v1.0">fa92fcc2221a5111b58b2afb75ddd8f5</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>peukert</sys_created_by>
+<sys_created_on>2026-12-24 14:24:12</sys_created_on>
+<sys_id>04dc8678e67b5e4c99987a3ba89b9f64</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2a87029cc0000001</sys_recorded_at>
+<sys_updated_by>peukert</sys_updated_by>
+<sys_updated_on>2026-12-24 14:24:12</sys_updated_on>
+<table>cmdb_ci_server</table>
+<target_name>Server.Uptime Days</target_name>
+<type>Field Label</type>
+<update_domain>global</update_domain>
+<update_guid>5c2465a60ed113540530d81084628331</update_guid>
+<update_guid_history>5c2465a60ed113540530d81084628331:-797999360,51d05166c85ddf1483ee1f7ebdb8ff5e:-797999360</update_guid_history>
+<update_set display_value="" />
+<view />
+</sys_update_xml>
+</unload>
