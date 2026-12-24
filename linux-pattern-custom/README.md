@@ -5,7 +5,7 @@ Extensão do Discovery horizontal para **Linux Server** no ServiceNow. A soluç�
 ## Artefatos
 
 - [Linux_Pattern_Custom.xml](Linux_Pattern_Custom.xml) — export original do Pattern Designer, incluindo a extensão `My Extension`, seu vínculo ao Linux Server, a definição de Tracked File do sudoers e dependências exportadas pelo ServiceNow.
-- Update Set **Linux Pattern Custom - CMDB Attributes v1.0** — pacote Global com as duas entradas de dicionário abaixo e seus respectivos labels em inglês (4 Customer Updates). Deve ser instalado antes do export da Pattern.
+- [Linux_Pattern_Custom_CMDB_Attributes_v1.0.xml](Linux_Pattern_Custom_CMDB_Attributes_v1.0.xml) — Update Set Global **Linux Pattern Custom - CMDB Attributes v1.0** com as duas entradas de dicionário abaixo e seus respectivos labels em inglês (4 Customer Updates). Deve ser instalado antes do export da Pattern. O XML de transporte foi montado com os quatro payloads originais recuperados via Show XML no ServiceNow e metadados do Update Set concluído; os identificadores do envelope de transporte foram gerados separadamente porque o navegador bloqueou a exportação direta. A estrutura XML e os payloads foram verificados; a importação/Preview em uma instância de destino ainda deve ser validada.
 
 > O export original da Pattern contém 91 registros `sys_update_xml`, inclusive classificadores, scripts e patterns OOTB. Faça Preview do lote e revise as diferenças de versões e conflitos antes do Commit. Não aceite sobrescritas OOTB automaticamente. A extensão customizada tem 6 steps; nenhum script adicional de pós-processamento foi criado para ela.
 
@@ -15,7 +15,7 @@ Os dois campos customizados pertencem à classe pai `cmdb_ci_server` e são herd
 
 | Campo | Classe de definição | Tipo | Finalidade |
 |---|---|---|---|
-| `u_local_accounts` | `cmdb_ci_server` | String | Lista de contas locais não sistêmicas separadas por `;` |
+| `u_local_accounts` | `cmdb_ci_server` | String (120 caracteres no dicionário de origem) | Lista de contas locais não sistêmicas separadas por `;` |
 | `u_uptime_days` | `cmdb_ci_server` | Decimal | Tempo de atividade em dias |
 | `internet_facing` | Campo existente acessado em `cmdb_ci_linux_server` | Boolean | Resultado do teste de HTTPS de saída, conforme a extensão atual |
 
@@ -62,7 +62,7 @@ O export contém uma definição nativa ativa para `"/etc/sudoers"`, com Save Co
 
 ## Instalação
 
-1. Em uma instância de teste com Discovery e os patterns Linux compatíveis, importe o Update Set dos atributos pela área **Retrieved Update Sets → Import Update Set from XML**.
+1. Em uma instância de teste com Discovery e os patterns Linux compatíveis, importe `Linux_Pattern_Custom_CMDB_Attributes_v1.0.xml` pela área **Retrieved Update Sets → Import Update Set from XML**.
 2. Execute **Preview Update Set**; resolva conflitos e confirme o Commit. Verifique os dois campos e seus labels no dicionário de `cmdb_ci_server`.
 3. Importe `Linux_Pattern_Custom.xml` como Update Set/lote. Faça Preview (do batch quando aplicável), compare as dependências OOTB e confirme apenas as mudanças compatíveis. Não importe o lote indiscriminadamente em versões diferentes.
 4. Abra **Pattern Designer → Discovery Patterns → Linux Server**, confira a extensão `My Extension`, os seis steps e a definição em **Tracked Files**.
